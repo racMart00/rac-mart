@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentación · Fase 1</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#555;--line:#ccc;--accent:#1e4d7b;--bg-soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+h1{font-size:36px;line-height:1.15;margin:8px 0;border-bottom:3px solid var(--accent);padding-bottom:10px}
+.lead{color:var(--muted);font-size:18px;max-width:62ch}
+section{border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 16px}
+h2{font-size:20px;margin:0 0 10px;color:var(--accent)}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">rac-mart · Documentación</p>
+<h1>Documentación de fase</h1>
+<p class="lead">Índice de docs cortos bilingües y artefactos Ops de la fase 1.</p>
+
+<section>
+<h2>Docs cortos</h2>
+<ul>
+  <li><a href="../es/overview.md">es/overview.md</a> · <a href="../en/overview.md">en/overview.md</a></li>
+  <li><a href="../es/getting-started.md">es/getting-started.md</a> · <a href="../en/getting-started.md">en/getting-started.md</a></li>
+  <li><a href="../es/architecture.md">es/architecture.md</a> · <a href="../en/architecture.md">en/architecture.md</a></li>
+  <li><a href="../es/root-map.md">es/root-map.md</a> · <a href="../en/root-map.md">en/root-map.md</a></li>
+</ul>
+</section>
+
+<section>
+<h2>Artefactos HTML</h2>
+<ul>
+  <li>Negocio · Alcance · Identidad · Prototipo · Arquitectura · Pruebas</li>
+  <li>Coordinación: NUCLEO, PROGRESO, panel, L-*, C-*</li>
+</ul>
+</section>
+
+<section>
+<h2>Arranque humano</h2>
+<ol>
+  <li>Copiar <code>.env.example</code> → <code>.env</code> con PUBLIC_SUPABASE_*.</li>
+  <li><code>npm install</code> · <code>npm run dev</code> (o <code>astro dev --background</code>).</li>
+  <li>Abrir panel: <code>docs/dev/panel-calificaciones.html</code>.</li>
+</ol>
+</section>
+
+<footer>Codiva proceso × rac-mart — diciembre 2026.</footer>
+</main>
+</body>
+</html>

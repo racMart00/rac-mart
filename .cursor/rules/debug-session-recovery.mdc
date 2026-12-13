@@ -1,0 +1,16 @@
+---
+description: Si el dev server no responde, recupera sin Computer Use.
+alwaysApply: true
+---
+
+# Recuperación del dev server
+
+Si el puerto no responde o el preview está muerto:
+
+1. Pide parar: `astro dev stop` (o Ctrl+C en la terminal).
+2. Mata procesos huérfanos de este repo (`node`/`astro` en `rac-mart`) si hace falta.
+3. Pide reiniciar: `astro dev` o `astro dev --background`.
+4. Si el IDE está raro: paleta `Developer: Reload Window`.
+5. CLI de build solo si el humano lo autoriza: `npm run build`.
+
+No uses Computer Use. No mezcles varios `astro dev` en paralelo sin status.

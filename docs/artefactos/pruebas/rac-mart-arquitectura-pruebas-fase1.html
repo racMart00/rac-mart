@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura de pruebas · Fase 1</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#555;--line:#ccc;--accent:#1e4d7b;--bg-soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+h1{font-size:36px;line-height:1.15;margin:8px 0;border-bottom:3px solid var(--accent);padding-bottom:10px}
+.lead{color:var(--muted);font-size:18px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+section,.caso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 16px;break-inside:avoid}
+h2{font-size:20px;margin:0 0 10px;color:var(--accent)}
+.table-card{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{text-align:left;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);background:var(--bg-soft);padding:8px 10px}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.info{background:#e8f0f8;border-left:4px solid var(--accent);padding:12px 14px}
+.caso-head{font-size:14px;margin-bottom:8px}
+.id{font-weight:700;color:var(--accent);margin-right:8px}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">rac-mart · Arquitectura</p>
+<h1>Arquitectura de pruebas</h1>
+<p class="lead">Mapa de pruebas de la fase 1. Documenta la pirámide objetivo. <strong>No</strong> implementa la suite en código en esta pasada.</p>
+<div class="meta">
+  <span class="pill">Un documento por fase</span>
+  <span class="pill">Mapa</span>
+  <span class="pill">diciembre 2026</span>
+</div>
+
+<section>
+<h2>1. Objeto</h2>
+<p>Proteger i18n, formulario de contacto (validación + honeypot + insert) y build/deploy del sitio estático.</p>
+</section>
+
+<section>
+<h2>2. Capas de prueba</h2>
+<div class="table-card">
+<table>
+<thead><tr><th>Tipo</th><th>Qué afirma</th><th>Herramienta</th><th>Ubicación futura</th></tr></thead>
+<tbody>
+<tr><td>Unitaria</td><td>Validación email/límites; locale helpers</td><td>Vitest / node:test</td><td>tests/unit/</td></tr>
+<tr><td>Integración</td><td>Cliente Supabase insert con mock</td><td>Vitest</td><td>tests/integration/</td></tr>
+<tr><td>Interfaz</td><td>Estados del form ok/err/missing</td><td>Vitest + DOM</td><td>tests/ui/</td></tr>
+<tr><td>E-J Journey</td><td>Cambio ES↔EN + submit feliz</td><td>Playwright</td><td>tests/e2e/</td></tr>
+<tr><td>E-D Dispositivo</td><td>Humano: móvil + desktop en prod</td><td>Browser</td><td>Manual / checklist</td></tr>
+</tbody>
+</table>
+</div>
+<p class="info">Estado hoy: capas <strong>pendientes</strong> en panel. HTML listo; código de tests = fase posterior con OK del dueño.</p>
+</section>
+
+<section>
+<h2>3. Casos mínimos (mapa)</h2>
+<div class="caso"><div class="caso-head"><span class="id">U-1</span> Email inválido no pasa validación cliente</div><p>Dado email sin @, al enviar muestra mensaje invalid y no llama a Supabase.</p></div>
+<div class="caso"><div class="caso-head"><span class="id">U-2</span> Honeypot company bloquea envío</div><p>Si company tiene texto, return silencioso sin insert.</p></div>
+<div class="caso"><div class="caso-head"><span class="id">I-1</span> Insert mock escribe name/email/message/locale</div><p>Con cliente mock, payload incluye locale es|en.</p></div>
+<div class="caso"><div class="caso-head"><span class="id">UI-1</span> Sin PUBLIC_* muestra missing</div><p>Form muestra mensaje de correo directo.</p></div>
+<div class="caso"><div class="caso-head"><span class="id">E-1</span> Journey ES→EN→contacto</div><p>Switch idioma y anclas correctas; submit feliz con mock.</p></div>
+</section>
+
+<section>
+<h2>4. Humo continuo</h2>
+<ul>
+  <li><code>npm run build</code> en local y en CI Actions.</li>
+  <li>Sitio vivo: https://rac-mart.com y /en/.</li>
+</ul>
+</section>
+
+<footer>Codiva proceso × rac-mart — diciembre 2026. Implementar código solo tras pedido explícito.</footer>
+</main>
+</body>
+</html>

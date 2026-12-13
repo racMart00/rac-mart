@@ -1,0 +1,19 @@
+---
+description: Capas Astro — pages, layouts, components, data.
+globs: src/**/*.{astro,ts,css}
+alwaysApply: false
+---
+
+# src/
+
+| Capa | Dónde |
+|------|--------|
+| Pages | `src/pages/` (`index.astro`, `en/index.astro`) |
+| Layout | `src/layouts/Base.astro` |
+| UI | `src/components/` |
+| Copy / datos | `src/data/profile.ts` |
+| Estilos | `src/styles/global.css` |
+
+No inventes páginas ni tablas. Preferí un componente por bloque C-*. Mantén archivos acotados; si crece, parte.
+
+Código en inglés. Copy UI desde `profile.ts`, no hardcodear párrafos en el componente si ya viven en data.

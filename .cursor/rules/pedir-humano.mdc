@@ -1,0 +1,18 @@
+---
+description: Pedir al humano lo manual — sin Computer Use
+alwaysApply: true
+---
+
+# Pedir al humano
+
+Nunca uses Computer Use para arrancar el sitio, el navegador de producción o la paleta del IDE.
+
+| Necesitas | Pides |
+|-----------|--------|
+| Dev server | `astro dev` / `astro dev --background` |
+| Preview build | `npm run build` + `npm run preview` |
+| Ver producción | Abrir https://rac-mart.com |
+| IDE muerto | Paleta: `Developer: Reload Window` |
+| Panel ya abierto | Recarga manual en el navegador |
+
+Si ves una mejora de proceso, dila en el cierre. Una recomendación, sin menú.

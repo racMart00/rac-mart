@@ -1,0 +1,16 @@
+---
+description: Primer mensaje del día — panel una sola vez; luego solo recordar refresh
+alwaysApply: true
+---
+
+# Arranque del día
+
+En el primer mensaje útil del día, abre el panel **una vez** (file:// o el explorador). Sin preguntar.
+
+Después, no abras otra ventana. Solo recuerda recarga manual.
+
+Panel: `docs/dev/panel-calificaciones.html`
+
+También lee `NUCLEO.md` y `PROGRESO.md` en la raíz. Purga `temp/` de más de un día.
+
+Si no sabes un proceso, mira Andy's Arcade (`mirar-andys-arcade`) y no copies su marca ni Flutter.

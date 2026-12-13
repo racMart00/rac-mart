@@ -1,0 +1,16 @@
+---
+description: Ciclo diario Astro — dev, preview, browser.
+alwaysApply: true
+---
+
+# Build de depuración
+
+Ciclo diario: `astro dev` (o `astro dev --background`) y el navegador del sistema. No uses el emulador ni Flutter.
+
+Comprobar: `astro dev status` / `astro dev logs`. Parar: `astro dev stop`.
+
+Build de humo: `npm run build` y `npm run preview`.
+
+No imprimas `.env`. No subas versión por un run.
+
+Arranque de browser y preview se piden (`pedir-humano`) si hace falta acción manual.

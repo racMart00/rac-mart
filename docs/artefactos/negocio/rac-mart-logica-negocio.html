@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lógica de negocio</title>
+<style>
+  :root{--ink:#14201a;--muted:#4a5c52;--line:#d5ddd8;--accent:#0f6b4c;--bg:#f4f7f5;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:
+    radial-gradient(900px 420px at 0% -10%, #e7f3ec, transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, #e4eee8, transparent 55%),
+    var(--bg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:40px;line-height:1.1;margin:8px 0}
+  .lead{color:var(--muted);font-size:18px;max-width:62ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+  .pill{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 12px;font-size:13px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 16px}
+  h2{font-size:20px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  .steps{list-style:none;padding:0;margin:0}
+  .steps li{display:flex;gap:12px;margin:0 0 10px}
+  .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+  footer{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">rac-mart</p>
+  <h1>Lógica de negocio</h1>
+  <p class="lead">Sitio personal de Rafael A. Castillo Martínez. Una página bilingüe presenta el perfil profesional y permite contactar por formulario. No hay cuentas de usuario ni roles de producto.</p>
+  <div class="meta">
+    <span class="pill">ES · EN</span>
+    <span class="pill">One-page</span>
+    <span class="pill">Contacto → Supabase</span>
+  </div>
+
+  <section>
+    <h2>1. Actores</h2>
+    <table>
+      <thead><tr><th>Actor</th><th>Qué hace</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Visitante</td><td>Lee el perfil y envía un mensaje</td><td>Sin login</td></tr>
+        <tr><td>Dueño (Rafael)</td><td>Recibe mensajes en Supabase / email de respaldo</td><td>Opera fuera del sitio</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Flujo feliz (visitante)</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Abre rac-mart.com (ES) o /en/ (EN).</span></li>
+      <li><span class="n">2</span><span>Lee hero, about, experiencia, habilidades y estudios.</span></li>
+      <li><span class="n">3</span><span>Opcional: cambia de idioma con el switch de la barra.</span></li>
+      <li><span class="n">4</span><span>En Contacto escribe nombre, email y mensaje; envía.</span></li>
+      <li><span class="n">5</span><span>Ve confirmación. El mensaje queda en contact_messages con locale.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>3. Reglas que no se saltan</h2>
+    <ul>
+      <li>Locales solo es y en. Default español sin prefijo.</li>
+      <li>Copy bilingüe en una sola fuente (profile.ts). No inventar secciones.</li>
+      <li>Formulario: honeypot company; si relleno, no envía.</li>
+      <li>Solo INSERT anónimo a contact_messages. Sin lectura pública de mensajes.</li>
+      <li>Sin env Supabase: el sitio abre; el form pide escribir al email público.</li>
+      <li>Secretos solo por PUBLIC_* / .env. Service role fuera del cliente.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Fases</h2>
+    <table>
+      <thead><tr><th>Fase</th><th>Capacidad</th></tr></thead>
+      <tbody>
+        <tr><td>Fase 1</td><td>One-page bilingüe, contacto Supabase, deploy Vercel, proceso Codiva in-repo.</td></tr>
+        <tr><td>Fase 2+</td><td>Por pedido: más secciones, blog, CMS, o pirámide de pruebas en código.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. Fuera (por ahora)</h2>
+    <p>Login, panel admin web, newsletter, multidioma extra, tienda, chat. No es producto Flutter Codiva.</p>
+  </section>
+
+  <footer>Codiva proceso × rac-mart — diciembre 2026. Documento de verdad de producto (backfill).</footer>
+</main>
+</body>
+</html>

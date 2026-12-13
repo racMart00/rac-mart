@@ -1,0 +1,14 @@
+---
+description: Formulario de contacto — validación y estados
+globs: src/components/ContactForm.astro
+alwaysApply: false
+---
+
+# Formularios
+
+1. El error/estado va en `.form-status` (o bajo el campo si se añade).
+2. Vacío e inválido no comparten mensaje (`invalid` vs campos required).
+3. Honeypot `company`: si tiene valor, no envíes ni muestres error.
+4. Sin `PUBLIC_SUPABASE_*`: mensaje `missing` (correo directo), no falle en silencio.
+5. Botón muestra `sending` mientras inserta; restaura `send` al terminar.
+6. Límites alineados a L-3.6 y a la migración Supabase.

@@ -1,0 +1,31 @@
+# Progreso
+
+Actualizado: 2026-12-13.
+
+| Pieza | Estado |
+|-------|--------|
+| Sitio Astro bilingüe en producción | Hecho |
+| Contacto Supabase `contact_messages` | Hecho |
+| Deploy GitHub Actions → Vercel | Hecho |
+| Árbol `docs/artefactos/` + `ARTEFACTOS.md` + `CLAUDE.md` | Hecho |
+| Capas IDE (rules web, panel, temp, versión) | Hecho |
+| Negocio + L-* / C-* | Hecho |
+| Alcance Fase 1 | Hecho |
+| Identidad / tokens | Hecho |
+| Prototipo V-01…V-06 (secciones) | Hecho |
+| Arquitectura HTML | Hecho |
+| Docs bilingüe cortos | Hecho |
+| Arquitectura de pruebas (HTML) | Hecho |
+| Panel calificaciones regenerable (`docs/dev/`, gitignore) | Hecho |
+| Pirámide de pruebas en código | Fuera de esta pasada |
+| Cierre humano Fase 1 → `1.0.0` | Pendiente revisión |
+
+**Enfoque actual:** backfill Codiva completado. Esperando revisión humana (paso 10) para declarar Fase 1 documentada y subir a `1.0.0`.
+
+2026-12-13: rules `acceso-rapido` + `ship-release` (commit + sincro web: versión → PROGRESO → commit → push → Actions/Vercel). Sin APK/Drive/Play.
+
+2026-12-13: corte Inquilia Asesores — producto en `docs/artefactos/`, panel y L-*/C-* en `docs/dev/` (no se commitea). Sin `docs/reportes/` vacío ni logo suelto. `NUCLEO.md` y `PROGRESO.md` en la raíz.
+
+2026-12-13: rama `staging` = trabajo diario; `main` = release. El corte quedó en las skills de proyecto nuevo.
+
+**0.1.0** — Codiva layout in-repo: product artefacts, local panel, and `staging` as the daily branch.

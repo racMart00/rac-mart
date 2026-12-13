@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcance · Fase 1</title>
+<style>
+  :root{--ink:#14201a;--muted:#4a5c52;--line:#d5ddd8;--accent:#0f6b4c;--bg:#f4f7f5;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:
+    radial-gradient(900px 420px at 0% -10%, #e7f3ec, transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, #e4eee8, transparent 55%),
+    var(--bg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:40px;line-height:1.1;margin:8px 0}
+  .lead{color:var(--muted);font-size:18px;max-width:62ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+  .pill{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 12px;font-size:13px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 16px;break-inside:avoid}
+  h2{font-size:20px;margin:0 0 10px}
+  .steps{list-style:none;padding:0;margin:0}
+  .steps li{display:flex;gap:12px;margin:0 0 10px}
+  .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+  footer{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">rac-mart · Fase 1</p>
+  <h1>Alcance</h1>
+  <p class="lead">La fase 1 entrega el sitio personal en producción: perfil bilingüe, secciones de carrera y formulario de contacto. Esta entrada documenta lo ya construido.</p>
+  <div class="meta">
+    <span class="pill">Fase 1 · sitio vivo</span>
+    <span class="pill">V-01 … V-06</span>
+    <span class="pill">ES · EN · contacto</span>
+  </div>
+  <section>
+    <h2>Problema de esta fase</h2>
+    <p>Hace falta una presencia pública clara (quién es, qué hace, cómo contactarlo) en español e inglés, desplegada y medible con el proceso Codiva.</p>
+  </section>
+  <section>
+    <h2>Flujo</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Visitante abre / o /en/.</span></li>
+      <li><span class="n">2</span><span>Recorre hero → about → experiencia → skills → estudios.</span></li>
+      <li><span class="n">3</span><span>Opcional cambia idioma.</span></li>
+      <li><span class="n">4</span><span>Envía el formulario de contacto.</span></li>
+      <li><span class="n">5</span><span>Recibe feedback en pantalla; el mensaje queda guardado.</span></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Incluido</h2>
+    <ul>
+      <li>V-01 Hero / perfil: marca, foto, rol, tagline, redes.</li>
+      <li>V-02 About.</li>
+      <li>V-03 Experience (roles + bullets).</li>
+      <li>V-04 Skills (técnicas + soft).</li>
+      <li>V-05 Education (+ idiomas).</li>
+      <li>V-06 Contact (formulario + honeypot + Supabase insert / fallback email).</li>
+      <li>SEO básico: canonical, hreflang, OG, Person JSON-LD, sitemap.</li>
+      <li>Deploy: push main → GitHub Actions → Vercel.</li>
+      <li>Proceso: docs/, rules, panel, L-*/C-* (backfill).</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Fuera de esta fase</h2>
+    <p>No hay CMS, blog, auth, admin de mensajes en UI, ni suite de tests en código. Fases siguientes solo con alcance nuevo.</p>
+  </section>
+  <footer>Codiva proceso × rac-mart — diciembre 2026. Este documento no fija precio. Stack documentado en arquitectura.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* rac-mart · tokens de identidad (Fase 1)
+   Espejo de :root en src/styles/global.css. Proto y panel los usan. */
+
+:root {
+  --ink: #16140f;
+  --muted: #5c564c;
+  --paper: #f7f7f5;
+  --gold: #b08c25;
+  --gold-deep: #6f5410;
+  --line: #e4e0d8;
+  --display: "Outfit", system-ui, sans-serif;
+  --text: "Source Serif 4", Georgia, serif;
+  --page: 68rem;
+
+  /* Alias panel (herramienta interna oscura) */
+  --panel-bg: #14110e;
+  --panel-ink: #f6f1e8;
+  --panel-muted: #b7a99a;
+  --panel-line: #3e342c;
+  --panel-ok: #3d9a6a;
+  --panel-wa: #c4a035;
+  --panel-er: #c45c4a;
+}

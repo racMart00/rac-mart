@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rac-mart — Prototipo de vistas · Fase 1</title>
+<link rel="stylesheet" href="../identidad/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--text)}
+  h1,h2,h3,.mark{font-family:var(--display)}
+  .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:2}
+  .top h1{margin:0;font-size:1.35rem}
+  .top p{margin:0;color:var(--muted);font-size:.9rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:12px/1.4 var(--display)}
+  .chip.on{border-color:var(--gold-deep);color:var(--gold-deep)}
+  .layout{display:grid;grid-template-columns:14rem minmax(0,1fr) 16rem;gap:16px;padding:16px 24px;min-height:70vh}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+  .card h2{margin:0 0 12px;font-size:1rem;color:var(--gold-deep)}
+  .jump{display:flex;flex-direction:column;gap:6px}
+  .jump button{text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+  .jump button:hover{background:#f0eee8}
+  .jump button.on{border-color:var(--gold);background:#f7f1df}
+  .jump b{display:block;font-family:var(--display);color:var(--gold-deep);font-size:.85rem}
+  .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-height:28rem}
+  .chrome{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#ebe7df;font:12px var(--display);color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#c4bbb0}
+  .wire{padding:20px;max-width:42rem;margin:0 auto}
+  .bar{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;font-family:var(--display);font-size:.85rem}
+  .bar .mark{font-weight:700;letter-spacing:.04em}
+  .bar nav{display:flex;gap:10px;flex:1;flex-wrap:wrap;color:var(--muted)}
+  .hero{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;margin-bottom:24px}
+  .ph{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ddd8ce,#cfc8bb)}
+  .hero h3{margin:0;font-size:1.6rem;line-height:1.15}
+  .muted{color:var(--muted)}
+  .gold{color:var(--gold-deep)}
+  .block{margin:0 0 20px}
+  .block h4{margin:0 0 8px;font-family:var(--display);font-size:1.05rem}
+  .line{height:10px;background:#ebe7df;border-radius:4px;margin:6px 0}
+  .line.s{width:55%}.line.m{width:78%}.line.l{width:92%}
+  .role{display:grid;grid-template-columns:5.5rem 1fr;gap:10px;margin:10px 0;font-size:.9rem}
+  .form label{display:block;font-family:var(--display);font-size:.85rem;margin:10px 0 4px}
+  .form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:#fafaf8}
+  .form button{margin-top:12px;border:0;border-radius:8px;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--display);cursor:pointer}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.9rem;margin:0}
+  .kv dt{color:var(--muted)}.kv dd{margin:0}
+  .hidden{display:none}
+  footer{padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:8px}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Prototipo · Fase 1</h1>
+      <p>rac-mart — inventario de secciones (backfill del sitio vivo)</p>
+    </div>
+    <div class="chips">
+      <span class="chip on">Web 1280</span>
+      <span class="chip">ES / EN</span>
+      <span class="chip">V-01…V-06</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="card">
+      <h2>Inventario</h2>
+      <div class="jump" id="jump">
+        <button type="button" data-v="V-01" class="on"><b>V-01</b><span>Hero / perfil</span></button>
+        <button type="button" data-v="V-02"><b>V-02</b><span>About</span></button>
+        <button type="button" data-v="V-03"><b>V-03</b><span>Experience</span></button>
+        <button type="button" data-v="V-04"><b>V-04</b><span>Skills</span></button>
+        <button type="button" data-v="V-05"><b>V-05</b><span>Education</span></button>
+        <button type="button" data-v="V-06"><b>V-06</b><span>Contact</span></button>
+      </div>
+    </aside>
+
+    <section class="card">
+      <h2>Wireframe</h2>
+      <div class="frame">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>https://rac-mart.com/</span></div>
+        <div class="wire">
+          <div class="bar">
+            <span class="mark">RAC MART</span>
+            <nav>Experiencia · Habilidades · Estudios · Contacto</nav>
+            <span>EN</span>
+          </div>
+
+          <div id="w-V-01">
+            <div class="hero">
+              <div class="ph" aria-hidden="true"></div>
+              <div>
+                <h3>Rafael A.<br>Castillo Martínez</h3>
+                <p class="muted">también racMart</p>
+                <p class="gold">Project Manager · Codiva.dev</p>
+                <div class="line m"></div>
+                <p class="muted">Anna Regina, Guyana</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="w-V-02" class="hidden block">
+            <h4>Perfil</h4>
+            <div class="line l"></div><div class="line l"></div><div class="line m"></div>
+          </div>
+
+          <div id="w-V-03" class="hidden block">
+            <h4>Experiencia</h4>
+            <div class="role"><span class="muted">2024—</span><div><strong>Project Manager</strong><div class="line m"></div><div class="line s"></div></div></div>
+            <div class="role"><span class="muted">…</span><div><strong>Roles anteriores</strong><div class="line m"></div></div></div>
+          </div>
+
+          <div id="w-V-04" class="hidden block">
+            <h4>Habilidades</h4>
+            <div class="line m"></div><div class="line s"></div>
+            <h4 style="margin-top:16px">Soft</h4>
+            <div class="line m"></div><div class="line s"></div>
+          </div>
+
+          <div id="w-V-05" class="hidden block">
+            <h4>Estudios</h4>
+            <div class="line m"></div><div class="line s"></div>
+            <h4 style="margin-top:16px">Idiomas</h4>
+            <div class="line s"></div>
+          </div>
+
+          <div id="w-V-06" class="hidden block">
+            <h4>Contacto</h4>
+            <p class="muted">Nombre, email, mensaje. Honeypot oculto. Insert Supabase o fallback email.</p>
+            <form class="form" onsubmit="return false">
+              <label>Nombre<input type="text" placeholder="Tu nombre"></label>
+              <label>Email<input type="email" placeholder="tu@email.com"></label>
+              <label>Mensaje<textarea rows="3" placeholder="Mensaje"></textarea></label>
+              <button type="submit">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Ficha</h2>
+      <dl class="kv" id="ficha">
+        <dt>ID</dt><dd>V-01</dd>
+        <dt>Nombre</dt><dd>Hero / perfil</dd>
+        <dt>App</dt><dd>Page.astro · hero</dd>
+        <dt>Tokens</dt><dd>papel · oro · Outfit</dd>
+        <dt>C-*</dt><dd>C-01…C-04, C-12</dd>
+      </dl>
+      <p class="muted" style="margin-top:16px;font-size:.85rem">Una sola página; las V-* son secciones, no rutas. Proto ↔ app: mismos bloques.</p>
+    </aside>
+  </div>
+
+  <section class="card" style="margin:0 24px 24px">
+    <h2>Inventario tabular</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--line)"><th>ID</th><th>Sección</th><th>Ancla ES / EN</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--line)"><td>V-01</td><td>Hero / perfil</td><td>— / —</td><td>Brand hero-level</td></tr>
+        <tr style="border-bottom:1px solid var(--line)"><td>V-02</td><td>About</td><td>#perfil / #profile</td><td>Quién es</td></tr>
+        <tr style="border-bottom:1px solid var(--line)"><td>V-03</td><td>Experience</td><td>#experiencia / #experience</td><td>Carrera</td></tr>
+        <tr style="border-bottom:1px solid var(--line)"><td>V-04</td><td>Skills</td><td>#habilidades / #skills</td><td>Capacidad</td></tr>
+        <tr style="border-bottom:1px solid var(--line)"><td>V-05</td><td>Education</td><td>#estudios / #education</td><td>Formación</td></tr>
+        <tr><td>V-06</td><td>Contact</td><td>#contacto / #contact</td><td>Acción de contacto</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>Codiva proceso × rac-mart — diciembre 2026. Mid-fi web; fidelidad a Page.astro + ContactForm.</footer>
+
+<script>
+const meta = {
+  'V-01': { nombre: 'Hero / perfil', app: 'Page.astro · hero', c: 'C-01…C-04, C-12' },
+  'V-02': { nombre: 'About', app: 'Page.astro · about', c: 'C-05' },
+  'V-03': { nombre: 'Experience', app: 'Page.astro · roles', c: 'C-05, C-06' },
+  'V-04': { nombre: 'Skills', app: 'Page.astro · skills', c: 'C-05, C-07' },
+  'V-05': { nombre: 'Education', app: 'Page.astro · studies', c: 'C-05' },
+  'V-06': { nombre: 'Contact', app: 'ContactForm.astro', c: 'C-08…C-10' },
+};
+const jump = document.getElementById('jump');
+const ficha = document.getElementById('ficha');
+function show(id) {
+  jump.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === id));
+  Object.keys(meta).forEach(k => {
+    const el = document.getElementById('w-' + k);
+    if (!el) return;
+    if (k === 'V-01') el.classList.toggle('hidden', id !== 'V-01');
+    else el.classList.toggle('hidden', id !== k);
+  });
+  // Keep chrome+bar always; show selected section wire
+  const m = meta[id];
+  ficha.innerHTML = `<dt>ID</dt><dd>${id}</dd><dt>Nombre</dt><dd>${m.nombre}</dd><dt>App</dt><dd>${m.app}</dd><dt>Tokens</dt><dd>papel · oro · Outfit</dd><dt>C-*</dt><dd>${m.c}</dd>`;
+}
+jump.addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]');
+  if (b) show(b.dataset.v);
+});
+</script>
+</body>
+</html>

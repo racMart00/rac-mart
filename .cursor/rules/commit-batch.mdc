@@ -1,0 +1,12 @@
+---
+description: Techo de 50 archivos pendientes. Sin push a main sin OK.
+alwaysApply: true
+---
+
+# Tamaño de commit
+
+Cuenta archivos distintos con cambios. Al llegar a **50**, haz un commit. No acumules más.
+
+Si el usuario no pidió commit en ese turno, no commitees: avisa el conteo.
+
+El mensaje empieza por `X.Y.Z` y el resto va en inglés. Sin push a `main` sin OK explícito.

@@ -1,0 +1,18 @@
+---
+description: Las secciones V-* del prototipo y la app dicen lo mismo.
+alwaysApply: true
+---
+
+# Proto ↔ app
+
+V-01…V-06 viven en los dos lados:
+
+- Proto: `docs/artefactos/prototipos/rac-mart-fase1-prototipo.html`
+- App: `src/components/Page.astro` + `ContactForm.astro`
+- Copy: `src/data/profile.ts`
+- Tokens: `docs/artefactos/identidad/tokens.css` y `src/styles/global.css`
+- Componentes: `docs/dev/componentes-compartidos.md` (C-*)
+- Lógica: `docs/dev/reglas-logicas.md` (L-*)
+
+Si cambias hero, nav, formulario o secciones en un lado, cámbialo en el otro antes de cerrar.
+Si el bloque se repite en 2+ sitios, regístralo como C-* y reutiliza el componente.

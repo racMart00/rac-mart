@@ -1,0 +1,17 @@
+---
+description: Revisión al cerrar cada tarea
+alwaysApply: true
+---
+
+# Cierre
+
+1. El resultado coincide con el pedido.
+2. Panel o PROGRESO quedaron medidos.
+3. No inventaste secciones, tablas ni reglas de contacto.
+4. No hay secretos en el diff.
+5. `temp/` de esta tarea está vacío.
+6. Si tocaste `src/`, corre `npm run build` cuando el cambio lo merezca.
+7. Di qué quedó, cómo comprobarlo en ≤5 min y qué decidiste.
+8. Si el panel ya se abrió hoy, pide recarga manual.
+9. Si tocaste una V-*, el prototipo y la app dicen lo mismo.
+10. Si hay una mejora de proceso, dila.

@@ -1,0 +1,20 @@
+---
+description: Si no sabes el hábito, mira Andy's Arcade. No copies su marca.
+alwaysApply: true
+---
+
+# Mirar Andy's Arcade
+
+1. Mira el equivalente en Andy's Arcade.
+2. Adáptalo a rac-mart (Astro/web).
+3. Aplica esa solución.
+
+| Qué | Andy's Arcade | rac-mart |
+|-----|---------------|----------|
+| App | `D:\Cursor-T\andys-arcade\` | `D:\Cursor-T\rac-mart\` |
+| Artefactos | `docs\` del twin | `docs\` de este repo |
+| Panel | `docs\coordinacion\` | `docs\coordinacion\` |
+| Stack | Flutter + Supabase | Astro + Supabase |
+
+No copies el ámbar arcade `#F5A524`, pantallas V de renta, ni Flutter.
+No copies la Salvia FinBot ni el azul Inquilia.

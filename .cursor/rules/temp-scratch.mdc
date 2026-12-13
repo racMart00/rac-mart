@@ -1,0 +1,8 @@
+---
+description: Scratch solo en temp/ — borrar al cerrar
+alwaysApply: true
+---
+
+# Scratch
+
+Todo temporal va en `temp/` (gitignore). Al cerrar la tarea, bórralo. No dejes scratch en `src/` ni en la raíz.

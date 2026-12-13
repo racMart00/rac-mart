@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura de software · Fase 1</title>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'; mermaid.initialize({startOnLoad:true,theme:'neutral'});</script>
+<style>
+:root{--ink:#1a1a1a;--muted:#555;--line:#ccc;--accent:#1e4d7b;--bg-soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+h1{font-size:36px;line-height:1.15;margin:8px 0;border-bottom:3px solid var(--accent);padding-bottom:10px}
+.lead{color:var(--muted);font-size:18px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.pill{border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 16px;break-inside:avoid}
+h2{font-size:20px;margin:0 0 10px;color:var(--accent)}
+.table-card{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{text-align:left;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);background:var(--bg-soft);padding:8px 10px}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+pre,code{font-family:Consolas,monospace;font-size:12px}
+pre{background:var(--bg-soft);padding:12px;overflow:auto;border-radius:8px}
+.info{background:#e8f0f8;border-left:4px solid var(--accent);padding:12px 14px;border-radius:0 8px 8px 0}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">rac-mart · Arquitectura</p>
+<h1>Arquitectura de software</h1>
+<p class="lead">Guía para quien mantiene la fase 1. Sitio estático Astro bilingüe con formulario de contacto vía Supabase y deploy en Vercel.</p>
+<div class="meta">
+  <span class="pill">Un documento por fase</span>
+  <span class="pill">Backfill</span>
+  <span class="pill">diciembre 2026</span>
+  <span class="pill">Arquitectura</span>
+</div>
+
+<section>
+<h2>1. Qué estamos construyendo</h2>
+<p>Sitio personal en <code>https://rac-mart.com</code>. Español en <code>/</code>, inglés en <code>/en/</code>. Una composición one-page: hero, about, experiencia, skills, estudios, contacto. Datos de copy en <code>src/data/profile.ts</code>. Contacto inserta en Supabase proyecto <code>racmart</code> tabla <code>contact_messages</code>.</p>
+<p>Secciones: V-01 Hero, V-02 About, V-03 Experience, V-04 Skills, V-05 Education, V-06 Contact.</p>
+</section>
+
+<section>
+<h2>2. Cómo se parte</h2>
+<p>Un repositorio: <code>rac-mart</code>. No hay app Flutter ni segundo repo. Artefactos Codiva viven en <code>docs/</code> (in-repo).</p>
+</section>
+
+<section>
+<h2>3. Estructura de código</h2>
+<pre>docs/  public/  src/  supabase/  .github/workflows/
+.gitignore  AGENTS.md  ARTEFACTOS.md  CLAUDE.md
+astro.config.mjs  package.json  README.md  vercel.json</pre>
+<pre>src/
+  pages/index.astro
+  pages/en/index.astro
+  layouts/Base.astro
+  components/Page.astro
+  components/ContactForm.astro
+  data/profile.ts
+  styles/global.css</pre>
+<div class="table-card">
+<table>
+<thead><tr><th>Pieza</th><th>Rol</th></tr></thead>
+<tbody>
+<tr><td>pages</td><td>Rutas ES/EN; pasan locale a Page</td></tr>
+<tr><td>Base.astro</td><td>HTML shell, fonts, OG, hreflang, JSON-LD</td></tr>
+<tr><td>Page.astro</td><td>Todas las secciones V-01…V-05 + shell</td></tr>
+<tr><td>ContactForm.astro</td><td>V-06 cliente; insert anon</td></tr>
+<tr><td>profile.ts</td><td>site + copy.es/en + personJsonLd</td></tr>
+</tbody>
+</table>
+</div>
+<p>Código en inglés. UI en el idioma de la página. Secretos: <code>PUBLIC_SUPABASE_URL</code>, <code>PUBLIC_SUPABASE_ANON_KEY</code>.</p>
+</section>
+
+<section>
+<h2>4. Flujo de datos (contacto)</h2>
+<div class="mermaid">
+flowchart LR
+  Browser[Browser form] -->|insert anon| SB[(Supabase contact_messages)]
+  Browser -->|sin env| Fallback[Mensaje email directo]
+</div>
+<p class="info">RLS: solo INSERT para anon/authenticated. Honeypot <code>company</code> corta bots en cliente.</p>
+</section>
+
+<section>
+<h2>5. Deploy</h2>
+<p>Push a <code>main</code> → <code>.github/workflows/deploy.yml</code>: Node 22, <code>npm ci</code>, <code>vercel pull</code>, <code>vercel build --prod</code>, <code>vercel deploy --prebuilt --prod</code>.</p>
+</section>
+
+<section>
+<h2>6. Reglas que el código no salta</h2>
+<ul>
+  <li>No inventar secciones/rutas/tablas (L-*).</li>
+  <li>Copy solo desde <code>profile.ts</code>.</li>
+  <li>Sin service role en el cliente.</li>
+  <li>Proto ↔ app: <code>docs/artefactos/prototipos/</code> y <code>src/components/</code>.</li>
+</ul>
+</section>
+
+<footer>Codiva proceso × rac-mart — diciembre 2026. Twin estructural: Andy's Arcade (no Flutter).</footer>
+</main>
+</body>
+</html>

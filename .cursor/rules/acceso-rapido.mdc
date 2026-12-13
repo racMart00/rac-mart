@@ -1,0 +1,12 @@
+---
+description: >-
+  Frase corta de release. Si el usuario dice «commit + sincro», ejecuta
+  ship-release.mdc sin pedir el prompt largo.
+alwaysApply: true
+---
+
+# Acceso rápido
+
+`commit + sincro` ejecuta el envío de `ship-release.mdc`: versión, nota en PROGRESO, commit y `git push` de la rama actual. Push a `main` dispara Actions → Vercel (`https://rac-mart.com`).
+
+No pidas que reescriba el prompt largo. Sin APK, Drive, AAB ni Play Console.

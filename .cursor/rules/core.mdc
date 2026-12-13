@@ -1,0 +1,22 @@
+---
+description: Límites cortos de rac-mart para cualquier tarea.
+alwaysApply: true
+---
+
+# rac-mart
+
+Sitio personal bilingüe (Astro) de Rafael A. Castillo Martínez. Español en `/`, inglés en `/en/`. Código en `src/`.
+
+No inventes secciones, rutas, tablas ni reglas de contacto. Si falta un hecho, pregunta o déjalo pendiente en el artefacto.
+
+`PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_ANON_KEY` llegan solo por env / `.env` (gitignored). Nunca en el repo ni en logs. El service role no entra en el cliente.
+
+Nombres de código en inglés. Textos de UI en el idioma de la página (es o en).
+
+Fuente de verdad: `docs/artefactos/` (ver `ARTEFACTOS.md`). `docs/dev/` es local y no se commitea. Deriva código↔artefacto = hallazgo, no improvises.  
+UI repetida: `docs/dev/componentes-compartidos.md` (C-*).  
+Reglas de producto del día: `docs/dev/reglas-logicas.md` (L-*).
+
+Stack de esta fase: Astro 7, Tailwind 4, Supabase JS (insert anon), Vercel vía GitHub Actions.
+
+Hábitos: panel una vez al día (`day-start`); browser/dev se piden (`pedir-humano`); mejoras de proceso se dicen en voz (`criterio-solucion`).

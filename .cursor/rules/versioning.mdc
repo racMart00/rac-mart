@@ -1,0 +1,22 @@
+---
+description: Versión X.Y.Z en package.json.
+alwaysApply: true
+---
+
+# Versión
+
+La fuente es `version` en `package.json`: `X.Y.Z`. El commit usa `X.Y.Z` al inicio del mensaje.
+
+Alinea antes de commitear:
+
+- `package.json` → `version`
+
+El mensaje empieza por `X.Y.Z` y el resto va en inglés.
+
+Un parche sube `Z`. Una feature o sección nueva sube `Y` y deja `Z` en 0.
+
+## Fase 1 y cierre
+
+`X` se queda en 0 mientras documentamos/medimos (`0.0.1` hoy). Cuando el dueño declare la Fase 1 **terminada** (artefactos + panel OK), versión → **`1.0.0`** y se anotan NUCLEO, PROGRESO y panel.
+
+A partir de ahí, cada pedido = feature (`Y+1`) + artefactos del lote. No adelantar `1.0.0` sin esa declaración.

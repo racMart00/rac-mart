@@ -25,3 +25,10 @@ supabase/.temp/
 
 # jetbrains setting folder
 .idea/
+
+# scratch
+temp/
+!temp/.gitkeep
+
+# Local dev-only (panel, calificaciones, C-*, L-*). Not a product artefact.
+/docs/dev/
