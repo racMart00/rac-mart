@@ -1,0 +1,103 @@
+---
+import type { Copy } from "../data/profile";
+
+interface Props {
+  locale: Copy["htmlLang"];
+  form: Copy["form"];
+  note: string;
+}
+
+const { locale, form, note } = Astro.props;
+---
+
+<form
+  class="form"
+  data-contact
+  data-locale={locale}
+  data-msg-ok={form.ok}
+  data-msg-err={form.err}
+  data-msg-invalid={form.invalid}
+  data-msg-missing={form.missing}
+  data-msg-sending={form.sending}
+  data-msg-send={form.send}
+  novalidate
+>
+  <p class="hp" aria-hidden="true">
+    <label>
+      Company
+      <input name="company" type="text" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+  <label>
+    {form.name}
+    <input name="name" type="text" autocomplete="name" required maxlength="120" />
+  </label>
+  <label>
+    {form.email}
+    <input name="email" type="email" autocomplete="email" required maxlength="200" />
+  </label>
+  <label>
+    {form.message}
+    <textarea name="message" rows="5" required maxlength="4000"></textarea>
+  </label>
+  <p class="form-note">{note}</p>
+  <button type="submit">{form.send}</button>
+  <p class="form-status" role="status"></p>
+</form>
+
+<script>
+  import { createClient } from "@supabase/supabase-js";
+
+  function bind() {
+    const form = document.querySelector<HTMLFormElement>("form[data-contact]");
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+    const status = form.querySelector<HTMLElement>(".form-status");
+    const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!status || !button) return;
+      status.textContent = "";
+
+      const data = new FormData(form);
+      if (String(data.get("company") || "").trim()) return;
+
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !emailOk || !message) {
+        status.textContent = form.dataset.msgInvalid || "";
+        return;
+      }
+
+      const url = import.meta.env.PUBLIC_SUPABASE_URL;
+      const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+      if (!url || !key) {
+        status.textContent = form.dataset.msgMissing || "";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = form.dataset.msgSending || "";
+      const supabase = createClient(url, key);
+      const { error } = await supabase.from("contact_messages").insert({
+        name,
+        email,
+        message,
+        locale: form.dataset.locale === "en" ? "en" : "es",
+      });
+      button.disabled = false;
+      button.textContent = form.dataset.msgSend || "";
+      if (error) {
+        status.textContent = form.dataset.msgErr || "";
+        return;
+      }
+      form.reset();
+      status.textContent = form.dataset.msgOk || "";
+    });
+  }
+
+  document.addEventListener("astro:page-load", bind);
+</script>

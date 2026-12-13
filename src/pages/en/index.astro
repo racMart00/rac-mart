@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import Page from "../../components/Page.astro";
+import { copy } from "../../data/profile";
+
+const t = copy.en;
+---
+
+<Base locale="en" title={t.title} description={t.description} path="/en/" ogLocale={t.ogLocale}>
+  <Page locale="en" />
+</Base>

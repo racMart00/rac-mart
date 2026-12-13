@@ -1,0 +1,171 @@
+---
+import ContactForm from "./ContactForm.astro";
+import { copy, site, type Locale } from "../data/profile";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const home = locale === "es" ? "/" : "/en/";
+const ids = {
+  about: locale === "es" ? "perfil" : "profile",
+  experience: locale === "es" ? "experiencia" : "experience",
+  skills: locale === "es" ? "habilidades" : "skills",
+  education: locale === "es" ? "estudios" : "education",
+  contact: locale === "es" ? "contacto" : "contact",
+};
+---
+
+<a class="skip" href={`#${ids.about}`}>{t.skip}</a>
+<header class="bar">
+  <a class="mark" href={home} aria-label="RAC MART">
+    <img src="/logo.png" width="512" height="512" alt="RAC MART" />
+  </a>
+  <nav aria-label={locale === "es" ? "Secciones" : "Sections"}>
+    {
+      t.nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))
+    }
+  </nav>
+  <p class="langs">
+    <span class="sr-only">{t.langLabel}</span>
+    <a href={t.otherLang.href} hrefLang={locale === "es" ? "en" : "es"}>{t.otherLang.label}</a>
+  </p>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <img
+      class="portrait"
+      src="/photo.webp"
+      width="199"
+      height="199"
+      alt={site.name}
+    />
+    <div class="hero-copy">
+      <h1>
+        Rafael A.<br />Castillo Martínez
+      </h1>
+      <p class="aka">{t.aka}</p>
+      <svg class="arc" viewBox="0 0 280 36" aria-hidden="true">
+        <path d="M4 26C78 26 132 6 276 16" />
+      </svg>
+      <p class="role">
+        <a href={site.worksFor.url}>{t.role}</a>
+      </p>
+      <p class="tagline">{t.tagline}</p>
+      <p class="where">{site.location}</p>
+    </div>
+  </section>
+
+  <section id={ids.about} class="block">
+    <h2>{t.aboutTitle}</h2>
+    <p class="lede">{t.about}</p>
+  </section>
+
+  <section id={ids.experience} class="block">
+    <h2>{t.experienceTitle}</h2>
+    <ol class="roles">
+      {
+        t.roles.map((role) => (
+          <li>
+            <article class="role">
+              <p class="when">
+                <time datetime={role.start}>{role.period}</time>
+              </p>
+              <div>
+                <h3>{role.title}</h3>
+                <p class="org">{role.org}</p>
+                <ul>
+                  {role.bullets.map((bullet) => (
+                    <li>
+                      <strong>{bullet.title}</strong>
+                      <span>{bullet.body}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id={ids.skills} class="block">
+    <h2>{t.skillsTitle}</h2>
+    <dl class="skills">
+      {
+        t.technical.map((group) => (
+          <>
+            <dt>{group.label}</dt>
+            <dd>{group.items}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <h3 class="sub">{t.softTitle}</h3>
+    <ul class="soft">
+      {
+        t.soft.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <span>{item.body}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id={ids.education} class="block">
+    <h2>{t.educationTitle}</h2>
+    <ol class="studies">
+      {
+        t.studies.map((study) => (
+          <li>
+            <p class="when">
+              <time datetime={study.start}>{study.period}</time>
+            </p>
+            <div>
+              <h3>{study.title}</h3>
+              <p class="org">{study.school}</p>
+              <p class="where">{study.place}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <h3 class="sub">{t.languagesTitle}</h3>
+    <ul class="langs-list">
+      {
+        t.languages.map((language) => (
+          <li>
+            <strong>{language.name}</strong>
+            <span>{language.level}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id={ids.contact} class="block contact">
+    <div>
+      <h2>{t.contactTitle}</h2>
+      <p class="lede">{t.contactLead}</p>
+      <ul class="channels">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.sameAs[0]}>LinkedIn</a></li>
+        <li><a href={site.sameAs[1]}>GitHub</a></li>
+        <li><a href={site.sameAs[2]}>X</a></li>
+      </ul>
+    </div>
+    <ContactForm locale={locale} form={t.form} note={t.contactNote} />
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>{site.name}</p>
+</footer>
