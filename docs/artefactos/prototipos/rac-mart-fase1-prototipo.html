@@ -190,6 +190,7 @@
     transform:translate3d(var(--tx),calc(var(--ty) + 8px),0) rotate(var(--rot))
   }
   .beat.is-active .tile{animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards}
+  .beat.is-active .tile.is-placed{opacity:1 !important}
   .beat.is-active .tile.t1{animation-delay:.03s}
   .beat.is-active .tile.t2{animation-delay:.08s}
   .beat.is-active .tile.t3{animation-delay:.13s}
@@ -1636,49 +1637,32 @@
     return items.some((other) => other !== it && boxesHit(box, tileBox(other), 8));
   }
 
-  /* La saca lo mínimo: justo encima del breadcrumb, o al hueco de al lado. */
+  function clampPos(it, bounds) {
+    let box = tileBox(it);
+    if (box.right > bounds.right) it.tx -= box.right - bounds.right;
+    if (box.left < bounds.left) it.tx += bounds.left - box.left;
+    box = tileBox(it);
+    if (box.bottom > bounds.bottom) it.ty -= box.bottom - bounds.bottom;
+    if (box.top < bounds.top) it.ty += bounds.top - box.top;
+  }
+
+  /* Solo la que pisa breadcrumb, logros o música. Reaparece dentro de la vista. */
   function parkCovered(items, bounds) {
     const chrome = chromeObstacles();
-    const hud = chrome.find((obs) => obs.kind === 'hud');
-    const free = (it) => inBounds(it, bounds) && !hitsChrome(it, chrome) && !hitsTile(it, items);
     items.forEach((it) => {
-      if (free(it)) return;
+      const box0 = tileBox(it);
+      const hit = chrome.find((obs) => boxesHit(box0, obs, 0));
+      if (!hit) return;
       const tx0 = it.tx;
       const ty0 = it.ty;
-      if (hud && boxesHit(tileBox(it), hud, 0)) {
-        const box = tileBox(it);
-        it.ty -= (box.bottom - (hud.top - 10));
+      if (hit.kind === 'rack') it.tx += (hit.right + 12) - box0.left;
+      else it.ty -= (box0.bottom - (hit.top - 12));
+      clampPos(it, bounds);
+      for (let i = 0; i < 8 && (hitsChrome(it, chrome) || hitsTile(it, items) || !inBounds(it, bounds)); i++) {
+        it.ty -= 18;
+        clampPos(it, bounds);
       }
-      for (let pass = 0; pass < 16 && !free(it); pass++) {
-        const box = tileBox(it);
-        const obs = chrome.find((o) => boxesHit(box, o, 0));
-        if (obs) {
-          if (obs.kind === 'hud' || box.bottom > obs.top) it.ty -= (box.bottom - obs.top) + 10;
-          else it.tx += (box.left < obs.left ? -(obs.left - box.left) - 10 : (box.right - obs.right) + 10);
-          continue;
-        }
-        const other = items.find((o) => o !== it && boxesHit(box, tileBox(o), 8));
-        if (other) {
-          const b = tileBox(other);
-          const ox = Math.min(box.right, b.right) - Math.max(box.left, b.left);
-          const oy = Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top);
-          if (ox < oy) it.tx += ((box.left + box.right) / 2 >= (b.left + b.right) / 2 ? 1 : -1) * (ox + 10);
-          else it.ty += ((box.top + box.bottom) / 2 >= (b.top + b.bottom) / 2 ? 1 : -1) * (oy + 10);
-          continue;
-        }
-        if (box.bottom > bounds.bottom) it.ty -= box.bottom - bounds.bottom + 6;
-        else if (box.right > bounds.right) it.tx -= box.right - bounds.right + 6;
-        else if (box.left < bounds.left) it.tx += bounds.left - box.left + 6;
-        else if (box.top < bounds.top) it.ty += bounds.top - box.top + 6;
-        else break;
-      }
-      if (!free(it) && hud) {
-        const right = Math.min(bounds.right, hud.right) - 6;
-        it.tx = right - it.w - it.l;
-        it.ty = (hud.top - 12 - it.h) - it.t;
-        for (let i = 0; i < 18 && !free(it); i++) it.ty -= 20;
-      }
-      if (hitsChrome(it, chrome)) {
+      if (!inBounds(it, bounds) || hitsChrome(it, chrome)) {
         it.tx = tx0;
         it.ty = ty0;
         return;
@@ -1698,7 +1682,7 @@
         s.el.style.setProperty('--tx', s.tx.toFixed(2) + 'px');
         s.el.style.setProperty('--ty', s.ty.toFixed(2) + 'px');
         s.el.classList.remove('glitch-out');
-        s.el.classList.add('glitch-in');
+        s.el.classList.add('glitch-in', 'is-placed');
       });
       settleTimer = setTimeout(() => {
         jumps.forEach((s) => s.el.classList.remove('glitch-in'));
