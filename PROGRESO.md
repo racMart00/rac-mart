@@ -47,3 +47,5 @@ Actualizado: 2026-12-14.
 **0.5.2** — Preload era faces (no CDN flash of previous avatar); Pendulum Road is user Play/Pausa only (Chrome blocks autoplay).
 
 **0.5.3** — Drop prototype/PRODUCTO side watermarks; soundtrack −60% (background level).
+
+**0.5.4** — Dedupe Evoland beat cards (location once on Identidad; unique tiles per vista).
