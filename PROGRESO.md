@@ -49,3 +49,5 @@ Actualizado: 2026-12-14.
 **0.5.3** — Drop prototype/PRODUCTO side watermarks; soundtrack −60% (background level).
 
 **0.5.4** — Dedupe Evoland beat cards (location once on Identidad; unique tiles per vista).
+
+**0.5.5** — Evoland beats use full CV/LinkedIn copy from `cv-source` (no truncated bullets, no meta filler, no within-vista echo).

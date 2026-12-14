@@ -270,7 +270,9 @@
   .org{margin:.35rem 0 0;color:var(--muted);font-size:.9rem}
   .body{margin:.4rem 0 0}
   ul.clean{margin:.45rem 0 0;padding:0;list-style:none}
-  ul.clean li{margin:.3rem 0;padding-left:.7rem;border-left:2px solid var(--accent);font-size:.92rem}
+  ul.clean li{margin:.35rem 0;padding-left:.7rem;border-left:2px solid var(--accent);font-size:.86rem;line-height:1.35}
+  ul.clean li b{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.04em;color:var(--accent);margin-bottom:.15rem}
+  .tile .body.long{font-size:.86rem;line-height:1.4}
   .tag{display:inline-block;margin-top:.55rem;padding:3px 7px;border:1px solid var(--accent);color:var(--accent);font-family:var(--display);font-size:.6rem;letter-spacing:.05em}
   .channels{display:grid;gap:8px;margin-top:.55rem}
   .channels a{
@@ -358,12 +360,11 @@
   .b0 .c{grid-column:1;grid-row:2;--tx:10px;--ty:8px;--rot:-.4deg}
   .b0 .d{grid-column:2;grid-row:2;--tx:4px;--ty:14px;--rot:.4deg}
 
-  .b1{grid-template-columns:.9fr 1.35fr .85fr;grid-template-rows:auto auto auto;gap:18px 8px}
+  .b1{grid-template-columns:.9fr 1.35fr .85fr;grid-template-rows:auto auto;gap:18px 8px}
   .b1 .a{grid-column:1;grid-row:1 / span 2;--tx:8px;--ty:-12px;--rot:1.4deg}
-  .b1 .b{grid-column:2;grid-row:1 / span 2;--tx:-14px;--ty:10px;--rot:-.7deg}
-  .b1 .c{grid-column:3;grid-row:1;--tx:18px;--ty:4px;--rot:2.2deg}
-  .b1 .d{grid-column:3;grid-row:2;--tx:6px;--ty:20px;--rot:-1deg}
-  .b1 .e{grid-column:2;grid-row:3;--tx:22px;--ty:-6px;--rot:.5deg}
+  .b1 .b{grid-column:2;grid-row:1;--tx:-14px;--ty:10px;--rot:-.7deg}
+  .b1 .c{grid-column:3;grid-row:1 / span 2;--tx:18px;--ty:4px;--rot:2.2deg}
+  .b1 .d{grid-column:2;grid-row:2;--tx:6px;--ty:12px;--rot:-.4deg}
 
   .b2{grid-template-columns:1.4fr .7fr 1fr;gap:4px 26px}
   .b2 .a{grid-column:1 / span 2;grid-row:1 / span 2;--tx:-16px;--ty:8px;--rot:-1.5deg}
@@ -511,200 +512,215 @@
 
   <div class="rail" id="rail" tabindex="0">
 
-    <!-- 0 -->
+    <!-- 0 · Portada -->
     <section class="beat" data-era="0" data-face="1bit" data-proto="1"
-      data-tip-title="Inicio" data-tip="Presentación personal."
+      data-tip-title="Inicio" data-tip="Portada del recorrido."
       data-crumb="Inicio"
       data-ach="boot" data-ach-label="Historia lista" data-ach-icon="i-boot"
       data-unlock="LOGRO · HISTORIA LISTA" data-body="Empieza el recorrido por tu trayectoria."
-      data-extra="Extra: de Bayamo a Guyana, de estudiante a Project Manager.">
+      data-extra="Extra: de Bayamo (2014) al rol PM actual en Codiva.dev.">
       <div class="stage">
         <div class="bento b0">
           <div class="tile a t1">
             <div class="mark">RAC MART</div>
             <h2 class="h">Rafael A. Castillo Martínez</h2>
-            <p class="org">Project Manager · ingeniero con visión empresarial</p>
-            <p class="body">Lidero producto y tecnología desde discovery hasta release. Esta página cuenta esa línea en el tiempo.</p>
+            <p class="org">Ingeniero con visión empresarial</p>
+            <p class="body long">Línea en el tiempo: estudios, roles y cómo entregas producto hoy. Rueda = un paso.</p>
             <p class="body blink" style="margin-top:.9rem;color:var(--accent)">▼ sigue ▼</p>
           </div>
           <div class="tile b t2">
             <div class="face-wrap">
               <img class="face" data-face src="avatar-1bit.jpg" alt="Avatar 1-bit de Rafael">
-              <p class="face-cap">1-BIT · ~15–18</p>
+              <p class="face-cap">1-BIT · arranque</p>
             </div>
           </div>
-          <div class="tile c t3"><p class="when">HOY</p><p class="stat"><b>Codiva.dev</b>Project Manager</p></div>
-          <div class="tile d t4"><p class="when">ARCO</p><p class="stat"><b>13 beats</b>Bayamo → presente</p></div>
+          <div class="tile c t3"><p class="when">HOY</p><p class="stat"><b>Project Manager</b>Codiva.dev</p></div>
+          <div class="tile d t4"><p class="when">DESDE</p><p class="stat"><b>2014</b>Bayamo → presente</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 1 -->
+    <!-- 1 · Identidad: nombre / alias / residencia (canales = Contacto) -->
     <section class="beat" data-era="0" data-face="1bit" data-v="V-01" data-proto="0"
-      data-tip-title="Identidad" data-tip="V-01 · Nombre y alias."
+      data-tip-title="Identidad" data-tip="V-01 · Nombre legal, alias y residencia."
       data-crumb="Inicio / Identidad"
       data-ach="id" data-ach-label="Carné visible" data-ach-icon="i-user"
-      data-unlock="LOGRO · IDENTIDAD" data-body="Nombre legal y cómo te buscan online."
+      data-unlock="LOGRO · IDENTIDAD" data-body="Nombre legal, alias y residencia."
       data-extra="EXTRA BONUS · Pendulum Road. Pulsa Play abajo a la izquierda (Chrome bloquea autoplay)."
       data-music-unlock="1">
       <div class="stage">
         <div class="bento b1">
           <div class="tile a t1">
-            <div class="face-wrap"><img class="face" data-face src="avatar-1bit.jpg" alt="Avatar 1-bit"><p class="face-cap">1-BIT · ~18</p></div>
+            <div class="face-wrap"><img class="face" data-face src="avatar-1bit.jpg" alt="Avatar 1-bit"><p class="face-cap">1-BIT · identidad</p></div>
           </div>
           <div class="tile b t2">
-            <p class="when">QUIÉN</p>
-            <h2 class="h">Rafael A. Castillo Martínez</h2>
-            <p class="body">Ingeniero en Ciencias Informáticas. Habla de entrega, ROI y equipos — no solo de código.</p>
+            <p class="when">NOMBRE LEGAL</p>
+            <h2 class="h">Rafael Alejandro Castillo Martínez</h2>
+            <p class="body long">También firmas como Rafael A. Castillo Martínez. Título profesional: Ingeniero en Ciencias Informáticas.</p>
           </div>
           <div class="tile c t3">
             <p class="when">ALIAS</p>
-            <ul class="clean"><li>racMart</li><li>Rafael Castillo</li><li>Rafael Alejandro…</li></ul>
+            <ul class="clean">
+              <li><b>racMart / racmart</b>marca corta</li>
+              <li><b>RAC MART</b>marca del sitio</li>
+              <li><b>Rafael Castillo</b>forma abreviada</li>
+            </ul>
           </div>
-          <div class="tile d t4"><p class="when">MAIL</p><p class="org">racmart00@gmail.com</p></div>
-          <div class="tile e t5"><p class="when">BASE</p><p class="org">Anna Regina, Guyana</p></div>
+          <div class="tile d t4">
+            <p class="when">RESIDENCIA</p>
+            <p class="org">Anna Regina, Pomeroon-Supenaam, Guyana</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2 Preuni -->
+    <!-- 2 Preuni · ficha CV (sin inventar edad ni eco del título) -->
     <section class="beat" data-era="0" data-face="1bit" data-v="V-05" data-proto="0"
-      data-tip-title="2014 · Preuni" data-tip="V-05 · Bayamo."
+      data-tip-title="2014 · Preuni" data-tip="V-05 · Formación media del CV."
       data-crumb="Orígenes / Preuni"
       data-ach="school" data-ach-label="Mapa Bayamo" data-ach-icon="i-school"
-      data-unlock="CAPÍTULO · ORÍGENES" data-body="Preuniversitario en Bayamo, antes de la UCI."
-      data-extra="Extra: Pre. Julio Antonio Mella · Granma, Cuba · 2014–2017. Base para entrar a ingeniería.">
+      data-unlock="CAPÍTULO · ORÍGENES" data-body="Preuniversitario en Bayamo (2014–2017)."
+      data-extra="Extra: educación del CV — Pre. Julio Antonio Mella.">
       <div class="stage">
         <div class="bento b2">
           <div class="tile a t1">
             <p class="when">Sep. 2014 — sep. 2017</p>
             <h2 class="h">Nivel preuniversitario</h2>
-            <p class="org">Pre. Julio Antonio Mella · Bayamo, Granma</p>
-            <p class="body">Tres años de formación media superior en el oriente de Cuba (~15–18 años). Aquí se consolida el hábito de estudio que después sostiene la carrera en la UCI.</p>
+            <p class="org">Pre. Julio Antonio Mella</p>
+            <p class="body long">Formación media superior en Bayamo, Granma, Cuba. Tres años antes de entrar a la Universidad de Ciencias Informáticas.</p>
           </div>
-          <div class="tile b t2"><p class="when">PROVINCIA</p><p class="stat"><b>Granma</b>oriente de Cuba</p></div>
-          <div class="tile c t3"><p class="when">ESCUELA</p><p class="stat"><b>J. A. Mella</b>preuniversitario</p></div>
-          <div class="tile d t4"><p class="when">SIGUIENTE</p><p class="org">Puerta a Ciencias Informáticas</p></div>
-          <div class="tile e t5"><p class="when">EDAD</p><p class="stat"><b>~15–18</b>preuni</p></div>
+          <div class="tile b t2"><p class="when">LUGAR</p><p class="stat"><b>Bayamo</b>Granma, Cuba</p></div>
+          <div class="tile c t3"><p class="when">DURACIÓN</p><p class="stat"><b>3 años</b>2014 → 2017</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 3 UCI -->
+    <!-- 3 UCI · título + idiomas del CV -->
     <section class="beat" data-era="1" data-face="16color" data-v="V-05" data-proto="0"
-      data-tip-title="2019 · UCI" data-tip="V-05 · Ingeniería."
+      data-tip-title="2019 · UCI" data-tip="V-05 · Título universitario e idiomas."
       data-crumb="Orígenes / UCI"
       data-ach="uci" data-ach-label="Campus UCI" data-ach-icon="i-book"
-      data-unlock="CAPÍTULO · UCI" data-body="Ingeniería en Ciencias Informáticas en La Habana."
-      data-extra="Extra: universidad tecnológica cubana enfocada en software. ES nativo · EN B2.">
+      data-unlock="CAPÍTULO · UCI" data-body="Ingeniería en Ciencias Informáticas (UCI)."
+      data-extra="Extra: título del CV + idiomas ES nativo / EN B2.">
       <div class="stage">
         <div class="bento b3">
           <div class="tile a t1">
             <p class="when">Sep. 2019 — sep. 2024</p>
             <h2 class="h">Ingeniería en Ciencias Informáticas</h2>
-            <p class="org">Universidad de Ciencias Informáticas (UCI) · La Habana</p>
-            <p class="body">Carrera 2019–2024 (~20–25 años) con práctica real en proyectos. Combina fundamentos de software con equipos ágiles — el puente hacia roles de entrega.</p>
+            <p class="org">Universidad de Ciencias Informáticas (UCI) — La Habana, Cuba</p>
+            <p class="body long">Cinco años de carrera en el campus UCI. Aquí empiezan los roles formales del CV (practicante → ingeniero → líder Odoo).</p>
           </div>
           <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-16color.jpg" alt=""><p class="face-cap">16 COLORES · ~20</p></div>
+            <div class="face-wrap"><img class="face" data-face src="avatar-16color.jpg" alt=""><p class="face-cap">16 COLORES · campus</p></div>
           </div>
-          <div class="tile c t3"><p class="when">ES</p><p class="stat"><b>Nativo</b></p></div>
-          <div class="tile d t4"><p class="when">EN</p><p class="stat"><b>B2</b>trabajo técnico</p></div>
-          <div class="tile e t5"><p class="when">EDAD</p><p class="stat"><b>~20–25</b>carrera</p></div>
+          <div class="tile c t3"><p class="when">DURACIÓN</p><p class="stat"><b>5 años</b>2019 → 2024</p></div>
+          <div class="tile d t4"><p class="when">ESPAÑOL</p><p class="stat"><b>Nativo</b></p></div>
+          <div class="tile e t5"><p class="when">INGLÉS</p><p class="stat"><b>B2</b></p></div>
         </div>
       </div>
     </section>
 
-    <!-- 4 Intern · anime starts -->
+    <!-- 4 Intern · 4 bullets CV completos -->
     <section class="beat" data-era="2" data-face="8bit" data-v="V-03" data-proto="0"
-      data-tip-title="2023 · Practicante" data-tip="V-03 · Primer rol."
+      data-tip-title="2023 · Practicante" data-tip="V-03 · Primer rol del CV."
       data-crumb="Experiencia / Practicante"
       data-ach="code" data-ach-label="Primer commit" data-ach-icon="i-code"
-      data-unlock="QUEST · PRACTICANTE" data-body="Primer rol: frontend de estadísticas comerciales."
-      data-extra="Extra: HTML/CSS/TypeScript/Ant Design · Git/GitLab CI/CD · SCRUM en proyecto real de la UCI.">
+      data-unlock="QUEST · PRACTICANTE" data-body="Practicante universitario — módulo de estadísticas."
+      data-extra="Extra: cuatro logros del CV en este rol.">
       <div class="stage">
         <div class="bento b4">
           <div class="tile a t1">
             <p class="when">Sep. 2023 — sep. 2024</p>
             <h2 class="h">Practicante universitario</h2>
-            <p class="org">UCI · práctica laboral</p>
-            <p class="body">Entra al mundo laboral dentro de la propia universidad: un módulo de estadísticas para una app de gestión comercial. Primera responsabilidad con usuarios y código en producción controlada.</p>
+            <p class="org">UCI — La Habana, Cuba</p>
           </div>
           <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · ~24</p></div>
+            <div class="face-wrap"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · primer rol</p></div>
           </div>
-          <div class="tile c t3"><p class="when">STACK</p><p class="org">TS · Ant Design</p></div>
-          <div class="tile d t4"><p class="when">RITUAL</p><ul class="clean"><li>SCRUM</li><li>GitLab CI</li><li>Code review</li></ul></div>
-          <div class="tile e t5"><p class="when">FOCO</p><p class="org">Stats module</p></div>
+          <div class="tile c t3">
+            <ul class="clean">
+              <li><b>Desarrollo frontend</b>Me especialicé en frontend, creando un módulo de estadísticas para una aplicación de gestión comercial.</li>
+              <li><b>Tecnologías</b>Usé HTML, CSS, TypeScript y la librería Ant Design para el diseño y la funcionalidad.</li>
+            </ul>
+          </div>
+          <div class="tile d t4">
+            <ul class="clean">
+              <li><b>Herramientas de colaboración</b>Utilicé Git y GitLab para el control de versiones y CI/CD, asegurando un flujo de trabajo eficiente.</li>
+              <li><b>Metodología ágil</b>Trabajé con la metodología SCRUM para gestionar el proyecto, lo que me ayudó a entregar una solución de valor para el negocio.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 SWE -->
+    <!-- 5 SWE · 3 bullets CV completos -->
     <section class="beat" data-era="3" data-face="16bit" data-v="V-03" data-proto="0"
-      data-tip-title="2024 · Ingeniero" data-tip="V-03 · Flutter wallet."
+      data-tip-title="2024 · Ingeniero" data-tip="V-03 · Flutter wallet (CV)."
       data-crumb="Experiencia / Ingeniero"
       data-ach="ship" data-ach-label="Wallet shipped" data-ach-icon="i-ship"
-      data-unlock="QUEST · INGENIERO" data-body="App de billetera móvil y pasarela con Flutter."
-      data-extra="Extra: patrón Bloc · pagos seguros · pipeline GitLab · colaboración SCRUM hasta hitos.">
+      data-unlock="QUEST · INGENIERO" data-body="Ingeniero de software — billetera y pasarela."
+      data-extra="Extra: tres logros del CV en este rol.">
       <div class="stage">
         <div class="bento b5">
           <div class="tile a t1">
             <p class="when">Sep. 2024 — ago. 2025</p>
             <h2 class="h">Ingeniero de software</h2>
-            <p class="org">UCI · ingeniero de software</p>
-            <p class="body">Subes de nivel: ya no es un módulo, es una app móvil de billetera y pasarela de pago. Responsabilidad de calidad, seguridad y despliegue continuo.</p>
+            <p class="org">UCI — La Habana, Cuba</p>
           </div>
           <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · ~25</p></div>
+            <div class="face-wrap"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · mobile</p></div>
           </div>
-          <div class="tile c t3"><p class="when">MOBILE</p><p class="stat"><b>Flutter</b>+ Bloc</p></div>
-          <div class="tile d t4">
+          <div class="tile c t3">
             <ul class="clean">
-              <li>Pasarela de pago segura</li>
-              <li>GitLab CI/CD</li>
-              <li>Hitos en SCRUM</li>
+              <li><b>Desarrollo de aplicación móvil</b>Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc.</li>
+              <li><b>Automatización de desarrollo</b>Configuración de GitLab CI/CD para optimizar la integración y despliegue de software, garantizando calidad y eficiencia.</li>
+              <li><b>Gestión de proyectos</b>Colaboración efectiva en un entorno SCRUM para cumplir los hitos del proyecto y mejorar el trabajo en equipo.</li>
             </ul>
-            <p class="when" style="margin-top:.5rem">RESULTADO</p>
-            <p class="org">App en manos de usuarios</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6 Odoo -->
+    <!-- 6 Odoo · 4 bullets CV completos -->
     <section class="beat" data-era="4" data-face="soft3d" data-v="V-03" data-proto="0"
-      data-tip-title="2025 · Odoo Lead" data-tip="V-03 · ERP + cloud."
+      data-tip-title="2025 · Odoo Lead" data-tip="V-03 · ERP del CV."
       data-crumb="Experiencia / Odoo"
       data-ach="lead" data-ach-label="Sistemas online" data-ach-icon="i-gear"
-      data-unlock="QUEST · LÍDER ODOO" data-body="Lideras implantaciones ERP de punta a punta."
-      data-extra="Extra: POS, inventario, CRM, contabilidad · Odoo.sh/Docker/Tunnels · multimoneda · automation WhatsApp/email.">
+      data-unlock="QUEST · LÍDER ODOO" data-body="Líder de implementación Odoo y soluciones digitales."
+      data-extra="Extra: cuatro logros del CV en este rol.">
       <div class="stage">
         <div class="bento b6">
           <div class="tile a t1">
             <p class="when">Ago. 2025 — ago. 2026</p>
-            <h2 class="h">Líder de implementación Odoo</h2>
-            <p class="org">UCI · líder de implantación</p>
-            <p class="body">Pasas de construir features a diseñar el sistema de negocio: flujos manuales → ecosistema digital (ventas, stock, CRM, finanzas) con despliegue cloud y adopción real del equipo.</p>
+            <h2 class="h">Líder de implementación Odoo y soluciones digitales</h2>
+            <p class="org">UCI — La Habana, Cuba</p>
           </div>
           <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ~26</p></div>
+            <div class="face-wrap"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ERP</p></div>
           </div>
-          <div class="tile c t3"><p class="when">ERP</p><p class="org">POS · inventario · CRM</p></div>
-          <div class="tile d t4"><p class="when">INFRA</p><ul class="clean"><li>Odoo.sh</li><li>Docker</li><li>CF Tunnels</li></ul></div>
-          <div class="tile e t5"><p class="when">$$</p><p class="org">Multimoneda</p></div>
-          <div class="tile f t6"><p class="when">IMPACTO</p><p class="org">Negocio digitalizado</p></div>
+          <div class="tile c t3">
+            <ul class="clean">
+              <li><b>Arquitectura de procesos y automatización</b>Transformación de flujos de negocio manuales en ecosistemas digitales integrados (POS, Inventario, CRM y Contabilidad), optimizando la operatividad bajo los últimos estándares de eficiencia del ecosistema.</li>
+              <li><b>Gestión de infraestructura y cloud</b>Implementación de despliegues en Odoo Online y Odoo.sh, además de configuraciones On-premise escalables mediante Docker y Cloudflare Tunnels para garantizar seguridad y alta disponibilidad.</li>
+            </ul>
+          </div>
+          <div class="tile d t4">
+            <ul class="clean">
+              <li><b>Ingeniería financiera avanzada</b>Configuración técnica de sistemas multimoneda complejos y motores de precios dinámicos, facilitando el seguimiento de rentabilidad y flujos de caja en tiempo real mediante tableros de control.</li>
+              <li><b>Estrategia digital y adopción</b>Despliegue de flujos de Marketing Automation (WhatsApp nativo y Email) y capacitación técnica de equipos para asegurar la integridad de los datos y el máximo retorno de inversión del sistema.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7 Presente cyber + foto real -->
+    <!-- 7 Codiva · bio completa del CV (bullets = beat Gigs) -->
     <section class="beat" data-era="5" data-face="real" data-v="V-01" data-proto="0"
-      data-tip-title="2026 · Codiva PM" data-tip="V-01 · Rol actual."
+      data-tip-title="2026 · Codiva PM" data-tip="V-01 · Rol actual + bio del CV."
       data-crumb="Presente / Codiva"
       data-ach="pm" data-ach-label="PM Codiva" data-ach-icon="i-city"
       data-unlock="CAPÍTULO · PRESENTE" data-body="Project Manager en Codiva.dev."
-      data-extra="Extra: cliente en Polanco (MX) · trabajo remoto · discovery→release con foco en ROI.">
+      data-extra="Extra: bio del CV; el detalle operativo está en Gigs.">
       <div class="stage">
         <div class="bento b7">
           <div class="tile a t1">
@@ -713,131 +729,140 @@
           <div class="tile b t2">
             <p class="when">Ago. 2026 — hoy</p>
             <h2 class="h glitch" data-text="Project Manager">Project Manager</h2>
-            <p class="org">Codiva.dev · Polanco, México</p>
-            <p class="body">Rol actual a los 27: orquestar iniciativas de producto y tecnología. Interlocución negocio–diseño–ingeniería, gobierno ágil y protección de plazos.</p>
-          </div>
-          <div class="tile c t3 calm">
-            <p class="when">FOCO</p>
-            <p class="org">Discovery → release</p>
-            <p class="body">Proteger ROI y fecha sin soltar calidad.</p>
+            <p class="org">Codiva.dev — Polanco, México · remoto</p>
+            <p class="body long">Ingeniero en Ciencias Informáticas y Project Manager con visión empresarial. Lidero iniciativas de producto y tecnología desde discovery hasta release—alineando stakeholders, gobernando la entrega Ágil y protegiendo el ROI y los plazos. Conecto negocio, diseño e ingeniería para que los equipos entreguen resultados que importan, con experiencia práctica en soluciones digitales (incluyendo Odoo y Flutter).</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8 Perfil -->
+    <!-- 8 Perfil · soft skills CV completas -->
     <section class="beat" data-era="5" data-face="real" data-v="V-02" data-proto="0"
-      data-tip-title="Perfil" data-tip="V-02 · Cómo trabaja."
+      data-tip-title="Perfil" data-tip="V-02 · Soft skills del CV."
       data-crumb="Presente / Perfil"
       data-ach="profile" data-ach-label="Brief abierto" data-ach-icon="i-spark"
-      data-unlock="LOGRO · PERFIL" data-body="Tu forma de liderar entregas."
-      data-extra="Extra: stakeholders claros, SCRUM vivo, trade-offs que cuidan ROI; stack práctico Odoo + Flutter.">
+      data-unlock="LOGRO · PERFIL" data-body="Forma de trabajo (soft skills)."
+      data-extra="Extra: seis soft skills de cv-source.">
       <div class="stage">
         <div class="bento b8">
           <div class="tile a t1">
-            <p class="when">PERFIL</p>
-            <h2 class="h">Cómo operas</h2>
-            <p class="body">Ingeniero y PM: traduces necesidad de negocio a plan ejecutable. No sueltas el hilo entre discovery, build y release. Odoo y Flutter aparecen como herramientas, no como fin.</p>
+            <p class="when">FORMA DE TRABAJO</p>
+            <h2 class="h">Soft skills</h2>
           </div>
-          <div class="tile b t2"><p class="when">NORTE</p><p class="stat"><b>ROI</b>+ fecha</p></div>
-          <div class="tile c t3"><p class="when">PUENTE</p><ul class="clean"><li>Negocio</li><li>Diseño</li><li>Ingeniería</li></ul></div>
-          <div class="tile d t4"><p class="when">MÉTODO</p><p class="org">SCRUM con rituales útiles</p></div>
+          <div class="tile b t2">
+            <ul class="clean">
+              <li><b>Consultoría funcional</b>Traducción de necesidades de negocio a soluciones técnicas.</li>
+              <li><b>Gestión del cambio</b>Acompañamiento y capacitación de equipos en la adopción de software.</li>
+              <li><b>Pensamiento analítico</b>Diagnóstico y eliminación de cuellos de botella operativos.</li>
+            </ul>
+          </div>
+          <div class="tile c t3">
+            <ul class="clean">
+              <li><b>Comunicación interpersonal</b>Capacidad de diálogo con perfiles técnicos y gerenciales.</li>
+              <li><b>Planificación estratégica</b>Enfoque en el retorno de inversión (ROI) del proyecto.</li>
+              <li><b>Autodidacta</b>Capacidad de dominio rápido de nuevas tecnologías y normativas.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 9 Gigs -->
+    <!-- 9 Gigs · 4 bullets Codiva PM completos -->
     <section class="beat" data-era="5" data-face="real" data-v="V-03" data-proto="0"
-      data-tip-title="PM gigs" data-tip="V-03 · Entregas Codiva."
+      data-tip-title="PM gigs" data-tip="V-03 · Bullets del rol PM."
       data-crumb="Presente / Gigs PM"
       data-ach="gigs" data-ach-label="Board de gigs" data-ach-icon="i-ship"
-      data-unlock="LOGRO · GIG BOARD" data-body="Cuatro palancas del día a día PM."
-      data-extra="Extra: alcance/hitos, backlog con stakeholders, rituales ágiles, gestión de riesgos.">
+      data-unlock="LOGRO · GIG BOARD" data-body="Cuatro responsabilidades del rol PM (CV)."
+      data-extra="Extra: experience.codiva-pm completo.">
       <div class="stage">
         <div class="bento b9">
           <div class="tile a t1">
-            <p class="when">GIGS ACTIVOS</p>
-            <h2 class="h">Cuatro palancas del día a día</h2>
-            <p class="body">El trabajo concreto: mover iniciativas con alcance claro y rituales que sí sirven.</p>
+            <p class="when">CODIVA · PROJECT MANAGER</p>
+            <h2 class="h">Responsabilidades</h2>
           </div>
           <div class="tile b t2">
             <ul class="clean">
-              <li>Plan de entregas discovery→release</li>
-              <li>Alineación de stakeholders</li>
-              <li>Planning · dailies · reviews · retros</li>
-              <li>Riesgos y trade-offs</li>
+              <li><b>Planificación y ejecución de entregas</b>Coordinación de alcance, hitos y dependencias para llevar iniciativas de producto y tecnología desde discovery hasta release, con seguimiento continuo del progreso.</li>
+              <li><b>Alineación con stakeholders</b>Interlocución entre negocio, diseño y desarrollo; priorización de backlog y comunicación clara de riesgos, avances y decisiones.</li>
             </ul>
           </div>
-          <div class="tile c t3"><p class="when">MODO</p><p class="org">Ágil con gobierno</p></div>
-          <div class="tile d t4"><p class="when">CADENCIA</p><p class="org">Hitos semanales visibles</p></div>
+          <div class="tile c t3">
+            <ul class="clean">
+              <li><b>Gobierno ágil</b>Facilitación de rituales SCRUM (planning, dailies, reviews, retros) y mejora del flujo de trabajo para cumplir plazos sin sacrificar calidad.</li>
+              <li><b>Control de alcance y riesgos</b>Gestión de cambios, impedimentos y trade-offs técnicos/comerciales para proteger el ROI del proyecto y la fecha de entrega.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 10 Skills -->
+    <!-- 10 Skills · técnicos CV completos -->
     <section class="beat" data-era="5" data-face="real" data-v="V-04" data-proto="0"
-      data-tip-title="Skills" data-tip="V-04 · Tech y soft."
+      data-tip-title="Skills" data-tip="V-04 · Skills técnicas del CV."
       data-crumb="Presente / Skills"
       data-ach="skills" data-ach-label="Skilltree" data-ach-icon="i-spark"
-      data-unlock="LOGRO · SKILLTREE" data-body="Herramientas y forma de trabajo."
-      data-extra="Extra: Odoo/Flutter/React · Docker/Cloudflare/PG · consultoría y gestión del cambio.">
+      data-unlock="LOGRO · SKILLTREE" data-body="Herramientas técnicas (CV)."
+      data-extra="Extra: grupos technical de cv-source.">
       <div class="stage">
         <div class="bento b10">
           <div class="tile a t1">
-            <p class="when">TECH</p>
-            <h2 class="h">Odoo · Flutter · React · TypeScript</h2>
-            <p class="org">ERP, Dart, Python, web — lo suficiente para hablar con ingeniería sin perder el negocio.</p>
+            <p class="when">ECOSISTEMA ODOO</p>
+            <p class="body long">Implantación ERP, Odoo.sh, Odoo Online, Configuración Multimoneda y Localización.</p>
           </div>
           <div class="tile b t2">
-            <p class="when">SOFT</p>
+            <p class="when">DESARROLLO</p>
+            <p class="body long">Flutter &amp; Dart (Especialista), Python, React, HTML/CSS, JS &amp; TS.</p>
+          </div>
+          <div class="tile c t3">
+            <p class="when">INFRAESTRUCTURA</p>
+            <p class="body long">Docker, Cloudflare Tunnels (Acceso Seguro), WSL2, PostgreSQL.</p>
+          </div>
+          <div class="tile d t4">
+            <p class="when">AUTOMATIZACIÓN · MÉTODO · HERRAMIENTAS</p>
             <ul class="clean">
-              <li>Consultoría funcional</li>
-              <li>Gestión del cambio</li>
-              <li>Análisis de cuellos de botella</li>
-              <li>Planificación con ROI</li>
+              <li><b>Automatización</b>Marketing Automation (WhatsApp/Email), Workflows de Inventario y Ventas.</li>
+              <li><b>Metodologías</b>SCRUM.</li>
+              <li><b>Herramientas</b>Git/GitHub, GitLab CI/CD, Odoo Studio.</li>
             </ul>
           </div>
-          <div class="tile c t3"><p class="when">OPS</p><p class="org">Docker · Tunnels · CI/CD</p></div>
-          <div class="tile d t4"><p class="when">AUTO</p><p class="org">WhatsApp · email · flujos</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 11 Bonus -->
+    <!-- 11 Bonus · game craft -->
     <section class="beat" data-era="5" data-face="real" data-proto="1"
-      data-tip-title="Bonus hobby" data-tip="Hobby en paralelo al CV."
+      data-tip-title="Bonus hobby" data-tip="Paralelo al CV profesional."
       data-crumb="Bonus / Game craft"
       data-ach="game" data-ach-label="Game craft" data-ach-icon="i-game"
-      data-unlock="LEVEL BONUS" data-body="Hobby: administración y desarrollo de videojuegos."
-      data-extra="Extra: hilo paralelo — sistemas, jugadores, comunidades. No sustituye el CV profesional."
+      data-unlock="LEVEL BONUS" data-body="Administración y desarrollo de videojuegos."
+      data-extra="Extra: hilo paralelo al CV laboral."
       data-bonus="1">
       <div class="stage">
         <div class="bento b11">
           <div class="tile a t1" style="border-color:var(--cyan)">
             <p class="when" style="color:var(--cyan)">SIDE QUEST</p>
             <h2 class="h">Game craft</h2>
-            <p class="body">Además del camino PM/ERP: experiencia en <strong>administración y desarrollo de videojuegos</strong> como hobby. Sirve para pensar en loops, motivación y comunidades.</p>
+            <p class="body long">Administración y desarrollo de videojuegos: sistemas, economía de jugadores y comunidades. Complemento al núcleo laboral; no sustituye roles del CV.</p>
           </div>
-          <div class="tile b t2"><p class="when">TIPO</p><p class="org">Hobby</p></div>
-          <div class="tile c t3"><p class="when">APORTE</p><p class="org">Producto + jugadores</p></div>
-          <div class="tile d t4"><p class="when" style="color:var(--cyan)">NOTA</p><p class="org">Hobby · no CV core</p></div>
+          <div class="tile b t2"><p class="when">FOCO</p><p class="org">Loops · motivación · retención</p></div>
+          <div class="tile c t3"><p class="when">APORTE</p><p class="org">Producto + comunidad</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 12 Contact -->
+    <!-- 12 Contact · canales + formulario (única ficha de perfiles) -->
     <section class="beat" data-era="5" data-face="real" data-v="V-06" data-proto="0"
-      data-tip-title="Contacto" data-tip="Canales reales + formulario."
+      data-tip-title="Contacto" data-tip="Canales + formulario."
       data-crumb="Presente / Contacto"
       data-ach="mail" data-ach-label="Comms link" data-ach-icon="i-mail"
-      data-unlock="LOGRO · COMMS" data-body="Canal para proyectos y equipos."
-      data-extra="Extra: mensaje privado para respuesta; no se publica.">
+      data-unlock="LOGRO · COMMS" data-body="Escríbeme sobre un proyecto o equipo."
+      data-extra="Extra: el mensaje no se publica; queda para responderte.">
       <div class="stage">
         <div class="bento b12">
           <div class="tile a t1">
             <p class="when">CONTACTO</p>
             <h2 class="h">Hablemos</h2>
-            <p class="org">Proyecto, equipo o entrega.</p>
+            <p class="org">Escríbeme si quieres hablar de un proyecto, un equipo o una entrega.</p>
             <div class="channels">
               <a href="mailto:racmart00@gmail.com">
                 <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"></use></svg></span>
@@ -863,12 +888,9 @@
               <label>Nombre<input type="text" placeholder="Tu nombre"></label>
               <label>Correo<input type="email" placeholder="tu@email.com"></label>
               <label>Mensaje<textarea rows="3" placeholder="Mensaje"></textarea></label>
+              <p class="form-note">El mensaje queda guardado para responderte. No lo publico.</p>
               <button type="submit">Enviar mensaje</button>
             </form>
-          </div>
-          <div class="tile c t3 calm">
-            <p class="when">NOTA</p>
-            <p class="org">El mensaje queda para responderte. No se publica.</p>
           </div>
         </div>
       </div>

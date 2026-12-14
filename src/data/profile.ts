@@ -127,7 +127,7 @@ const es: Copy = {
   tagline: "Ingeniero con visión empresarial",
   aboutTitle: "Perfil",
   about:
-    "Ingeniero en Ciencias Informáticas y Project Manager con visión empresarial. Lidero iniciativas de producto y tecnología desde discovery hasta release: alineo stakeholders, gobierno la entrega ágil y protejo el ROI y los plazos. Conecto negocio, diseño e ingeniería para que los equipos entreguen resultados que importan, con experiencia práctica en soluciones digitales, incluyendo Odoo y Flutter.",
+    "Ingeniero en Ciencias Informáticas y Project Manager con visión empresarial. Lidero iniciativas de producto y tecnología desde discovery hasta release—alineando stakeholders, gobernando la entrega Ágil y protegiendo el ROI y los plazos. Conecto negocio, diseño e ingeniería para que los equipos entreguen resultados que importan, con experiencia práctica en soluciones digitales (incluyendo Odoo y Flutter).",
   experienceTitle: "Experiencia",
   roles: [
     {
@@ -213,19 +213,19 @@ const es: Copy = {
       bullets: [
         {
           title: "Desarrollo frontend",
-          body: "Módulo de estadísticas para una aplicación de gestión comercial.",
+          body: "Me especialicé en frontend, creando un módulo de estadísticas para una aplicación de gestión comercial.",
         },
         {
           title: "Tecnologías",
-          body: "HTML, CSS, TypeScript y Ant Design para el diseño y la funcionalidad.",
+          body: "Usé HTML, CSS, TypeScript y la librería Ant Design para el diseño y la funcionalidad.",
         },
         {
           title: "Herramientas de colaboración",
-          body: "Git y GitLab para el control de versiones y CI/CD.",
+          body: "Utilicé Git y GitLab para el control de versiones y CI/CD, asegurando un flujo de trabajo eficiente.",
         },
         {
           title: "Metodología ágil",
-          body: "SCRUM para gestionar el proyecto y entregar una solución de valor para el negocio.",
+          body: "Trabajé con la metodología SCRUM para gestionar el proyecto, lo que me ayudó a entregar una solución de valor para el negocio.",
         },
       ],
     },
@@ -234,19 +234,19 @@ const es: Copy = {
   technical: [
     {
       label: "Ecosistema Odoo",
-      items: "Implantación ERP, Odoo.sh, Odoo Online, configuración multimoneda y localización.",
+      items: "Implantación ERP, Odoo.sh, Odoo Online, Configuración Multimoneda y Localización.",
     },
     {
       label: "Desarrollo",
-      items: "Flutter y Dart, Python, React, HTML/CSS, JavaScript y TypeScript.",
+      items: "Flutter & Dart (Especialista), Python, React, HTML/CSS, JS & TS.",
     },
     {
       label: "Infraestructura",
-      items: "Docker, Cloudflare Tunnels, WSL2 y PostgreSQL.",
+      items: "Docker, Cloudflare Tunnels (Acceso Seguro), WSL2, PostgreSQL.",
     },
     {
       label: "Automatización",
-      items: "Marketing automation (WhatsApp y email), workflows de inventario y ventas.",
+      items: "Marketing Automation (WhatsApp/Email), Workflows de Inventario y Ventas.",
     },
     {
       label: "Metodologías",
@@ -254,7 +254,7 @@ const es: Copy = {
     },
     {
       label: "Herramientas",
-      items: "Git, GitHub, GitLab CI/CD y Odoo Studio.",
+      items: "Git/GitHub, GitLab CI/CD, Odoo Studio.",
     },
   ],
   softTitle: "Forma de trabajo",
@@ -273,15 +273,15 @@ const es: Copy = {
     },
     {
       title: "Comunicación interpersonal",
-      body: "Diálogo con perfiles técnicos y gerenciales.",
+      body: "Capacidad de diálogo con perfiles técnicos y gerenciales.",
     },
     {
       title: "Planificación estratégica",
-      body: "Enfoque en el retorno de inversión del proyecto.",
+      body: "Enfoque en el retorno de inversión (ROI) del proyecto.",
     },
     {
       title: "Autodidacta",
-      body: "Dominio rápido de nuevas tecnologías y normativas.",
+      body: "Capacidad de dominio rápido de nuevas tecnologías y normativas.",
     },
   ],
   educationTitle: "Estudios",
@@ -344,7 +344,7 @@ const en: Copy = {
   tagline: "Engineer with a Business Mindset",
   aboutTitle: "Profile",
   about:
-    "Computer Science Engineer and Project Manager with a business mindset. I lead product and technology initiatives from discovery to release: aligning stakeholders, governing Agile delivery, and protecting ROI and deadlines. I bridge business, design, and engineering so teams ship outcomes that matter, backed by hands-on experience with digital solutions, including Odoo and Flutter.",
+    "Computer Science Engineer and Project Manager with a business mindset. I lead product and technology initiatives from discovery to release—aligning stakeholders, governing Agile delivery, and protecting ROI and deadlines. I bridge business, design, and engineering so teams ship outcomes that matter, backed by hands-on experience with digital solutions (including Odoo and Flutter).",
   experienceTitle: "Experience",
   roles: [
     {
@@ -430,19 +430,19 @@ const en: Copy = {
       bullets: [
         {
           title: "Frontend development",
-          body: "Built a statistics module for a commercial management application.",
+          body: "Specialized in frontend development, creating a statistics module for a commercial management application.",
         },
         {
           title: "Technologies",
-          body: "HTML, CSS, TypeScript, and Ant Design.",
+          body: "Used HTML, CSS, TypeScript, and the Ant Design library for design and functionality.",
         },
         {
           title: "Collaboration tools",
-          body: "Git and GitLab for version control and CI/CD.",
+          body: "Utilized Git and GitLab for version control and CI/CD, ensuring an efficient workflow.",
         },
         {
           title: "Agile methodology",
-          body: "SCRUM to manage the project and deliver a solution the business could use.",
+          body: "Worked with SCRUM methodology to manage the project, delivering a high-value solution for the business.",
         },
       ],
     },
@@ -451,19 +451,19 @@ const en: Copy = {
   technical: [
     {
       label: "Odoo ecosystem",
-      items: "ERP implementation, Odoo.sh, Odoo Online, multi-currency configuration, and localization.",
+      items: "ERP Implementation, Odoo.sh, Odoo Online, Multi-currency Configuration, and Localization.",
     },
     {
       label: "Development",
-      items: "Flutter and Dart, Python, React, HTML/CSS, JavaScript, and TypeScript.",
+      items: "Flutter & Dart (Specialist), Python, React, HTML/CSS, JS & TS.",
     },
     {
       label: "Infrastructure",
-      items: "Docker, Cloudflare Tunnels, WSL2, and PostgreSQL.",
+      items: "Docker, Cloudflare Tunnels (Secure Access), WSL2, PostgreSQL.",
     },
     {
       label: "Automation",
-      items: "Marketing automation (WhatsApp and email), inventory and sales workflows.",
+      items: "Marketing Automation (WhatsApp/Email), Inventory and Sales Workflows.",
     },
     {
       label: "Methodologies",
@@ -471,7 +471,7 @@ const en: Copy = {
     },
     {
       label: "Tools",
-      items: "Git, GitHub, GitLab CI/CD, and Odoo Studio.",
+      items: "Git/GitHub, GitLab CI/CD, Odoo Studio.",
     },
   ],
   softTitle: "How I work",
@@ -490,15 +490,15 @@ const en: Copy = {
     },
     {
       title: "Interpersonal communication",
-      body: "Working with both technical and managerial profiles.",
+      body: "Ability to communicate with both technical and managerial profiles.",
     },
     {
       title: "Strategic planning",
-      body: "Focused on the project's return on investment.",
+      body: "Focused on the project's Return on Investment (ROI).",
     },
     {
       title: "Self-taught",
-      body: "Able to pick up new technologies and regulations quickly.",
+      body: "Capacity to quickly master new technologies and regulations.",
     },
   ],
   educationTitle: "Education",
