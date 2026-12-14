@@ -51,11 +51,15 @@ jobs:
           echo "Preview URL: $url"
           echo "### Staging deploy" >> "$GITHUB_STEP_SUMMARY"
           echo "- Preview: $url" >> "$GITHUB_STEP_SUMMARY"
-          npx vercel@54 alias set "$url" "$STAGING_ALIAS_FALLBACK" --yes
-          echo "- Fallback: https://$STAGING_ALIAS_FALLBACK" >> "$GITHUB_STEP_SUMMARY"
-          if npx vercel@54 alias set "$url" "$STAGING_ALIAS" --yes; then
+          # `alias set` has no --yes flag (CLI 54).
+          if npx vercel@54 alias set "$url" "$STAGING_ALIAS_FALLBACK"; then
+            echo "- Fallback: https://$STAGING_ALIAS_FALLBACK" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not set $STAGING_ALIAS_FALLBACK — use preview URL above."
+          fi
+          if npx vercel@54 alias set "$url" "$STAGING_ALIAS"; then
             echo "- Alias: https://$STAGING_ALIAS" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "- Custom alias pending DNS (Cloudflare A → 76.76.21.21 for staging)." >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::Could not set $STAGING_ALIAS yet — use $STAGING_ALIAS_FALLBACK."
+            echo "::warning::Could not set $STAGING_ALIAS yet — use $STAGING_ALIAS_FALLBACK or preview URL."
           fi
