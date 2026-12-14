@@ -1,0 +1,61 @@
+name: Deploy Staging
+
+# Preview on Vercel for cache/asset QA. Does not touch production.
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      STAGING_ALIAS: staging.rac-mart.com
+      STAGING_ALIAS_FALLBACK: rac-mart-staging.vercel.app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Same noreply / TEAM_ACCESS_REQUIRED workaround as production.
+      - name: Detach git metadata for Vercel
+        run: rm -rf .git
+
+      - name: Pull Vercel preview env
+        run: npx vercel@54 pull --yes --environment=preview
+
+      - name: Build preview
+        run: npx vercel@54 build
+
+      - name: Deploy preview and alias staging
+        run: |
+          set -euo pipefail
+          url="$(npx vercel@54 deploy --prebuilt --yes)"
+          echo "Preview URL: $url"
+          echo "### Staging deploy" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          npx vercel@54 alias set "$url" "$STAGING_ALIAS_FALLBACK" --yes
+          echo "- Fallback: https://$STAGING_ALIAS_FALLBACK" >> "$GITHUB_STEP_SUMMARY"
+          if npx vercel@54 alias set "$url" "$STAGING_ALIAS" --yes; then
+            echo "- Alias: https://$STAGING_ALIAS" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Custom alias pending DNS (Cloudflare A → 76.76.21.21 for staging)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Could not set $STAGING_ALIAS yet — use $STAGING_ALIAS_FALLBACK."
+          fi

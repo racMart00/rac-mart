@@ -1,6 +1,6 @@
 name: Deploy
 
-# Production only. staging never deploys to Vercel.
+# Production only. Preview/staging lives in deploy-staging.yml.
 on:
   push:
     branches: [main]

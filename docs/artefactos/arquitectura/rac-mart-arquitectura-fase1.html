@@ -90,7 +90,8 @@ flowchart LR
 
 <section>
 <h2>5. Deploy</h2>
-<p>Push a <code>main</code> → <code>.github/workflows/deploy.yml</code>: Node 22, <code>npm ci</code>, <code>vercel pull</code>, <code>vercel build --prod</code>, <code>vercel deploy --prebuilt --prod</code>.</p>
+<p>Push a <code>staging</code> → <code>.github/workflows/deploy-staging.yml</code>: preview en Vercel (cache/assets reales), alias <code>staging.rac-mart.com</code> cuando el dominio esté en el proyecto.</p>
+<p>Push a <code>main</code> → <code>.github/workflows/deploy.yml</code>: Node 22, <code>npm ci</code>, <code>vercel pull</code>, <code>vercel build --prod</code>, <code>vercel deploy --prebuilt --prod</code> → <code>rac-mart.com</code>.</p>
 </section>
 
 <section>

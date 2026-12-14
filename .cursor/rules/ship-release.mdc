@@ -17,7 +17,7 @@ Hazlo tú, en este orden.
 2. Una línea de esa versión en `PROGRESO.md` (raíz). No reescribas artefactos que no cambió este lote.
 3. Commit del trabajo listo. Mensaje: `X.Y.Z` y el resto en inglés. No subas `.env`, `temp/` ni secretos.
 4. Sincroniza: `git push` de la rama actual. Sin force.
-5. Si la rama es `main` (o se mergea a `main`), Actions corre `.github/workflows/deploy.yml` → Vercel producción `https://rac-mart.com`. No hagas `vercel deploy` manual desde el árbol git salvo que el dueño lo pida.
+5. Si la rama es `staging`, Actions corre `.github/workflows/deploy-staging.yml` → preview Vercel (`staging.rac-mart.com` cuando el alias exista). Si la rama es `main` (o se mergea a `main`), Actions corre `.github/workflows/deploy.yml` → producción `https://rac-mart.com`. No hagas `vercel deploy` manual desde el árbol git salvo que el dueño lo pida.
 6. Sin APK, Drive, AAB ni Play Console.
 7. Si el lote dejó una regla nueva que se va a repetir, actualiza la rule. No inventes una skill por un parche.
 8. Al cerrar: di el `X.Y.Z`, la URL del commit/push y que el deploy queda en Actions.

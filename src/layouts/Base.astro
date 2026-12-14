@@ -49,7 +49,8 @@ const jsonLd = personJsonLd(canonical, description);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${site.url}/og.jpg`} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/logo-mark.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

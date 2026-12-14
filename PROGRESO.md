@@ -35,3 +35,5 @@ Actualizado: 2026-12-14.
 **0.2.1** — Fix Vercel Actions deploy: strip git noreply author so team seat check does not block production.
 
 **0.3.0** — Evoland scroll CV is the live site (`/` and `/en/`); CI/CD remains `main` → GitHub Actions → Vercel only.
+
+**0.4.0** — Real RAC favicon (drop Astro/.svg inventado); `staging` → Vercel preview (`deploy-staging.yml`, `staging.rac-mart.com` / `rac-mart-staging.vercel.app`) for cache/asset QA.
