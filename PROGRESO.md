@@ -31,3 +31,5 @@ Actualizado: 2026-12-13.
 **0.1.0** — Codiva layout in-repo: product artefacts, local panel, and `staging` as the daily branch.
 
 **0.2.0** — Evoland scroll prototype (card motion, Pendulum Road, avatars) plus the live mark, aliases, and contact form.
+
+**0.2.1** — Fix Vercel Actions deploy: strip git noreply author so team seat check does not block production.
