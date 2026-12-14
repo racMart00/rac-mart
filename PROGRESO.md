@@ -73,3 +73,5 @@ Actualizado: 2026-12-14.
 **0.5.15** — Pack each beat: a short even gap, different card sizes, no empty track between tiles.
 
 **0.5.16** — Card type is 5px larger. Preuni sits lower as a two-column block. UCI facts share one row under the title, like the intern beat.
+
+**0.5.17** — Bonus is a closed block. Card grids shrink to the safe area. Tablet and phone stack the cards and let the beat grow so nothing sits off-screen.

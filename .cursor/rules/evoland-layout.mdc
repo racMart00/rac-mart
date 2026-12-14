@@ -14,3 +14,4 @@ Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.m
 - El grupo ocupa el centro. El gap entre tarjetas es corto y parejo. Los tamaños cambian; el hueco no.
 - Tras un cambio visual del recorrido, abre el proto en el navegador interno y mira el beat antes de darlo por cerrado.
 - Si no cabe, se compacta el grupo. No se manda una tarjeta a una esquina.
+- En tablet y teléfono el grupo se apila y el beat crece. El scroll queda entre logros y breadcrumb.
