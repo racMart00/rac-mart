@@ -483,7 +483,7 @@
       <p class="ml">Extra bonus</p>
       <p class="mn" id="music-name">Low-beat · off</p>
     </div>
-    <button type="button" id="music-mute" aria-pressed="false">Mute</button>
+    <button type="button" id="music-mute" aria-pressed="true">Play</button>
   </div>
 
 
@@ -552,7 +552,7 @@
       data-crumb="Inicio / Identidad"
       data-ach="id" data-ach-label="Carné visible" data-ach-icon="i-user"
       data-unlock="LOGRO · IDENTIDAD" data-body="Nombre legal y cómo te buscan online."
-      data-extra="EXTRA BONUS · Pendulum Road. Autoplay al desbloquear. Mute abajo a la izquierda."
+      data-extra="EXTRA BONUS · Pendulum Road. Pulsa Play abajo a la izquierda (Chrome bloquea autoplay)."
       data-music-unlock="1">
       <div class="stage">
         <div class="bento b1">
@@ -975,7 +975,8 @@
   const unlockedAch = new Set();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let musicUnlocked = false;
-  let musicMuted = false;
+  /* Chrome bloquea autoplay: el usuario decide Play/Pausa. */
+  let musicMuted = true;
   let musicEra = 0;
   let audioCtx = null;
   let masterGain = null;
@@ -988,18 +989,61 @@
   let settleTimer = null;
   let settleRaf = 0;
   let audioArmed = false;
+  const faceCache = Object.create(null);
 
   function iconSvg(id) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"></use></svg>';
   }
 
+  function faceReady(img) {
+    return !!(img && img.complete && img.naturalWidth > 0);
+  }
+
+  function preloadFaces() {
+    Object.keys(faces).forEach((key) => {
+      const src = faces[key];
+      if (faceCache[src]) return;
+      const img = new Image();
+      img.decoding = 'async';
+      faceCache[src] = img;
+      img.src = src;
+    });
+  }
+
+  function paintFace(src) {
+    document.querySelectorAll('img[data-face]').forEach((img) => {
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+  }
+
+  /* En CDN, cambiar src al vuelo deja la cara previa hasta que llega la nueva.
+     Solo pintamos cuando la imagen ya está en caché/decodificada. */
   function setFace(kind) {
     const k = faces[kind] ? kind : '1bit';
     html.dataset.face = k;
     const src = faces[k];
-    document.querySelectorAll('img[data-face]').forEach((img) => {
-      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-    });
+    let probe = faceCache[src];
+    if (!probe) {
+      probe = new Image();
+      probe.decoding = 'async';
+      faceCache[src] = probe;
+      probe.src = src;
+    }
+    const apply = () => {
+      if (html.dataset.face !== k) return;
+      paintFace(src);
+    };
+    if (faceReady(probe)) {
+      if (probe.decode) {
+        probe.decode().then(apply).catch(apply);
+      } else apply();
+      return;
+    }
+    probe.onload = () => {
+      if (probe.decode) probe.decode().then(apply).catch(apply);
+      else apply();
+    };
+    probe.onerror = apply;
   }
 
   const medalStack = document.getElementById('medal-stack');
@@ -1027,7 +1071,7 @@
     audioCtx = new AC();
     audioCtx.onstatechange = () => {
       audioArmed = audioCtx.state === 'running';
-      if (audioArmed && musicUnlocked && !musicMuted && index > 0) tryAutoplay();
+      refreshMusicUi();
     };
     masterGain = audioCtx.createGain();
     masterGain.gain.value = 0;
@@ -1232,17 +1276,20 @@
     musicChip.classList.toggle('on', musicUnlocked);
     if (!musicUnlocked) {
       musicName.textContent = 'Silent boot';
-      musicMute.textContent = 'Mute';
+      musicMute.textContent = 'Play';
+      musicMute.setAttribute('aria-pressed', 'true');
       return;
     }
-    const audible = audioCtx && audioCtx.state === 'running';
+    const playing = !musicMuted && audioCtx && audioCtx.state === 'running' && musicRunning;
     if (index === 0) {
       musicName.textContent = 'Silent boot (etapa 1)';
+    } else if (musicMuted || !playing) {
+      musicName.textContent = 'Pendulum Road · listo';
     } else {
-      musicName.textContent = musicMuted ? 'Muted' : (musicLabels[musicEra] || 'Pendulum Road');
+      musicName.textContent = musicLabels[musicEra] || 'Pendulum Road';
     }
-    musicMute.textContent = musicMuted || !audible ? 'Play' : 'Mute';
-    musicMute.setAttribute('aria-pressed', musicMuted ? 'true' : 'false');
+    musicMute.textContent = playing ? 'Pausa' : 'Play';
+    musicMute.setAttribute('aria-pressed', playing ? 'false' : 'true');
   }
 
   function stepMs() {
@@ -1263,37 +1310,40 @@
     if (resetSong) songStep = 0;
   }
 
-  function tryAutoplay() {
-    if (!musicUnlocked || musicMuted || reduce || index === 0) {
-      if (index === 0) {
-        stopMusicLoop(false);
-        setMaster(0);
-        hideAudioGate();
+  function startMusicFromUser() {
+    if (!musicUnlocked || reduce || index === 0) {
+      refreshMusicUi();
+      return;
+    }
+    musicMuted = false;
+    ensureAudio();
+    unlockAudioGraph().then((ok) => {
+      if (!ok || !audioCtx || audioCtx.state !== 'running') {
+        musicMuted = true;
+        refreshMusicUi();
+        return;
       }
+      hideAudioGate();
+      setMaster(musicEra >= 5 ? 0.37 : 0.3);
+      applyBitFilter(musicEra);
+      startMusicLoop();
       refreshMusicUi();
-      return;
-    }
-    if (!audioCtx || audioCtx.state !== 'running') {
-      showAudioGate();
-      refreshMusicUi();
-      return;
-    }
+    });
+  }
+
+  function pauseMusicFromUser() {
+    musicMuted = true;
+    stopMusicLoop(false);
+    setMaster(0);
     hideAudioGate();
-    setMaster(musicEra >= 5 ? 0.37 : 0.3);
-    applyBitFilter(musicEra);
-    startMusicLoop();
     refreshMusicUi();
   }
 
   function unlockMusic() {
     if (musicUnlocked) return;
     musicUnlocked = true;
-    ensureAudio();
-    unlockAudioGraph().then((ok) => {
-      if (ok) tryAutoplay();
-      else showAudioGate();
-      refreshMusicUi();
-    });
+    musicMuted = true;
+    refreshMusicUi();
   }
 
   function syncMusic(era, beatIndex) {
@@ -1305,41 +1355,30 @@
       refreshMusicUi();
       return;
     }
-    tryAutoplay();
-  }
-
-  function armFromUserGesture() {
-    unlockAudioGraph().then((ok) => {
-      if (!ok) return;
-      if (musicUnlocked && !musicMuted && index > 0) tryAutoplay();
-      else refreshMusicUi();
-    });
+    /* Ya está en Play: solo reajusta filtro/volumen al cambiar de era. */
+    if (audioCtx && audioCtx.state === 'running') {
+      setMaster(era >= 5 ? 0.37 : 0.3);
+      startMusicLoop();
+    }
+    refreshMusicUi();
   }
 
   if (audioGate) {
     audioGate.addEventListener('click', (ev) => {
       ev.preventDefault();
-      musicMuted = false;
-      armFromUserGesture();
+      startMusicFromUser();
     });
   }
 
   musicMute.addEventListener('click', () => {
     if (!musicUnlocked) unlockMusic();
-    if (!audioCtx || audioCtx.state !== 'running') {
-      musicMuted = false;
-      armFromUserGesture();
+    if (index === 0) {
+      refreshMusicUi();
       return;
     }
-    musicMuted = !musicMuted;
-    if (musicMuted) {
-      stopMusicLoop(false);
-      setMaster(0);
-      hideAudioGate();
-      refreshMusicUi();
-    } else {
-      armFromUserGesture();
-    }
+    const playing = !musicMuted && musicRunning;
+    if (playing) pauseMusicFromUser();
+    else startMusicFromUser();
   });
 
   beats.forEach((b, i) => {
@@ -1592,7 +1631,7 @@
       toastIco.innerHTML = iconSvg(beat.dataset.musicUnlock === '1' ? 'i-game' : (beat.dataset.achIcon || 'i-spark'));
       tt.textContent = beat.dataset.musicUnlock === '1' ? 'EXTRA BONUS · PENDULUM ROAD' : beat.dataset.unlock;
       tb.textContent = beat.dataset.musicUnlock === '1'
-        ? 'Soundtrack desbloqueado. Autoplay on. Mute si quieres silencio.'
+        ? 'Soundtrack listo. Pulsa Play abajo a la izquierda (Chrome no deja autoplay).'
         : (beat.dataset.body || '');
       te.textContent = beat.dataset.extra || '';
       toast.classList.toggle('bonus', beat.dataset.bonus === '1' || beat.dataset.musicUnlock === '1');
@@ -1605,12 +1644,7 @@
   function go(i, announce) {
     i = Math.max(0, Math.min(beats.length - 1, i));
     locked = true;
-    const primed = unlockAudioGraph();
     applyBeat(i, announce !== false);
-    primed.then((ok) => {
-      if (ok) tryAutoplay();
-      else if (musicUnlocked && index > 0 && !musicMuted) showAudioGate();
-    });
     beats[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => { locked = false; }, reduce ? 40 : 620);
   }
@@ -1618,7 +1652,6 @@
   function rewindTo(i) {
     if (locked) return;
     locked = true;
-    unlockAudioGraph();
     rewind.classList.remove('go');
     void rewind.offsetWidth;
     rewind.classList.add('go');
@@ -1641,14 +1674,12 @@
     ev.preventDefault();
     if (locked) return;
     if (Math.abs(ev.deltaY) < 8) return;
-    unlockAudioGraph(); // puede fallar en Chrome; el gate cubre el caso
     go(index + (ev.deltaY > 0 ? 1 : -1), true);
   }, { passive: false });
 
   let touchY = null;
   rail.addEventListener('touchstart', (ev) => {
     touchY = ev.touches[0].clientY;
-    armFromUserGesture();
   }, { passive: true });
   rail.addEventListener('touchend', (ev) => {
     if (touchY == null || locked) return;
@@ -1659,24 +1690,16 @@
   }, { passive: true });
 
   window.addEventListener('keydown', (ev) => {
-    armFromUserGesture();
     if (locked) return;
     if (['ArrowDown', 'PageDown', ' ', 'j'].includes(ev.key)) {
       ev.preventDefault();
-      armFromUserGesture();
       go(index + 1, true);
     } else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)) {
       ev.preventDefault();
-      armFromUserGesture();
       go(index - 1, true);
     } else if (ev.key === 'Home') { ev.preventDefault(); rewindTo(0); }
     else if (ev.key === 'End') { ev.preventDefault(); rewindTo(beats.length - 1); }
   });
-
-  /* Chrome solo deja sonar tras un gesto real (click o tecla). Sin cartel. */
-  window.addEventListener('pointerdown', () => {
-    armFromUserGesture();
-  }, { capture: true, passive: true });
 
   let scrollTick;
   rail.addEventListener('scroll', () => {
@@ -1688,13 +1711,11 @@
         const d = Math.abs(b.offsetTop - top);
         if (d < bestDist) { bestDist = d; best = i; }
       });
-      if (best !== index) {
-        applyBeat(best, true);
-        tryAutoplay();
-      }
+      if (best !== index) applyBeat(best, true);
     }, 80);
   }, { passive: true });
 
+  preloadFaces();
   applyBeat(0, false);
   refreshMusicUi();
   rail.focus({ preventScroll: true });

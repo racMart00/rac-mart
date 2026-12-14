@@ -164,6 +164,19 @@ export function buildEvolandHtml(opts: {
     '<meta name="theme-color" content="#0a0610">\n<meta name="viewport"',
   );
 
+  // Warm CDN cache for era faces (avoids flash of previous avatar on Vercel).
+  const facePreloads = [
+    "/evoland/avatar-1bit.jpg",
+    "/evoland/avatar-16color.jpg",
+    "/evoland/avatar-8bit.jpg",
+    "/evoland/avatar-16bit.jpg",
+    "/evoland/avatar-anime.jpg",
+    "/evoland/photo-proto.jpg",
+  ]
+    .map((href) => `<link rel="preload" as="image" href="${href}">`)
+    .join("\n");
+  html = html.replace("</head>", `${facePreloads}\n</head>`);
+
   html = html.replace(
     "</body>",
     `${contactScript(opts.supabaseUrl, opts.supabaseKey)}\n</body>`,
