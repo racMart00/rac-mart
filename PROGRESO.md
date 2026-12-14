@@ -65,3 +65,5 @@ Actualizado: 2026-12-14.
 **0.5.11** — Center each Evoland beat; portrait stays in its own column; glitch no longer moves cards. L-6 and C-13…C-18 record the rule.
 
 **0.5.12** — Active beat tiles stay opaque. The era glitch only filters; it cannot hide a card.
+
+**0.5.13** — Restore the era glitch on one card: color slice, filter, and a short shake that returns. The card stays in its cell.

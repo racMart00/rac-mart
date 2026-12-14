@@ -171,7 +171,7 @@
   .beat{
     min-height:100dvh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
     display:grid;place-items:center;position:relative;overflow:hidden;
-    padding:4.2rem 2.2rem 2rem 6.2rem
+    padding:4.2rem 16.5rem 9rem 6.6rem
   }
   .stage{
     width:min(52rem,100%);
@@ -187,7 +187,7 @@
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
     padding:.7rem .75rem;min-width:0;opacity:0;position:relative;
     --tx:0px;--ty:0px;--rot:0deg;
-    transform:translate3d(var(--tx),calc(var(--ty) + 8px),0) rotate(var(--rot))
+    transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))
   }
   .beat.is-active .tile{animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards;opacity:1 !important}
   .beat.is-active .tile.t1{animation-delay:.03s}
@@ -197,7 +197,10 @@
   .beat.is-active .tile.t5{animation-delay:.23s}
   .beat.is-active .tile.t6{animation-delay:.28s}
   .beat.is-active .tile.t7{animation-delay:.32s}
-  @keyframes tileIn{to{opacity:1;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}}
+  @keyframes tileIn{
+    from{transform:translate3d(var(--tx),calc(var(--ty) + 10px),0) rotate(var(--rot))}
+    to{opacity:1;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}
+  }
   /* Movimiento de acomodo = rAF 60fps (sin salto CSS) */
   .tile.is-settling{
     animation:none !important;opacity:1;
@@ -240,16 +243,15 @@
       inset 0 0 0 1px rgba(242,227,7,.18),
       0 0 0 1px rgba(255,42,109,.12),
       0 0 28px rgba(0,240,255,.1);
-    overflow:visible;
-    transform:translate3d(var(--tx),calc(var(--ty) + 10px),0) rotate(var(--rot))
+    overflow:visible
   }
   html[data-era="5"] .beat.is-active .tile{
     animation-duration:1.45s;
     animation-timing-function:cubic-bezier(.16,1,.3,1)
   }
-  /* Base y Nota: un solo desplazamiento corto. El acomodo no las toca. */
+  /* Base y Nota: el acomodo no las toca. El glitch es un corte, no un traslado. */
   html[data-era="5"] .tile.calm{
-    transform:translate3d(var(--tx),calc(var(--ty) + 6px),0) rotate(var(--rot))
+    transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))
   }
   html[data-era="5"] .beat.is-active .tile.calm{
     animation-duration:1.7s;
@@ -357,23 +359,25 @@
   .form button{margin-top:10px;min-height:2.7rem;border:0;border-radius:var(--radius);padding:8px 14px;cursor:pointer;background:var(--accent);color:#0a0610;font-family:var(--display);font-weight:700}
 
   .glitch{position:relative}
-  html[data-era="5"] .glitch::before,html[data-era="5"] .glitch::after{
+  .glitch::before,.glitch::after{
     content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;
-    opacity:0;color:var(--cyan)
+    opacity:0;color:var(--glitch-a)
   }
-  html[data-era="5"] .glitch::before{animation:glitchA 3.1s infinite}
-  html[data-era="5"] .glitch::after{animation:glitchB 3.1s .08s infinite;color:var(--mag)}
+  .glitch::before{animation:glitchA 1.7s steps(1,end) infinite}
+  .glitch::after{animation:glitchB 1.7s .05s steps(1,end) infinite;color:var(--glitch-b)}
   @keyframes glitchA{
-    0%,74%,100%{opacity:0;transform:none;clip-path:inset(0 0 70% 0)}
-    76%{opacity:.9;transform:translate(-4px,0);clip-path:inset(0 0 62% 0)}
-    80%{opacity:.55;transform:translate(3px,-1px);clip-path:inset(35% 0 20% 0)}
-    84%{opacity:0}
+    0%,42%,100%{opacity:0;transform:none;clip-path:inset(0 0 72% 0)}
+    48%{opacity:1;transform:translate(-7px,-1px);clip-path:inset(0 0 48% 0)}
+    56%{opacity:.95;transform:translate(6px,1px);clip-path:inset(32% 0 16% 0)}
+    64%{opacity:.7;transform:translate(-4px,0);clip-path:inset(8% 0 58% 0)}
+    72%{opacity:0}
   }
   @keyframes glitchB{
-    0%,74%,100%{opacity:0;transform:none;clip-path:inset(55% 0 0 0)}
-    77%{opacity:.8;transform:translate(4px,1px);clip-path:inset(48% 0 0 0)}
-    81%{opacity:.4;transform:translate(-2px,0);clip-path:inset(10% 0 55% 0)}
-    85%{opacity:0}
+    0%,42%,100%{opacity:0;transform:none;clip-path:inset(58% 0 0 0)}
+    50%{opacity:1;transform:translate(7px,1px);clip-path:inset(46% 0 0 0)}
+    58%{opacity:.75;transform:translate(-5px,0);clip-path:inset(6% 0 52% 0)}
+    66%{opacity:.45;transform:translate(3px,-1px);clip-path:inset(22% 0 28% 0)}
+    74%{opacity:0}
   }
   /* Teletransporte: se apaga donde tapa y se enciende en el hueco. Sin tocar transform. */
   .beat.is-active .tile.glitch-out{animation:gOut .34s steps(2,end) forwards !important}
@@ -382,40 +386,22 @@
   @keyframes gIn{0%{opacity:0}40%{opacity:.35}70%{opacity:1}100%{opacity:1}}
   html[data-era="0"] .beat.is-active .tile.glitch-out{animation-name:gOut0 !important}
   html[data-era="0"] .beat.is-active .tile.glitch-in{animation-name:gIn0 !important}
-  html[data-era="0"] .beat.is-active .tile.era-glitch{animation:idle0 4.4s infinite}
-  @keyframes gOut0{0%{opacity:1;filter:none}28%{opacity:.2;filter:grayscale(1) contrast(1.8)}52%{opacity:.9;filter:contrast(2)}100%{opacity:0;filter:grayscale(1)}}
-  @keyframes gIn0{0%{opacity:0;filter:grayscale(1) contrast(2)}45%{opacity:.55;filter:grayscale(.6) contrast(1.4)}100%{opacity:1;filter:none}}
-  @keyframes idle0{0%,84%,100%{filter:none}87%{filter:grayscale(.7) contrast(1.6)}91%{filter:none}}
-  html[data-era="1"] .beat.is-active .tile.glitch-out{animation-name:gOut1 !important}
-  html[data-era="1"] .beat.is-active .tile.glitch-in{animation-name:gIn1 !important}
-  html[data-era="1"] .beat.is-active .tile.era-glitch{animation:idle1 4.2s steps(2,end) infinite}
-  @keyframes gOut1{0%{opacity:1;filter:none}30%{opacity:.25;filter:saturate(4) hue-rotate(40deg)}60%{opacity:.7;filter:hue-rotate(90deg)}100%{opacity:0}}
-  @keyframes gIn1{0%{opacity:0;filter:saturate(4)}40%{opacity:.5;filter:hue-rotate(-30deg)}100%{opacity:1;filter:none}}
-  @keyframes idle1{0%,82%,100%{filter:none}85%{filter:saturate(3) hue-rotate(50deg)}89%{filter:none}}
-  html[data-era="2"] .beat.is-active .tile.glitch-out{animation:gOut2 .34s steps(5,end) forwards !important}
-  html[data-era="2"] .beat.is-active .tile.glitch-in{animation:gIn2 .4s steps(5,end) forwards !important}
-  html[data-era="2"] .beat.is-active .tile.era-glitch{animation:idle2 3.6s steps(1,end) infinite}
-  @keyframes gOut2{0%{filter:none}20%{filter:contrast(2)}40%{filter:none}60%{filter:contrast(1.8)}100%{filter:contrast(2)}}
-  @keyframes gIn2{0%{filter:contrast(2)}40%{filter:none}70%{filter:contrast(1.6)}100%{filter:none}}
-  @keyframes idle2{0%,78%,100%{filter:none}80%{filter:contrast(1.8)}83%{filter:none}86%{filter:contrast(1.5)}89%{filter:none}}
-  html[data-era="3"] .beat.is-active .tile.glitch-out{animation-name:gOut3 !important}
-  html[data-era="3"] .beat.is-active .tile.glitch-in{animation-name:gIn3 !important}
-  html[data-era="3"] .beat.is-active .tile.era-glitch{animation:idle3 4.6s infinite}
-  @keyframes gOut3{0%{opacity:1;filter:none}35%{opacity:.3;filter:sepia(1) brightness(1.4)}100%{opacity:0;filter:sepia(1)}}
-  @keyframes gIn3{0%{opacity:0;filter:sepia(1) brightness(1.5)}50%{opacity:.7;filter:sepia(.5)}100%{opacity:1;filter:none}}
-  @keyframes idle3{0%,86%,100%{filter:none}88%{filter:sepia(.8) brightness(1.35)}93%{filter:none}}
-  html[data-era="4"] .beat.is-active .tile.glitch-out{animation-name:gOut4 !important}
-  html[data-era="4"] .beat.is-active .tile.glitch-in{animation-name:gIn4 !important}
-  html[data-era="4"] .beat.is-active .tile.era-glitch{animation:idle4 4.8s infinite}
-  @keyframes gOut4{0%{opacity:1;filter:none}40%{opacity:.35;filter:blur(5px)}100%{opacity:0;filter:blur(8px)}}
-  @keyframes gIn4{0%{opacity:0;filter:blur(8px)}55%{opacity:.8;filter:blur(2px)}100%{opacity:1;filter:none}}
-  @keyframes idle4{0%,84%,100%{filter:none}87%{filter:blur(2.5px)}92%{filter:none}}
-  html[data-era="5"] .beat.is-active .tile.glitch-out{animation-name:gOut5 !important}
-  html[data-era="5"] .beat.is-active .tile.glitch-in{animation-name:gIn5 !important}
-  html[data-era="5"] .beat.is-active .tile.era-glitch{animation:idle5 3.4s infinite}
-  @keyframes gOut5{0%{opacity:1;filter:none}25%{opacity:.2;filter:hue-rotate(70deg)}50%{opacity:.85;filter:hue-rotate(-40deg)}100%{opacity:0}}
-  @keyframes gIn5{0%{opacity:0;filter:hue-rotate(80deg)}35%{opacity:.4;filter:hue-rotate(-30deg)}100%{opacity:1;filter:none}}
-  @keyframes idle5{0%,76%,100%{filter:none}78%{filter:hue-rotate(50deg)}82%{filter:hue-rotate(-35deg)}86%{filter:none}}
+  html[data-era="0"]{--glitch-a:#e8ff66;--glitch-b:#6d8f14;--gf1:grayscale(1) contrast(2.4);--gf2:contrast(3);--gf3:grayscale(.55) contrast(1.8)}
+  html[data-era="1"]{--glitch-a:#d6ff6a;--glitch-b:#2f5a08;--gf1:saturate(6) hue-rotate(80deg);--gf2:hue-rotate(-70deg) saturate(5);--gf3:saturate(3)}
+  html[data-era="2"]{--glitch-a:#e8b030;--glitch-b:#c45cff;--gf1:contrast(2.8);--gf2:contrast(1);--gf3:contrast(2.2) saturate(2)}
+  html[data-era="3"]{--glitch-a:#f0c56a;--glitch-b:#7eb6ff;--gf1:sepia(1) brightness(1.55);--gf2:sepia(.35) brightness(1.2);--gf3:sepia(.8) contrast(1.4)}
+  html[data-era="4"]{--glitch-a:#f3efe6;--glitch-b:#b08c25;--gf1:blur(2.2px) saturate(1.8);--gf2:blur(0) contrast(1.5);--gf3:blur(1.2px)}
+  html[data-era="5"]{--glitch-a:#00f0ff;--glitch-b:#ff2a6d;--gf1:hue-rotate(90deg) saturate(3.2);--gf2:hue-rotate(-70deg) saturate(2.4);--gf3:hue-rotate(40deg) contrast(1.6)}
+  html[data-era] .beat.is-active .tile.era-glitch{
+    animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards,tear 1.7s .12s steps(1,end) infinite
+  }
+  @keyframes tear{
+    0%,40%,100%{filter:none;text-shadow:none;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}
+    48%{filter:var(--gf1);text-shadow:-6px 0 var(--glitch-a),5px 0 var(--glitch-b);transform:translate3d(calc(var(--tx) - 8px),var(--ty),0) rotate(var(--rot))}
+    56%{filter:var(--gf2);text-shadow:7px 0 var(--glitch-b),-4px 0 var(--glitch-a);transform:translate3d(calc(var(--tx) + 8px),calc(var(--ty) - 1px),0) rotate(var(--rot))}
+    64%{filter:var(--gf3);text-shadow:-3px 0 var(--glitch-a),6px 0 var(--glitch-b);transform:translate3d(calc(var(--tx) - 5px),var(--ty),0) rotate(var(--rot))}
+    74%{filter:none;text-shadow:none;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}
+  }
 
   /* Tarjeta = su texto. Sin estirar ni hueco interior. */
   .bento{align-items:start;align-content:start;justify-content:center}
@@ -1806,12 +1792,11 @@
       if (!beat.classList.contains('is-active')) return;
       if (tile.classList.contains('glitch-out') || tile.classList.contains('glitch-in')) return;
       tile.classList.add('era-glitch');
-      if (era !== 5) return;
       const head = tile.querySelector('.h, .fh, .when');
       if (!head) return;
       head.dataset.text = (head.textContent || '').replace(/\s+/g, ' ').trim();
       head.classList.add('glitch');
-    }, reduce ? 40 : 1500);
+    }, reduce ? 40 : 280);
   }
 
   function applyBeat(i, announce) {
