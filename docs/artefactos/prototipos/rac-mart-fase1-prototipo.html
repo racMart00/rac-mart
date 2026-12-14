@@ -1,203 +1,1704 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-era="0" data-beat="0" data-face="1bit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rac-mart — Prototipo de vistas · Fase 1</title>
+<title>rac-mart — Prototipo Evoland scroll · Fase 1</title>
 <link rel="stylesheet" href="../identidad/tokens.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@400;600;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=VT323&display=swap">
 <style>
+  /* Time-scroll · avatar pixel→anime→foto · medal rack de logros · bento caótico */
+
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--text)}
-  h1,h2,h3,.mark{font-family:var(--display)}
-  .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:2}
-  .top h1{margin:0;font-size:1.35rem}
-  .top p{margin:0;color:var(--muted);font-size:.9rem}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:12px/1.4 var(--display)}
-  .chip.on{border-color:var(--gold-deep);color:var(--gold-deep)}
-  .layout{display:grid;grid-template-columns:14rem minmax(0,1fr) 16rem;gap:16px;padding:16px 24px;min-height:70vh}
-  @media(max-width:960px){.layout{grid-template-columns:1fr}}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-  .card h2{margin:0 0 12px;font-size:1rem;color:var(--gold-deep)}
-  .jump{display:flex;flex-direction:column;gap:6px}
-  .jump button{text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
-  .jump button:hover{background:#f0eee8}
-  .jump button.on{border-color:var(--gold);background:#f7f1df}
-  .jump b{display:block;font-family:var(--display);color:var(--gold-deep);font-size:.85rem}
-  .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-height:28rem}
-  .chrome{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#ebe7df;font:12px var(--display);color:var(--muted)}
-  .dot{width:8px;height:8px;border-radius:50%;background:#c4bbb0}
-  .wire{padding:20px;max-width:42rem;margin:0 auto}
-  .bar{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;font-family:var(--display);font-size:.85rem}
-  .bar .mark{font-weight:700;letter-spacing:.04em}
-  .bar nav{display:flex;gap:10px;flex:1;flex-wrap:wrap;color:var(--muted)}
-  .hero{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;margin-bottom:24px}
-  .ph{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ddd8ce,#cfc8bb)}
-  .hero h3{margin:0;font-size:1.6rem;line-height:1.15}
-  .muted{color:var(--muted)}
-  .gold{color:var(--gold-deep)}
-  .block{margin:0 0 20px}
-  .block h4{margin:0 0 8px;font-family:var(--display);font-size:1.05rem}
-  .line{height:10px;background:#ebe7df;border-radius:4px;margin:6px 0}
-  .line.s{width:55%}.line.m{width:78%}.line.l{width:92%}
-  .role{display:grid;grid-template-columns:5.5rem 1fr;gap:10px;margin:10px 0;font-size:.9rem}
-  .form label{display:block;font-family:var(--display);font-size:.85rem;margin:10px 0 4px}
-  .form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:#fafaf8}
-  .form button{margin-top:12px;border:0;border-radius:8px;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--display);cursor:pointer}
-  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.9rem;margin:0}
-  .kv dt{color:var(--muted)}.kv dd{margin:0}
-  .hidden{display:none}
-  footer{padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:8px}
+  html,body{height:100%;margin:0}
+  @media (prefers-reduced-motion:reduce){
+    .bento,.toast,.flash,.rewind-veil,.tile,.medal,.face{animation:none!important;transition:none!important}
+  }
+
+  :root{
+    --ink:#c8c8c0;--paper:#070706;--muted:#6e6e66;--accent:#9bbc0f;
+    --line:#222;--panel:#10100c;--display:"VT323",monospace;--text:"VT323",monospace;
+    --radius:0;--glow:transparent;--scan:rgba(155,188,15,.07);
+    --cyan:#00f0ff;--mag:#ff2a6d;
+  }
+  html[data-era="1"]{--ink:#e8f0c8;--paper:#142208;--muted:#7a9a38;--accent:#8bac0f;--line:#314a16;--panel:#1c2c10;--scan:rgba(139,172,15,.09)}
+  html[data-era="2"]{--ink:#f4f0e0;--paper:#161022;--muted:#a090b8;--accent:#e8b030;--line:#463860;--panel:#241a3a;--display:"Press Start 2P",monospace;--text:"VT323",monospace;--glow:#0a0614}
+  html[data-era="3"]{--ink:#f7f2e6;--paper:#141c2c;--muted:#8ea2bc;--accent:#d4a84b;--line:#344860;--panel:#1e2a40;--display:"Outfit",system-ui,sans-serif;--text:"VT323",monospace;--radius:2px}
+  html[data-era="4"]{--ink:#f3efe6;--paper:#1a1612;--muted:#b7a99a;--accent:#b08c25;--line:#3e342c;--panel:#262018;--display:"Outfit",system-ui,sans-serif;--text:"Source Serif 4",Georgia,serif;--radius:12px}
+  html[data-era="5"]{
+    --ink:#f2e6ff;--paper:#0a0610;--muted:#9a8ab8;--accent:#f2e307;
+    --line:#3a1a55;--panel:#12081c;--display:"Orbitron",system-ui,sans-serif;
+    --text:"Share Tech Mono",monospace;--radius:0;--glow:#f2e307;
+    --scan:rgba(242,227,7,.04);
+  }
+
+  body{background:var(--paper);color:var(--ink);font:17px/1.45 var(--text);overflow:hidden;
+    transition:background .5s ease,color .35s ease}
+  .scan{pointer-events:none;position:fixed;inset:0;z-index:20;
+    background:repeating-linear-gradient(0deg,transparent 0 2px,var(--scan) 2px 3px);opacity:.85}
+  html[data-era="4"] .scan{opacity:.12}
+  html[data-era="5"] .scan{
+    background:
+      repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,240,255,.03) 3px 4px),
+      radial-gradient(ellipse at 18% 0%,rgba(255,42,109,.12),transparent 42%),
+      radial-gradient(ellipse at 88% 85%,rgba(0,240,255,.1),transparent 40%);
+    opacity:1;
+  }
+
+  .toast-rail{
+    position:fixed;left:50%;top:14px;z-index:70;transform:translateX(-50%);
+    width:min(34rem,calc(100vw - 8rem));pointer-events:none
+  }
+  .toast{
+    display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;
+    background:color-mix(in srgb,var(--panel) 92%,transparent);
+    border:1px solid var(--accent);padding:10px 12px;opacity:0;
+    transform:translateY(-12px) scale(.98);
+    transition:opacity .28s ease,transform .28s ease;
+    box-shadow:0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(10px)
+  }
+  .toast.show{opacity:1;transform:none}
+  .toast.bonus{border-color:var(--cyan)}
+  .toast .ico{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
+  .toast .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .toast b{display:block;font-family:var(--display);font-size:.7rem;letter-spacing:.06em;color:var(--accent);margin:0 0 2px}
+  .toast.bonus b{color:var(--cyan)}
+  .toast p{margin:0;font:clamp(.78rem,2vw,.92rem)/1.35 var(--text)}
+  .toast .extra{margin:.3rem 0 0;font:12px/1.35 var(--text);color:var(--muted)}
+
+  .flash{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 35%,var(--accent),transparent 55%)}
+  .flash.bang{animation:flash .5s ease}
+  @keyframes flash{0%{opacity:.35}100%{opacity:0}}
+
+  .rewind-veil{
+    position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;
+    background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(242,227,7,.08) 6px 7px),
+      linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));
+    mix-blend-mode:screen
+  }
+  .rewind-veil.go{animation:rewind .7s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rewind{
+    0%{opacity:0}25%{opacity:.85;filter:hue-rotate(-40deg)}55%{opacity:.5;filter:hue-rotate(70deg)}100%{opacity:0}
+  }
+
+  /* Logros: panel bento fijo en viewport */
+  .medal-rack{
+    position:fixed;left:12px;top:50%;z-index:60;transform:translateY(-50%);
+    width:7.6rem;max-height:calc(100dvh - 10.5rem);
+    display:grid;grid-template-rows:auto 1fr;gap:8px;pointer-events:auto
+  }
+  .medal-rack .head{
+    border:1px solid var(--accent);background:var(--panel);padding:7px 8px;
+    font-family:var(--display)
+  }
+  .medal-rack .head .lbl{margin:0;font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .medal-rack .head .num{margin:3px 0 0;font-size:.95rem;color:var(--accent)}
+  .medal-stack{
+    display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(2.4rem,auto);
+    gap:7px;align-content:end;max-height:100%;overflow:hidden;padding-bottom:6px;box-sizing:border-box
+  }
+  .medal{
+    position:relative;min-height:2.45rem;border:1px solid var(--accent);background:var(--panel);
+    color:var(--accent);display:grid;place-items:center;cursor:default;
+    transform:translateX(-70%) scale(.85);opacity:0;
+    animation:medalIn .48s cubic-bezier(.2,.9,.2,1) forwards
+  }
+  .medal:nth-child(odd){min-height:2.9rem}
+  .medal:nth-child(3n){grid-column:1 / span 2;min-height:2.35rem}
+  @keyframes medalIn{to{transform:none;opacity:1}}
+  .medal svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .medal .tip{
+    position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);
+    white-space:nowrap;padding:5px 8px;background:var(--panel);border:1px solid var(--line);
+    font:11px/1.2 "Outfit",system-ui,sans-serif;color:var(--ink);opacity:0;pointer-events:none;
+    box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:2
+  }
+  .medal:hover .tip{opacity:1}
+  html[data-era="5"] .medal,html[data-era="5"] .medal-rack .head{
+    border-color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.16)
+  }
+  html[data-era="5"] .medal{color:var(--cyan)}
+  html[data-era="5"] .medal-rack .head .num{color:var(--cyan)}
+  @media(max-width:860px){
+    .medal-rack{width:4.2rem;left:6px}
+    .medal-stack{grid-template-columns:1fr}
+    .medal:nth-child(3n){grid-column:auto}
+    .medal .tip{display:none}
+  }
+
+  .hud{
+    position:fixed;right:14px;bottom:14px;z-index:60;width:min(15rem,calc(100vw - 28px));
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 12px;box-shadow:4px 4px 0 var(--glow);font-family:var(--display)
+  }
+  html[data-era="5"] .hud{
+    border-color:var(--accent);box-shadow:0 0 0 1px var(--cyan),0 0 22px rgba(242,227,7,.22);
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+  }
+  .hud .lbl{margin:0;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .hud .crumb{margin:4px 0 0;font-size:clamp(.68rem,2vw,.88rem);line-height:1.3}
+  .hud .meta{margin:4px 0 0;color:var(--accent);font-size:.72rem}
+  .hud .era{margin:6px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:.7rem;color:var(--muted)}
+  .hud .era b{color:var(--accent);font-weight:inherit}
+  .xp-bar{height:5px;background:var(--line);margin-top:8px;overflow:hidden}
+  .xp-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s ease}
+  html[data-era="5"] .xp-bar i{background:linear-gradient(90deg,var(--mag),var(--accent),var(--cyan))}
+  .hud .hint{margin:7px 0 0;font:11px/1.3 var(--text);color:var(--muted)}
+
+  .nav-rail{
+    position:fixed;top:50%;right:10px;z-index:65;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:7px;align-items:flex-end
+  }
+  .nav-rail .dot-wrap{position:relative}
+  .nav-rail button.dot{
+    width:10px;height:10px;padding:0;border:1px solid var(--line);background:transparent;cursor:pointer;
+    transition:transform .15s,background .15s,border-color .15s
+  }
+  .nav-rail button.dot:hover,.nav-rail button.dot.on{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+  .ntip{
+    position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    min-width:11rem;max-width:15rem;padding:7px 9px;background:var(--panel);border:1px solid var(--line);
+    font:11px/1.35 "Outfit",system-ui,sans-serif;opacity:0;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)
+  }
+  .dot-wrap:hover .ntip{opacity:1}
+  .ntip b{display:block;color:var(--accent);font-size:10px;margin-bottom:2px}
+  .ntip span{color:var(--muted)}
+
+  .rail{height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  .rail::-webkit-scrollbar{width:0}
+  .beat{
+    min-height:100dvh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
+    display:grid;place-items:center;padding:3.2rem 2.4rem 4.6rem 4rem;position:relative;overflow:hidden
+  }
+  .stage{width:min(56rem,100%);position:relative}
+
+  .wm{
+    position:absolute;inset:auto 0 8px 0;text-align:center;pointer-events:none;z-index:2;
+    font:10px/1 "Outfit",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+    color:color-mix(in srgb,var(--muted) 55%,transparent)
+  }
+  .wm.prod{color:color-mix(in srgb,var(--accent) 45%,transparent)}
+
+  .bento{display:grid;gap:10px;opacity:0;transform:translateY(20px) scale(.98);filter:blur(2px)}
+  .beat.is-active .bento{animation:arrive .55s cubic-bezier(.2,.85,.25,1) forwards}
+  @keyframes arrive{to{opacity:1;transform:none;filter:none}}
+
+  .tile{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.7rem .75rem;min-width:0;opacity:0;position:relative;
+    --tx:0px;--ty:0px;--rot:0deg;
+    transform:translate3d(var(--tx),calc(var(--ty) + 8px),0) rotate(var(--rot))
+  }
+  .beat.is-active .tile{animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards}
+  .beat.is-active .tile.t1{animation-delay:.03s}
+  .beat.is-active .tile.t2{animation-delay:.08s}
+  .beat.is-active .tile.t3{animation-delay:.13s}
+  .beat.is-active .tile.t4{animation-delay:.18s}
+  .beat.is-active .tile.t5{animation-delay:.23s}
+  .beat.is-active .tile.t6{animation-delay:.28s}
+  @keyframes tileIn{to{opacity:1;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}}
+  /* Movimiento de acomodo = rAF 60fps (sin salto CSS) */
+  .tile.is-settling{
+    animation:none !important;opacity:1;
+    transition:none !important;
+    will-change:transform;
+    transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))
+  }
+
+  .audio-gate{
+    position:fixed;inset:0;z-index:90;display:none;place-items:center;
+    background:rgba(6,4,10,.55);backdrop-filter:blur(3px);cursor:pointer;border:0;padding:0;margin:0;width:100%;
+    font-family:var(--display);color:var(--accent)
+  }
+  .audio-gate.on{display:grid}
+  .audio-gate .box{
+    border:1px solid var(--accent);background:var(--panel);padding:1.1rem 1.35rem;text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.35);max-width:18rem
+  }
+  .audio-gate .box b{display:block;font-size:.95rem;letter-spacing:.08em}
+  .audio-gate .box span{display:block;margin-top:.45rem;font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+  html[data-era="5"] .audio-gate .box{border-color:var(--cyan);color:var(--cyan)}
+  html[data-era="5"] .audio-gate{background:rgba(8,2,16,.62)}
+
+  /* Marcos abstractos por era */
+  html[data-era="0"] .tile{
+    border-width:2px;border-style:solid;border-image:none;
+    box-shadow:inset 0 0 0 1px #1a1a14,3px 3px 0 #000
+  }
+  html[data-era="1"] .tile{border-width:3px;border-style:double;box-shadow:4px 0 0 #243414}
+  html[data-era="2"] .tile{border-width:3px;box-shadow:5px 5px 0 var(--glow);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+  html[data-era="3"] .tile{border-width:2px;box-shadow:0 10px 0 #0c1424, inset 0 0 0 1px rgba(212,168,75,.25)}
+  html[data-era="4"] .tile{border-radius:14px 4px 14px 4px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  /* Era 5: panel HUD con brackets (sin clip-path cortado) */
+  html[data-era="5"] .tile{
+    clip-path:none;border-radius:2px;border:1px solid rgba(0,240,255,.42);
+    background:
+      linear-gradient(180deg,rgba(0,240,255,.06),transparent 28%),
+      linear-gradient(145deg,rgba(22,8,32,.97),rgba(8,4,14,.99));
+    box-shadow:
+      inset 0 0 0 1px rgba(242,227,7,.18),
+      0 0 0 1px rgba(255,42,109,.12),
+      0 0 28px rgba(0,240,255,.1);
+    overflow:visible;
+    transform:translate3d(var(--tx),calc(var(--ty) + 22px),0) rotate(var(--rot))
+  }
+  html[data-era="5"] .beat.is-active .tile{
+    animation-duration:1.45s;
+    animation-timing-function:cubic-bezier(.16,1,.3,1)
+  }
+  /* Base y Nota: un solo desplazamiento corto. El acomodo no las toca. */
+  html[data-era="5"] .tile.calm{
+    transform:translate3d(var(--tx),calc(var(--ty) + 6px),0) rotate(var(--rot))
+  }
+  html[data-era="5"] .beat.is-active .tile.calm{
+    animation-duration:1.7s;
+    animation-timing-function:cubic-bezier(.22,1,.36,1)
+  }
+  html[data-era="5"] .tile:not(:has(.face))::before,
+  html[data-era="5"] .tile:not(:has(.face))::after{
+    content:"";position:absolute;width:14px;height:14px;pointer-events:none;z-index:3
+  }
+  html[data-era="5"] .tile:not(:has(.face))::before{
+    left:-1px;top:-1px;
+    border-left:2px solid var(--accent);border-top:2px solid var(--accent);
+    box-shadow:-4px -4px 0 -2px var(--cyan)
+  }
+  html[data-era="5"] .tile:not(:has(.face))::after{
+    right:-1px;bottom:-1px;
+    border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);
+    box-shadow:4px 4px 0 -2px var(--mag)
+  }
+
+  .when{margin:0;color:var(--accent);font-family:var(--display);font-size:.7rem;letter-spacing:.05em}
+  .h{margin:.3rem 0 0;font-family:var(--display);font-size:clamp(.92rem,2.7vw,1.3rem);line-height:1.2}
+  .org{margin:.35rem 0 0;color:var(--muted);font-size:.9rem}
+  .body{margin:.4rem 0 0}
+  ul.clean{margin:.45rem 0 0;padding:0;list-style:none}
+  ul.clean li{margin:.3rem 0;padding-left:.7rem;border-left:2px solid var(--accent);font-size:.92rem}
+  .tag{display:inline-block;margin-top:.55rem;padding:3px 7px;border:1px solid var(--accent);color:var(--accent);font-family:var(--display);font-size:.6rem;letter-spacing:.05em}
+  .channels{display:grid;gap:8px;margin-top:.55rem}
+  .channels a{
+    display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;
+    text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:8px 10px;
+    background:color-mix(in srgb,var(--paper) 55%,var(--panel));transition:border-color .2s,color .2s
+  }
+  .channels a:hover{border-color:var(--accent);color:var(--accent)}
+  .channels .ci{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
+  .channels .ci svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .channels b{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.04em}
+  .channels span{display:block;font-size:.78rem;color:var(--muted);margin-top:1px}
+  html[data-era="5"] .channels a{border-color:rgba(242,227,7,.28)}
+  html[data-era="5"] .channels a:hover{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,240,255,.15)}
+  .mark{font-family:var(--display);color:var(--accent);letter-spacing:.12em;font-size:clamp(1rem,4vw,1.65rem)}
+  .blink{animation:blink 1.1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .stat b{display:block;color:var(--accent);font-family:var(--display);font-size:.88rem}
+  .stat{font-size:.78rem;color:var(--muted)}
+
+  .face-wrap{position:relative;width:100%;max-width:15rem;margin:0 auto}
+  .face{
+    width:100%;max-height:min(42vh,15rem);aspect-ratio:1;object-fit:cover;object-position:center top;
+    display:block;background:#111;border:0;
+    transition:border-radius .45s ease,box-shadow .45s ease,filter .45s ease,clip-path .45s ease
+  }
+  /* Marco avatar por era: un solo marco (no tile+foto a la vez) */
+  .tile:has(.face){
+    padding:6px;overflow:hidden;
+    width:min(100%,15.5rem);justify-self:center;align-self:center
+  }
+  html[data-era="0"] .face{image-rendering:pixelated;filter:contrast(1.3);outline:2px solid var(--accent);outline-offset:-2px}
+  html[data-era="1"] .face{image-rendering:pixelated;filter:contrast(1.1);box-shadow:inset 0 0 0 3px var(--accent)}
+  html[data-era="2"] .face{image-rendering:pixelated;clip-path:polygon(4% 0,100% 0,100% 96%,96% 100%,0 100%,0 4%)}
+  html[data-era="3"] .face{image-rendering:pixelated;box-shadow:inset 0 0 0 2px rgba(212,168,75,.5),0 0 0 4px #0c1424}
+  html[data-era="4"] .face{border-radius:18px 4px;filter:saturate(1.05)}
+  /* Era 5: SOLO círculo (el tile desaparece como marco) */
+  html[data-era="5"] .tile:has(.face){
+    background:transparent;border:0;box-shadow:none;clip-path:none;
+    padding:0;overflow:visible;border-radius:0
+  }
+  html[data-era="5"] .face{
+    border-radius:50%;filter:none;aspect-ratio:1;
+    box-shadow:0 0 0 3px var(--accent),0 0 0 7px var(--cyan),0 0 34px rgba(242,227,7,.4)
+  }
+  .face-cap{
+    margin:.35rem 0 0;text-align:center;font:10px/1.2 var(--display);color:var(--muted);letter-spacing:.06em
+  }
+
+  /* Chip música */
+  .music-chip{
+    position:fixed;left:12px;bottom:14px;z-index:62;
+    display:none;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+    min-width:11rem;max-width:15rem;padding:8px 10px;
+    background:var(--panel);border:1px solid var(--accent);font-family:var(--display)
+  }
+  .music-chip.on{display:grid}
+  .music-chip .mi{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent)}
+  .music-chip .mi svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .music-chip .ml{margin:0;font-size:.62rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .music-chip .mn{margin:2px 0 0;font-size:.78rem;color:var(--accent)}
+  .music-chip button{
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:10px var(--display);padding:5px 7px;cursor:pointer
+  }
+  html[data-era="5"] .music-chip{border-color:var(--cyan)}
+  html[data-era="5"] .music-chip .mn,html[data-era="5"] .music-chip .mi{color:var(--cyan);border-color:var(--cyan)}
+
+  .form label{display:block;font-family:var(--display);font-size:.68rem;margin:8px 0 3px}
+  .form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius);padding:9px 10px;font:inherit;background:var(--paper);color:var(--ink)}
+  .form button{margin-top:10px;min-height:2.7rem;border:0;border-radius:var(--radius);padding:8px 14px;cursor:pointer;background:var(--accent);color:#0a0610;font-family:var(--display);font-weight:700}
+
+  .glitch{position:relative}
+  html[data-era="5"] .glitch::before,html[data-era="5"] .glitch::after{
+    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none
+  }
+  html[data-era="5"] .glitch::before{color:var(--cyan);clip-path:inset(0 0 55% 0);transform:translate(-2px,-1px);opacity:.75}
+  html[data-era="5"] .glitch::after{color:var(--mag);clip-path:inset(45% 0 0 0);transform:translate(2px,1px);opacity:.65}
+
+  /* Bentos caóticos: gaps random + offsets, lectura por jerarquía tipográfica */
+  .bento{align-items:start}
+  .b0{grid-template-columns:1fr 1fr 1.05fr;grid-template-rows:auto auto;gap:16px 18px}
+  .b0 .a{grid-column:1 / span 2;grid-row:1;--tx:-8px;--ty:4px;--rot:-.6deg}
+  .b0 .b{grid-column:3;grid-row:1;justify-self:end;--tx:0px;--ty:-6px;--rot:.7deg}
+  .b0 .c{grid-column:1;grid-row:2;--tx:10px;--ty:8px;--rot:-.4deg}
+  .b0 .d{grid-column:2;grid-row:2;--tx:4px;--ty:14px;--rot:.4deg}
+
+  .b1{grid-template-columns:.9fr 1.35fr .85fr;grid-template-rows:auto auto auto;gap:18px 8px}
+  .b1 .a{grid-column:1;grid-row:1 / span 2;--tx:8px;--ty:-12px;--rot:1.4deg}
+  .b1 .b{grid-column:2;grid-row:1 / span 2;--tx:-14px;--ty:10px;--rot:-.7deg}
+  .b1 .c{grid-column:3;grid-row:1;--tx:18px;--ty:4px;--rot:2.2deg}
+  .b1 .d{grid-column:3;grid-row:2;--tx:6px;--ty:20px;--rot:-1deg}
+  .b1 .e{grid-column:2;grid-row:3;--tx:22px;--ty:-6px;--rot:.5deg}
+
+  .b2{grid-template-columns:1.4fr .7fr 1fr;gap:4px 26px}
+  .b2 .a{grid-column:1 / span 2;grid-row:1 / span 2;--tx:-16px;--ty:8px;--rot:-1.5deg}
+  .b2 .b{grid-column:3;--tx:20px;--ty:-14px;--rot:2deg}
+  .b2 .c{grid-column:3;--tx:8px;--ty:24px;--rot:-.4deg}
+  .b2 .d{grid-column:1;--tx:14px;--ty:6px;--rot:1deg}
+  .b2 .e{grid-column:2 / span 2;--tx:-8px;--ty:16px;--rot:-2.1deg}
+
+  .b3{grid-template-columns:.85fr 1.5fr .8fr;gap:20px 10px}
+  .b3 .a{grid-column:2;grid-row:1 / span 2;--tx:12px;--ty:-10px;--rot:.9deg}
+  .b3 .b{grid-column:1;grid-row:1 / span 3;--tx:-18px;--ty:20px;--rot:-1.8deg}
+  .b3 .c{grid-column:3;--tx:16px;--ty:2px;--rot:2.4deg}
+  .b3 .d{grid-column:3;--tx:4px;--ty:26px;--rot:-1deg}
+  .b3 .e{grid-column:2;--tx:-6px;--ty:12px;--rot:.3deg}
+
+  .b4{grid-template-columns:1.15fr .9fr .8fr;gap:18px 16px}
+  .b4 .a{grid-column:1 / span 2;grid-row:1;--tx:0px;--ty:0px;--rot:-.25deg}
+  .b4 .b{grid-column:3;grid-row:1;justify-self:end;--tx:0px;--ty:4px;--rot:.3deg}
+  .b4 .c{grid-column:1;grid-row:2;--tx:6px;--ty:0px;--rot:-.2deg}
+  .b4 .e{grid-column:2;grid-row:2;--tx:0px;--ty:6px;--rot:.15deg}
+  .b4 .d{grid-column:3;grid-row:2;--tx:-10px;--ty:2px;--rot:.25deg}
+
+  .b5{grid-template-columns:.8fr 1.55fr .95fr;gap:24px 6px}
+  .b5 .a{grid-column:2;--tx:10px;--ty:-8px;--rot:-1.2deg}
+  .b5 .b{grid-column:1;grid-row:1 / span 2;--tx:-14px;--ty:18px;--rot:1.5deg}
+  .b5 .c{grid-column:3;--tx:22px;--ty:6px;--rot:-2.3deg}
+  .b5 .d{grid-column:2 / span 2;--tx:-8px;--ty:14px;--rot:.6deg}
+
+  /* Odoo: 2 filas. La 3.ª fila caía bajo el beat (overflow hidden). */
+  .b6{
+    grid-template-columns:minmax(10.5rem,15rem) minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr);
+    grid-template-rows:auto auto;
+    gap:16px 16px;
+    align-items:start
+  }
+  .b6 .b{grid-column:1;grid-row:1;justify-self:center;align-self:start;--tx:0px;--ty:0px;--rot:-.25deg}
+  .b6 .a{grid-column:2 / span 3;grid-row:1;align-self:center;--tx:0px;--ty:0px;--rot:.15deg}
+  .b6 .e{grid-column:1;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:-.1deg}
+  .b6 .d{grid-column:2;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:.12deg}
+  .b6 .c{grid-column:3;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:.08deg}
+  .b6 .f{grid-column:4;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:-.08deg}
+
+  .b7{grid-template-columns:1fr 1.45fr;gap:14px 28px}
+  .b7 .a{grid-column:1;grid-row:1 / span 2;--tx:-16px;--ty:10px;--rot:-1.3deg}
+  .b7 .b{grid-column:2;--tx:14px;--ty:-14px;--rot:1deg}
+  .b7 .c{grid-column:2;justify-self:start;align-self:start;max-width:26rem;--tx:-20px;--ty:2px;--rot:-.2deg}
+
+  .b8{grid-template-columns:1.5fr .85fr 1fr;gap:10px 18px}
+  .b8 .a{grid-column:1;grid-row:1 / span 2;--tx:-8px;--ty:6px;--rot:-.9deg}
+  .b8 .b{grid-column:2;--tx:20px;--ty:-10px;--rot:2.1deg}
+  .b8 .c{grid-column:3;grid-row:1 / span 2;--tx:12px;--ty:16px;--rot:-1.4deg}
+  .b8 .d{grid-column:2;--tx:-4px;--ty:24px;--rot:.7deg}
+
+  .b9{grid-template-columns:1.2fr .9fr 1.15fr;gap:22px 7px}
+  .b9 .a{grid-column:1 / span 2;--tx:10px;--ty:-12px;--rot:1.2deg}
+  .b9 .b{grid-column:3;grid-row:1 / span 2;--tx:18px;--ty:8px;--rot:-1.7deg}
+  .b9 .c{grid-column:1;--tx:-12px;--ty:14px;--rot:.5deg}
+  .b9 .d{grid-column:2;--tx:6px;--ty:20px;--rot:-2.2deg}
+
+  .b10{grid-template-columns:1.3fr 1fr .8fr;gap:6px 24px}
+  .b10 .a{grid-column:1 / span 2;--tx:-14px;--ty:4px;--rot:-1deg}
+  .b10 .b{grid-column:3;grid-row:1 / span 2;--tx:16px;--ty:-8px;--rot:1.8deg}
+  .b10 .c{grid-column:1;--tx:8px;--ty:18px;--rot:-.6deg}
+  .b10 .d{grid-column:2;--tx:-6px;--ty:12px;--rot:2deg}
+
+  .b11{grid-template-columns:.9fr 1.4fr .85fr;gap:16px 12px}
+  .b11 .a{grid-column:2;grid-row:1 / span 2;--tx:12px;--ty:-6px;--rot:-1.1deg}
+  .b11 .b{grid-column:1;--tx:-16px;--ty:10px;--rot:1.6deg}
+  .b11 .c{grid-column:3;grid-row:1 / span 2;--tx:20px;--ty:14px;--rot:-2deg}
+  .b11 .d{grid-column:1;--tx:4px;--ty:22px;--rot:.8deg}
+
+  .b12{grid-template-columns:1.05fr 1.2fr;gap:8px 30px}
+  .b12 .a{grid-column:1;--tx:-10px;--ty:8px;--rot:-1.4deg}
+  .b12 .b{grid-column:2;grid-row:1 / span 2;--tx:14px;--ty:-10px;--rot:1deg}
+  .b12 .c{
+    grid-column:1;justify-self:start;width:max-content;max-width:calc(100% - 5.5rem);
+    margin-left:5.5rem;--tx:0px;--ty:0px;--rot:-.15deg
+  }
+
+  @media(max-width:860px){
+    .beat{padding:3.6rem 1rem 5.8rem 3.2rem}
+    .medal-rack{left:8px}
+    .music-chip{left:8px;right:auto;max-width:calc(100vw - 5rem)}
+    [class^="b"]{grid-template-columns:1fr !important;gap:12px !important}
+    [class^="b"] > *{grid-column:1 !important;grid-row:auto !important;--tx:0px !important;--ty:0px !important;--rot:0deg !important}
+  }
 </style>
 </head>
 <body>
-  <header class="top">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="rewind-veil" id="rewind" aria-hidden="true"></div>
+
+  <div class="toast-rail">
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div class="ico" id="toast-ico"></div>
+      <div><b id="tt">LOGRO</b><p id="tb"></p><p class="extra" id="te"></p></div>
+    </div>
+  </div>
+
+  <aside class="medal-rack" id="rack" aria-label="Logros">
+    <div class="head"><p class="lbl">Logros</p><p class="num" id="medal-count">0</p></div>
+    <div class="medal-stack" id="medal-stack"></div>
+  </aside>
+
+  <div class="music-chip" id="music-chip" aria-live="polite">
+    <div class="mi" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M9 18V6l12-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </div>
     <div>
-      <h1>Prototipo · Fase 1</h1>
-      <p>rac-mart — inventario de secciones (backfill del sitio vivo)</p>
+      <p class="ml">Extra bonus</p>
+      <p class="mn" id="music-name">Low-beat · off</p>
     </div>
-    <div class="chips">
-      <span class="chip on">Web 1280</span>
-      <span class="chip">ES / EN</span>
-      <span class="chip">V-01…V-06</span>
-    </div>
-  </header>
+    <button type="button" id="music-mute" aria-pressed="false">Mute</button>
+  </div>
 
-  <div class="layout">
-    <aside class="card">
-      <h2>Inventario</h2>
-      <div class="jump" id="jump">
-        <button type="button" data-v="V-01" class="on"><b>V-01</b><span>Hero / perfil</span></button>
-        <button type="button" data-v="V-02"><b>V-02</b><span>About</span></button>
-        <button type="button" data-v="V-03"><b>V-03</b><span>Experience</span></button>
-        <button type="button" data-v="V-04"><b>V-04</b><span>Skills</span></button>
-        <button type="button" data-v="V-05"><b>V-05</b><span>Education</span></button>
-        <button type="button" data-v="V-06"><b>V-06</b><span>Contact</span></button>
-      </div>
-    </aside>
 
-    <section class="card">
-      <h2>Wireframe</h2>
-      <div class="frame">
-        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>https://rac-mart.com/</span></div>
-        <div class="wire">
-          <div class="bar">
-            <span class="mark">RAC MART</span>
-            <nav>Experiencia · Habilidades · Estudios · Contacto</nav>
-            <span>EN</span>
+  <aside class="hud">
+    <p class="lbl">Breadcrumb · tiempo</p>
+    <p class="crumb" id="crumb">Inicio</p>
+    <p class="meta" id="meta">Beat 01</p>
+    <p class="era" id="era-line">Estética: <b>CRT monocromo</b></p>
+    <div class="xp-bar"><i id="xp"></i></div>
+    <p class="hint">Rueda = 1 paso · click derecha = rewind</p>
+  </aside>
+
+  <nav class="nav-rail" id="nav" aria-label="Fragmentos"></nav>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-boot" viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 4h8M9 17v3M15 17v3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12v5c2 1.5 8 1.5 10 0v-5M21 10v7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15l8-3 8 3-8 6-8-6zM12 4v8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="M4 20V9l4-2v13M8 20V7l5-3v16M13 20v-8l7 3v5M4 20h16"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M8 13h2M9 12v2M15 12.5h.01M17.5 13.5h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 7l9 6 9-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5h11a3 3 0 0 1 3 3v11H8a3 3 0 0 0-3 3V5zM5 19a3 3 0 0 1 3-3h14"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7.5h.01M12 17v-4.2a2.2 2.2 0 0 1 4.4 0V17M12 10v1"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.4 4.4 0 0 0 18 6.2 4.1 4.1 0 0 0 18 3s-1-.3-3.2 1.2A11 11 0 0 0 6 3C3.8 2.7 2.8 3 2.8 3a4.1 4.1 0 0 0 0 3.2A4.4 4.4 0 0 0 1.5 9.3c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 6 17.6V21"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M7 4h4l9 16h-4L7 4z"/></symbol>
+  </svg>
+
+  <div class="rail" id="rail" tabindex="0">
+
+    <!-- 0 -->
+    <section class="beat" data-era="0" data-face="1bit" data-proto="1"
+      data-tip-title="Inicio" data-tip="Presentación personal."
+      data-crumb="Inicio"
+      data-ach="boot" data-ach-label="Historia lista" data-ach-icon="i-boot"
+      data-unlock="LOGRO · HISTORIA LISTA" data-body="Empieza el recorrido por tu trayectoria."
+      data-extra="Extra: de Bayamo a Guyana, de estudiante a Project Manager.">
+      <div class="stage">
+        <div class="bento b0">
+          <div class="tile a t1">
+            <div class="mark">RAC MART</div>
+            <h2 class="h">Rafael A. Castillo Martínez</h2>
+            <p class="org">Project Manager · ingeniero con visión empresarial</p>
+            <p class="body">Lidero producto y tecnología desde discovery hasta release. Esta página cuenta esa línea en el tiempo.</p>
+            <p class="body blink" style="margin-top:.9rem;color:var(--accent)">▼ sigue ▼</p>
           </div>
-
-          <div id="w-V-01">
-            <div class="hero">
-              <div class="ph" aria-hidden="true"></div>
-              <div>
-                <h3>Rafael A.<br>Castillo Martínez</h3>
-                <p class="muted">también racMart</p>
-                <p class="gold">Project Manager · Codiva.dev</p>
-                <div class="line m"></div>
-                <p class="muted">Anna Regina, Guyana</p>
-              </div>
+          <div class="tile b t2">
+            <div class="face-wrap">
+              <img class="face" data-face src="avatar-1bit.jpg" alt="Avatar 1-bit de Rafael">
+              <p class="face-cap">1-BIT · ~15–18</p>
             </div>
           </div>
-
-          <div id="w-V-02" class="hidden block">
-            <h4>Perfil</h4>
-            <div class="line l"></div><div class="line l"></div><div class="line m"></div>
-          </div>
-
-          <div id="w-V-03" class="hidden block">
-            <h4>Experiencia</h4>
-            <div class="role"><span class="muted">2024—</span><div><strong>Project Manager</strong><div class="line m"></div><div class="line s"></div></div></div>
-            <div class="role"><span class="muted">…</span><div><strong>Roles anteriores</strong><div class="line m"></div></div></div>
-          </div>
-
-          <div id="w-V-04" class="hidden block">
-            <h4>Habilidades</h4>
-            <div class="line m"></div><div class="line s"></div>
-            <h4 style="margin-top:16px">Soft</h4>
-            <div class="line m"></div><div class="line s"></div>
-          </div>
-
-          <div id="w-V-05" class="hidden block">
-            <h4>Estudios</h4>
-            <div class="line m"></div><div class="line s"></div>
-            <h4 style="margin-top:16px">Idiomas</h4>
-            <div class="line s"></div>
-          </div>
-
-          <div id="w-V-06" class="hidden block">
-            <h4>Contacto</h4>
-            <p class="muted">Nombre, email, mensaje. Honeypot oculto. Insert Supabase o fallback email.</p>
-            <form class="form" onsubmit="return false">
-              <label>Nombre<input type="text" placeholder="Tu nombre"></label>
-              <label>Email<input type="email" placeholder="tu@email.com"></label>
-              <label>Mensaje<textarea rows="3" placeholder="Mensaje"></textarea></label>
-              <button type="submit">Enviar</button>
-            </form>
-          </div>
+          <div class="tile c t3"><p class="when">HOY</p><p class="stat"><b>Codiva.dev</b>Project Manager</p></div>
+          <div class="tile d t4"><p class="when">BASE</p><p class="stat"><b>Guyana</b>Anna Regina</p></div>
         </div>
+        <div class="wm">SOLO PROTOTIPO · no va a producción</div>
       </div>
     </section>
 
-    <aside class="card">
-      <h2>Ficha</h2>
-      <dl class="kv" id="ficha">
-        <dt>ID</dt><dd>V-01</dd>
-        <dt>Nombre</dt><dd>Hero / perfil</dd>
-        <dt>App</dt><dd>Page.astro · hero</dd>
-        <dt>Tokens</dt><dd>papel · oro · Outfit</dd>
-        <dt>C-*</dt><dd>C-01…C-04, C-12</dd>
-      </dl>
-      <p class="muted" style="margin-top:16px;font-size:.85rem">Una sola página; las V-* son secciones, no rutas. Proto ↔ app: mismos bloques.</p>
-    </aside>
+    <!-- 1 -->
+    <section class="beat" data-era="0" data-face="1bit" data-v="V-01" data-proto="0"
+      data-tip-title="Identidad" data-tip="V-01 · Nombre y alias."
+      data-crumb="Inicio / Identidad"
+      data-ach="id" data-ach-label="Carné visible" data-ach-icon="i-user"
+      data-unlock="LOGRO · IDENTIDAD" data-body="Nombre legal y cómo te buscan online."
+      data-extra="EXTRA BONUS · Pendulum Road. Autoplay al desbloquear. Mute abajo a la izquierda."
+      data-music-unlock="1">
+      <div class="stage">
+        <div class="bento b1">
+          <div class="tile a t1">
+            <div class="face-wrap"><img class="face" data-face src="avatar-1bit.jpg" alt="Avatar 1-bit"><p class="face-cap">1-BIT · ~18</p></div>
+          </div>
+          <div class="tile b t2">
+            <p class="when">QUIÉN</p>
+            <h2 class="h">Rafael A. Castillo Martínez</h2>
+            <p class="body">Ingeniero en Ciencias Informáticas. Habla de entrega, ROI y equipos — no solo de código.</p>
+          </div>
+          <div class="tile c t3">
+            <p class="when">ALIAS</p>
+            <ul class="clean"><li>racMart</li><li>Rafael Castillo</li><li>Rafael Alejandro…</li></ul>
+          </div>
+          <div class="tile d t4"><p class="when">MAIL</p><p class="org">racmart00@gmail.com</p></div>
+          <div class="tile e t5"><p class="when">BASE</p><p class="org">Anna Regina</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-01</div>
+      </div>
+    </section>
+
+    <!-- 2 Preuni -->
+    <section class="beat" data-era="0" data-face="1bit" data-v="V-05" data-proto="0"
+      data-tip-title="2014 · Preuni" data-tip="V-05 · Bayamo."
+      data-crumb="Orígenes / Preuni"
+      data-ach="school" data-ach-label="Mapa Bayamo" data-ach-icon="i-school"
+      data-unlock="CAPÍTULO · ORÍGENES" data-body="Preuniversitario en Bayamo, antes de la UCI."
+      data-extra="Extra: Pre. Julio Antonio Mella · Granma, Cuba · 2014–2017. Base para entrar a ingeniería.">
+      <div class="stage">
+        <div class="bento b2">
+          <div class="tile a t1">
+            <p class="when">Sep. 2014 — sep. 2017</p>
+            <h2 class="h">Nivel preuniversitario</h2>
+            <p class="org">Pre. Julio Antonio Mella · Bayamo, Granma</p>
+            <p class="body">Tres años de formación media superior en el oriente de Cuba (~15–18 años). Aquí se consolida el hábito de estudio que después sostiene la carrera en la UCI.</p>
+          </div>
+          <div class="tile b t2"><p class="when">CIUDAD</p><p class="stat"><b>Bayamo</b>cuna académica</p></div>
+          <div class="tile c t3"><p class="when">PAÍS</p><p class="stat"><b>Cuba</b>etapa formativa</p></div>
+          <div class="tile d t4"><p class="when">SIGUIENTE</p><p class="org">Puerta a Ciencias Informáticas</p></div>
+          <div class="tile e t5"><p class="when">EDAD</p><p class="stat"><b>~15–18</b>preuni</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-05</div>
+      </div>
+    </section>
+
+    <!-- 3 UCI -->
+    <section class="beat" data-era="1" data-face="16color" data-v="V-05" data-proto="0"
+      data-tip-title="2019 · UCI" data-tip="V-05 · Ingeniería."
+      data-crumb="Orígenes / UCI"
+      data-ach="uci" data-ach-label="Campus UCI" data-ach-icon="i-book"
+      data-unlock="CAPÍTULO · UCI" data-body="Ingeniería en Ciencias Informáticas en La Habana."
+      data-extra="Extra: universidad tecnológica cubana enfocada en software. ES nativo · EN B2.">
+      <div class="stage">
+        <div class="bento b3">
+          <div class="tile a t1">
+            <p class="when">Sep. 2019 — sep. 2024</p>
+            <h2 class="h">Ingeniería en Ciencias Informáticas</h2>
+            <p class="org">Universidad de Ciencias Informáticas (UCI) · La Habana</p>
+            <p class="body">Carrera 2019–2024 (~20–25 años) con práctica real en proyectos. Combina fundamentos de software con equipos ágiles — el puente hacia roles de entrega.</p>
+          </div>
+          <div class="tile b t2">
+            <div class="face-wrap"><img class="face" data-face src="avatar-16color.jpg" alt=""><p class="face-cap">16 COLORES · ~20</p></div>
+          </div>
+          <div class="tile c t3"><p class="when">ES</p><p class="stat"><b>Nativo</b></p></div>
+          <div class="tile d t4"><p class="when">EN</p><p class="stat"><b>B2</b>trabajo técnico</p></div>
+          <div class="tile e t5"><p class="when">EDAD</p><p class="stat"><b>~20–25</b>carrera</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-05</div>
+      </div>
+    </section>
+
+    <!-- 4 Intern · anime starts -->
+    <section class="beat" data-era="2" data-face="8bit" data-v="V-03" data-proto="0"
+      data-tip-title="2023 · Practicante" data-tip="V-03 · Primer rol."
+      data-crumb="Experiencia / Practicante"
+      data-ach="code" data-ach-label="Primer commit" data-ach-icon="i-code"
+      data-unlock="QUEST · PRACTICANTE" data-body="Primer rol: frontend de estadísticas comerciales."
+      data-extra="Extra: HTML/CSS/TypeScript/Ant Design · Git/GitLab CI/CD · SCRUM en proyecto real de la UCI.">
+      <div class="stage">
+        <div class="bento b4">
+          <div class="tile a t1">
+            <p class="when">Sep. 2023 — sep. 2024</p>
+            <h2 class="h">Practicante universitario</h2>
+            <p class="org">UCI, La Habana</p>
+            <p class="body">Entra al mundo laboral dentro de la propia universidad: un módulo de estadísticas para una app de gestión comercial. Primera responsabilidad con usuarios y código en producción controlada.</p>
+          </div>
+          <div class="tile b t2">
+            <div class="face-wrap"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · ~24</p></div>
+          </div>
+          <div class="tile c t3"><p class="when">STACK</p><p class="org">TS · Ant Design</p></div>
+          <div class="tile d t4"><p class="when">RITUAL</p><ul class="clean"><li>SCRUM</li><li>GitLab CI</li><li>Code review</li></ul></div>
+          <div class="tile e t5"><p class="when">FOCO</p><p class="org">Stats module</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-03</div>
+      </div>
+    </section>
+
+    <!-- 5 SWE -->
+    <section class="beat" data-era="3" data-face="16bit" data-v="V-03" data-proto="0"
+      data-tip-title="2024 · Ingeniero" data-tip="V-03 · Flutter wallet."
+      data-crumb="Experiencia / Ingeniero"
+      data-ach="ship" data-ach-label="Wallet shipped" data-ach-icon="i-ship"
+      data-unlock="QUEST · INGENIERO" data-body="App de billetera móvil y pasarela con Flutter."
+      data-extra="Extra: patrón Bloc · pagos seguros · pipeline GitLab · colaboración SCRUM hasta hitos.">
+      <div class="stage">
+        <div class="bento b5">
+          <div class="tile a t1">
+            <p class="when">Sep. 2024 — ago. 2025</p>
+            <h2 class="h">Ingeniero de software</h2>
+            <p class="org">UCI, La Habana</p>
+            <p class="body">Subes de nivel: ya no es un módulo, es una app móvil de billetera y pasarela de pago. Responsabilidad de calidad, seguridad y despliegue continuo.</p>
+          </div>
+          <div class="tile b t2">
+            <div class="face-wrap"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · ~25</p></div>
+          </div>
+          <div class="tile c t3"><p class="when">MOBILE</p><p class="stat"><b>Flutter</b>+ Bloc</p></div>
+          <div class="tile d t4">
+            <ul class="clean">
+              <li>Pasarela de pago segura</li>
+              <li>GitLab CI/CD</li>
+              <li>Hitos en SCRUM</li>
+            </ul>
+            <p class="when" style="margin-top:.5rem">RESULTADO</p>
+            <p class="org">App en manos de usuarios</p>
+          </div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-03</div>
+      </div>
+    </section>
+
+    <!-- 6 Odoo -->
+    <section class="beat" data-era="4" data-face="soft3d" data-v="V-03" data-proto="0"
+      data-tip-title="2025 · Odoo Lead" data-tip="V-03 · ERP + cloud."
+      data-crumb="Experiencia / Odoo"
+      data-ach="lead" data-ach-label="Sistemas online" data-ach-icon="i-gear"
+      data-unlock="QUEST · LÍDER ODOO" data-body="Lideras implantaciones ERP de punta a punta."
+      data-extra="Extra: POS, inventario, CRM, contabilidad · Odoo.sh/Docker/Tunnels · multimoneda · automation WhatsApp/email.">
+      <div class="stage">
+        <div class="bento b6">
+          <div class="tile a t1">
+            <p class="when">Ago. 2025 — ago. 2026</p>
+            <h2 class="h">Líder de implementación Odoo</h2>
+            <p class="org">UCI, La Habana</p>
+            <p class="body">Pasas de construir features a diseñar el sistema de negocio: flujos manuales → ecosistema digital (ventas, stock, CRM, finanzas) con despliegue cloud y adopción real del equipo.</p>
+          </div>
+          <div class="tile b t2">
+            <div class="face-wrap"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ~26</p></div>
+          </div>
+          <div class="tile c t3"><p class="when">ERP</p><p class="org">POS · inventario · CRM</p></div>
+          <div class="tile d t4"><p class="when">INFRA</p><ul class="clean"><li>Odoo.sh</li><li>Docker</li><li>CF Tunnels</li></ul></div>
+          <div class="tile e t5"><p class="when">$$</p><p class="org">Multimoneda</p></div>
+          <div class="tile f t6"><p class="when">IMPACTO</p><p class="org">Negocio digitalizado</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-03</div>
+      </div>
+    </section>
+
+    <!-- 7 Presente cyber + foto real -->
+    <section class="beat" data-era="5" data-face="real" data-v="V-01" data-proto="0"
+      data-tip-title="2026 · Codiva PM" data-tip="V-01 · Rol actual."
+      data-crumb="Presente / Codiva"
+      data-ach="pm" data-ach-label="PM Codiva" data-ach-icon="i-city"
+      data-unlock="CAPÍTULO · PRESENTE" data-body="Project Manager en Codiva.dev."
+      data-extra="Extra: Polanco (MX) · resides en Anna Regina (GY) · discovery→release con foco en ROI.">
+      <div class="stage">
+        <div class="bento b7">
+          <div class="tile a t1">
+            <div class="face-wrap"><img class="face" data-face src="photo-proto.jpg" alt="Foto real"><p class="face-cap">FOTO REAL · 27</p></div>
+          </div>
+          <div class="tile b t2">
+            <p class="when">Ago. 2026 — hoy</p>
+            <h2 class="h glitch" data-text="Project Manager">Project Manager</h2>
+            <p class="org">Codiva.dev · Polanco, México</p>
+            <p class="body">Rol actual a los 27: orquestar iniciativas de producto y tecnología. Interlocución negocio–diseño–ingeniería, gobierno ágil y protección de plazos.</p>
+          </div>
+          <div class="tile c t3 calm">
+            <p class="when">BASE</p>
+            <p class="org">Anna Regina, Guyana</p>
+            <p class="body">Ingeniero con visión empresarial</p>
+          </div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-01</div>
+      </div>
+    </section>
+
+    <!-- 8 Perfil -->
+    <section class="beat" data-era="5" data-face="real" data-v="V-02" data-proto="0"
+      data-tip-title="Perfil" data-tip="V-02 · Cómo trabaja."
+      data-crumb="Presente / Perfil"
+      data-ach="profile" data-ach-label="Brief abierto" data-ach-icon="i-spark"
+      data-unlock="LOGRO · PERFIL" data-body="Tu forma de liderar entregas."
+      data-extra="Extra: stakeholders claros, SCRUM vivo, trade-offs que cuidan ROI; stack práctico Odoo + Flutter.">
+      <div class="stage">
+        <div class="bento b8">
+          <div class="tile a t1">
+            <p class="when">PERFIL</p>
+            <h2 class="h">Cómo operas</h2>
+            <p class="body">Ingeniero y PM: traduces necesidad de negocio a plan ejecutable. No sueltas el hilo entre discovery, build y release. Odoo y Flutter aparecen como herramientas, no como fin.</p>
+          </div>
+          <div class="tile b t2"><p class="when">NORTE</p><p class="stat"><b>ROI</b>+ fecha</p></div>
+          <div class="tile c t3"><p class="when">PUENTE</p><ul class="clean"><li>Negocio</li><li>Diseño</li><li>Ingeniería</li></ul></div>
+          <div class="tile d t4"><p class="when">MÉTODO</p><p class="org">SCRUM con rituales útiles</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-02</div>
+      </div>
+    </section>
+
+    <!-- 9 Gigs -->
+    <section class="beat" data-era="5" data-face="real" data-v="V-03" data-proto="0"
+      data-tip-title="PM gigs" data-tip="V-03 · Entregas Codiva."
+      data-crumb="Presente / Gigs PM"
+      data-ach="gigs" data-ach-label="Board de gigs" data-ach-icon="i-ship"
+      data-unlock="LOGRO · GIG BOARD" data-body="Cuatro palancas del día a día PM."
+      data-extra="Extra: alcance/hitos, backlog con stakeholders, rituales ágiles, gestión de riesgos.">
+      <div class="stage">
+        <div class="bento b9">
+          <div class="tile a t1">
+            <p class="when">Codiva.dev · Polanco</p>
+            <h2 class="h">Project Manager · gigs activos</h2>
+            <p class="body">El trabajo concreto: mover iniciativas sin perder calidad ni fecha.</p>
+          </div>
+          <div class="tile b t2">
+            <ul class="clean">
+              <li>Plan de entregas discovery→release</li>
+              <li>Alineación de stakeholders</li>
+              <li>Planning · dailies · reviews · retros</li>
+              <li>Riesgos y trade-offs</li>
+            </ul>
+          </div>
+          <div class="tile c t3"><p class="when">MODO</p><p class="org">Ágil con gobierno</p></div>
+          <div class="tile d t4"><p class="when">NORTE</p><p class="org">Fecha + calidad</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-03</div>
+      </div>
+    </section>
+
+    <!-- 10 Skills -->
+    <section class="beat" data-era="5" data-face="real" data-v="V-04" data-proto="0"
+      data-tip-title="Skills" data-tip="V-04 · Tech y soft."
+      data-crumb="Presente / Skills"
+      data-ach="skills" data-ach-label="Skilltree" data-ach-icon="i-spark"
+      data-unlock="LOGRO · SKILLTREE" data-body="Herramientas y forma de trabajo."
+      data-extra="Extra: Odoo/Flutter/React · Docker/Cloudflare/PG · consultoría y gestión del cambio.">
+      <div class="stage">
+        <div class="bento b10">
+          <div class="tile a t1">
+            <p class="when">TECH</p>
+            <h2 class="h">Odoo · Flutter · React · TypeScript</h2>
+            <p class="org">ERP, Dart, Python, web — lo suficiente para hablar con ingeniería sin perder el negocio.</p>
+          </div>
+          <div class="tile b t2">
+            <p class="when">SOFT</p>
+            <ul class="clean">
+              <li>Consultoría funcional</li>
+              <li>Gestión del cambio</li>
+              <li>Análisis de cuellos de botella</li>
+              <li>Planificación con ROI</li>
+            </ul>
+          </div>
+          <div class="tile c t3"><p class="when">OPS</p><p class="org">Docker · Tunnels · CI/CD</p></div>
+          <div class="tile d t4"><p class="when">AUTO</p><p class="org">WhatsApp · email · flujos</p></div>
+        </div>
+        <div class="wm prod">PRODUCTO · V-04</div>
+      </div>
+    </section>
+
+    <!-- 11 Bonus -->
+    <section class="beat" data-era="5" data-face="real" data-proto="1"
+      data-tip-title="Bonus hobby" data-tip="Solo prototipo."
+      data-crumb="Bonus / Game craft"
+      data-ach="game" data-ach-label="Game craft" data-ach-icon="i-game"
+      data-unlock="LEVEL BONUS" data-body="Hobby: administración y desarrollo de videojuegos."
+      data-extra="Extra: hilo paralelo — sistemas, jugadores, comunidades. No sustituye el CV profesional."
+      data-bonus="1">
+      <div class="stage">
+        <div class="bento b11">
+          <div class="tile a t1" style="border-color:var(--cyan)">
+            <p class="when" style="color:var(--cyan)">SIDE QUEST</p>
+            <h2 class="h">Game craft</h2>
+            <p class="body">Además del camino PM/ERP: experiencia en <strong>administración y desarrollo de videojuegos</strong> como hobby. Sirve para pensar en loops, motivación y comunidades.</p>
+          </div>
+          <div class="tile b t2"><p class="when">TIPO</p><p class="org">Hobby</p></div>
+          <div class="tile c t3"><p class="when">APORTE</p><p class="org">Producto + jugadores</p></div>
+          <div class="tile d t4"><p class="when" style="color:var(--cyan)">NOTA</p><p class="org">Hobby · no CV core</p></div>
+        </div>
+        <div class="wm">SOLO PROTOTIPO · hobby</div>
+      </div>
+    </section>
+
+    <!-- 12 Contact -->
+    <section class="beat" data-era="5" data-face="real" data-v="V-06" data-proto="0"
+      data-tip-title="Contacto" data-tip="Canales reales + formulario."
+      data-crumb="Presente / Contacto"
+      data-ach="mail" data-ach-label="Comms link" data-ach-icon="i-mail"
+      data-unlock="LOGRO · COMMS" data-body="Canal para proyectos y equipos."
+      data-extra="Extra: mensaje privado para respuesta; no se publica.">
+      <div class="stage">
+        <div class="bento b12">
+          <div class="tile a t1">
+            <p class="when">CONTACTO</p>
+            <h2 class="h">Hablemos</h2>
+            <p class="org">Proyecto, equipo o entrega.</p>
+            <div class="channels">
+              <a href="mailto:racmart00@gmail.com">
+                <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+                <span><b>Correo</b><span>racmart00@gmail.com</span></span>
+              </a>
+              <a href="https://www.linkedin.com/in/racmart" target="_blank" rel="noopener noreferrer">
+                <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"></use></svg></span>
+                <span><b>LinkedIn</b><span>/in/racmart</span></span>
+              </a>
+              <a href="https://github.com/racMart00" target="_blank" rel="noopener noreferrer">
+                <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"></use></svg></span>
+                <span><b>GitHub</b><span>@racMart00</span></span>
+              </a>
+              <a href="https://x.com/rac_mart" target="_blank" rel="noopener noreferrer">
+                <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg></span>
+                <span><b>X</b><span>@rac_mart</span></span>
+              </a>
+            </div>
+          </div>
+          <div class="tile b t2">
+            <p class="when">MENSAJE DIRECTO</p>
+            <form class="form" onsubmit="return false">
+              <label>Nombre<input type="text" placeholder="Tu nombre"></label>
+              <label>Correo<input type="email" placeholder="tu@email.com"></label>
+              <label>Mensaje<textarea rows="3" placeholder="Mensaje"></textarea></label>
+              <button type="submit">Enviar mensaje</button>
+            </form>
+          </div>
+          <div class="tile c t3 calm">
+            <p class="when">NOTA</p>
+            <p class="org">El mensaje queda para responderte. No se publica.</p>
+          </div>
+        </div>
+        <div class="wm prod">PRODUCTO · contacto</div>
+      </div>
+    </section>
   </div>
 
-  <section class="card" style="margin:0 24px 24px">
-    <h2>Inventario tabular</h2>
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-      <thead><tr style="text-align:left;border-bottom:1px solid var(--line)"><th>ID</th><th>Sección</th><th>Ancla ES / EN</th><th>Por qué</th></tr></thead>
-      <tbody>
-        <tr style="border-bottom:1px solid var(--line)"><td>V-01</td><td>Hero / perfil</td><td>— / —</td><td>Brand hero-level</td></tr>
-        <tr style="border-bottom:1px solid var(--line)"><td>V-02</td><td>About</td><td>#perfil / #profile</td><td>Quién es</td></tr>
-        <tr style="border-bottom:1px solid var(--line)"><td>V-03</td><td>Experience</td><td>#experiencia / #experience</td><td>Carrera</td></tr>
-        <tr style="border-bottom:1px solid var(--line)"><td>V-04</td><td>Skills</td><td>#habilidades / #skills</td><td>Capacidad</td></tr>
-        <tr style="border-bottom:1px solid var(--line)"><td>V-05</td><td>Education</td><td>#estudios / #education</td><td>Formación</td></tr>
-        <tr><td>V-06</td><td>Contact</td><td>#contacto / #contact</td><td>Acción de contacto</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <footer>Codiva proceso × rac-mart — diciembre 2026. Mid-fi web; fidelidad a Page.astro + ContactForm.</footer>
-
 <script>
-const meta = {
-  'V-01': { nombre: 'Hero / perfil', app: 'Page.astro · hero', c: 'C-01…C-04, C-12' },
-  'V-02': { nombre: 'About', app: 'Page.astro · about', c: 'C-05' },
-  'V-03': { nombre: 'Experience', app: 'Page.astro · roles', c: 'C-05, C-06' },
-  'V-04': { nombre: 'Skills', app: 'Page.astro · skills', c: 'C-05, C-07' },
-  'V-05': { nombre: 'Education', app: 'Page.astro · studies', c: 'C-05' },
-  'V-06': { nombre: 'Contact', app: 'ContactForm.astro', c: 'C-08…C-10' },
-};
-const jump = document.getElementById('jump');
-const ficha = document.getElementById('ficha');
-function show(id) {
-  jump.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === id));
-  Object.keys(meta).forEach(k => {
-    const el = document.getElementById('w-' + k);
-    if (!el) return;
-    if (k === 'V-01') el.classList.toggle('hidden', id !== 'V-01');
-    else el.classList.toggle('hidden', id !== k);
+(function () {
+  const eras = {
+    0: 'CRT monocromo',
+    1: '16 colores',
+    2: '8-bit arcade',
+    3: '16-bit rico',
+    4: 'Soft 3D / oro',
+    5: 'Cyberpunk futuro',
+  };
+  const faces = {
+    '1bit': 'avatar-1bit.jpg',
+    '16color': 'avatar-16color.jpg',
+    '8bit': 'avatar-8bit.jpg',
+    '16bit': 'avatar-16bit.jpg',
+    soft3d: 'avatar-anime.jpg',
+    real: 'photo-proto.jpg',
+  };
+  const faceByEra = {
+    0: '1bit',
+    1: '16color',
+    2: '8bit',
+    3: '16bit',
+    4: 'soft3d',
+    5: 'real',
+  };
+  const musicLabels = {
+    0: 'Pendulum Road · mono',
+    1: 'Pendulum Road · twin',
+    2: 'Pendulum Road · pack',
+    3: 'Pendulum Road · stem',
+    4: 'Pendulum Road · bloom',
+    5: 'Pendulum Road · full',
+  };
+  /* Misma canción; bits/capas por era. Era 5 = full mix + compresor. */
+  const SONG_BPM = 104;
+  const SONG_LEN = 32;
+  const SONG_MELODY = [
+    72, 76, 79, 81, 79, 76, 74, 72, 76, 79, 81, 84, 83, 81, 79, 76,
+    69, 72, 76, 79, 77, 76, 74, 72, 74, 76, 79, 81, 79, 76, 74, 72,
+  ];
+  const SONG_BASS = [
+    48, null, 48, null, 43, null, 43, null, 45, null, 45, null, 48, null, 43, null,
+    41, null, 41, null, 48, null, 48, null, 43, null, 45, null, 48, null, 48, null,
+  ];
+  const SONG_HARP = [
+    60, 64, 67, 72, 60, 64, 67, 71, 57, 60, 64, 69, 55, 60, 64, 67,
+    53, 57, 60, 65, 55, 60, 64, 67, 55, 59, 62, 67, 60, 64, 67, 72,
+  ];
+  const SONG_ECHO = [
+    null, null, 72, null, null, null, 79, null, null, null, 81, null, null, null, 76, null,
+    null, null, 69, null, null, null, 74, null, null, null, 79, null, null, null, 72, null,
+  ];
+
+  const rail = document.getElementById('rail');
+  const beats = [...rail.querySelectorAll('.beat')];
+  const html = document.documentElement;
+  const crumb = document.getElementById('crumb');
+  const meta = document.getElementById('meta');
+  const eraLine = document.getElementById('era-line');
+  const xp = document.getElementById('xp');
+  const toast = document.getElementById('toast');
+  const tt = document.getElementById('tt');
+  const tb = document.getElementById('tb');
+  const te = document.getElementById('te');
+  const toastIco = document.getElementById('toast-ico');
+  const flash = document.getElementById('flash');
+  const rewind = document.getElementById('rewind');
+  const nav = document.getElementById('nav');
+  const medalCount = document.getElementById('medal-count');
+  const musicChip = document.getElementById('music-chip');
+  const musicName = document.getElementById('music-name');
+  const musicMute = document.getElementById('music-mute');
+  const audioGate = document.getElementById('audio-gate');
+  let index = 0;
+  let locked = false;
+  let toastTimer;
+  const seenUnlock = new Set();
+  const unlockedAch = new Set();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let musicUnlocked = false;
+  let musicMuted = false;
+  let musicEra = 0;
+  let audioCtx = null;
+  let masterGain = null;
+  let musicFilter = null;
+  let musicComp = null;
+  let musicBassShelf = null;
+  let musicTimer = null;
+  let songStep = 0;
+  let musicRunning = false;
+  let settleTimer = null;
+  let settleRaf = 0;
+  let audioArmed = false;
+
+  function iconSvg(id) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"></use></svg>';
+  }
+
+  function setFace(kind) {
+    const k = faces[kind] ? kind : '1bit';
+    html.dataset.face = k;
+    const src = faces[k];
+    document.querySelectorAll('img[data-face]').forEach((img) => {
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+  }
+
+  const medalStack = document.getElementById('medal-stack');
+
+  function pushMedal(id, label, icon) {
+    if (!id || unlockedAch.has(id)) return;
+    unlockedAch.add(id);
+    const el = document.createElement('div');
+    el.className = 'medal';
+    el.innerHTML = iconSvg(icon || 'i-spark') + '<span class="tip">' + label + '</span>';
+    el.title = label;
+    medalStack.appendChild(el);
+    medalCount.textContent = String(unlockedAch.size);
+    while (medalStack.children.length > 8) medalStack.removeChild(medalStack.firstChild);
+  }
+
+  function midiToHz(n) {
+    return 440 * Math.pow(2, (n - 69) / 12);
+  }
+
+  function ensureAudio() {
+    if (audioCtx) return audioCtx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+    audioCtx.onstatechange = () => {
+      audioArmed = audioCtx.state === 'running';
+      if (audioArmed && musicUnlocked && !musicMuted && index > 0) tryAutoplay();
+    };
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0;
+    musicBassShelf = audioCtx.createBiquadFilter();
+    musicBassShelf.type = 'lowshelf';
+    musicBassShelf.frequency.value = 120; // ~98–144 Hz body
+    musicBassShelf.gain.value = 2;
+    musicFilter = audioCtx.createBiquadFilter();
+    musicFilter.type = 'lowpass';
+    musicFilter.frequency.value = 2400;
+    musicFilter.Q.value = 0.55;
+    musicComp = audioCtx.createDynamicsCompressor();
+    musicComp.threshold.value = -18;
+    musicComp.knee.value = 18;
+    musicComp.ratio.value = 3.2;
+    musicComp.attack.value = 0.01;
+    musicComp.release.value = 0.22;
+    masterGain.connect(musicBassShelf);
+    musicBassShelf.connect(musicFilter);
+    musicFilter.connect(musicComp);
+    musicComp.connect(audioCtx.destination);
+    return audioCtx;
+  }
+
+  function hideAudioGate() {
+    if (audioGate) audioGate.classList.remove('on');
+  }
+
+  function showAudioGate() {
+    /* Sin cartel. El audio arranca en el primer click o tecla. */
+  }
+
+  /* Chrome no desbloquea audio con wheel: buffer silencioso + resume en gesto válido */
+  function unlockAudioGraph() {
+    ensureAudio();
+    if (!audioCtx) return Promise.resolve(false);
+    try {
+      const buf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+    } catch (_) {}
+    const done = () => {
+      audioArmed = audioCtx.state === 'running';
+      if (audioArmed) hideAudioGate();
+      return audioArmed;
+    };
+    if (audioCtx.state === 'suspended') {
+      return audioCtx.resume().then(done).catch(() => false);
+    }
+    return Promise.resolve(done());
+  }
+
+  function primeAudioFromGesture() {
+    return unlockAudioGraph();
+  }
+
+  function voice(freq, t, dur, type, gain) {
+    if (!audioCtx || !masterGain || audioCtx.state !== 'running' || freq == null) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(freq, t);
+    const atk = Math.min(0.025, dur * 0.18);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain, t + atk);
+    g.gain.linearRampToValueAtTime(gain * 0.62, t + dur * 0.5);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g);
+    g.connect(masterGain);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+
+  function snare(t, gain) {
+    if (!audioCtx || !masterGain || audioCtx.state !== 'running') return;
+    const n = Math.max(1, Math.floor(audioCtx.sampleRate * 0.07));
+    const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = audioCtx.createBufferSource();
+    const g = audioCtx.createGain();
+    const f = audioCtx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = 1800;
+    src.buffer = buf;
+    g.gain.setValueAtTime(gain, t);
+    g.gain.linearRampToValueAtTime(0, t + 0.07);
+    src.connect(f);
+    f.connect(g);
+    g.connect(masterGain);
+    src.start(t);
+    src.stop(t + 0.08);
+  }
+
+  function kick(t, gain) {
+    if (!audioCtx || !masterGain || audioCtx.state !== 'running') return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(110, t);
+    o.frequency.exponentialRampToValueAtTime(48, t + 0.12);
+    g.gain.setValueAtTime(gain, t);
+    g.gain.linearRampToValueAtTime(0, t + 0.14);
+    o.connect(g);
+    g.connect(masterGain);
+    o.start(t);
+    o.stop(t + 0.16);
+  }
+
+  function waveForEra(era, role) {
+    if (era <= 0) return 'square';
+    if (era === 1) return role === 'harp' ? 'triangle' : 'square';
+    if (era === 2) return role === 'bass' ? 'triangle' : 'square';
+    if (era === 3) return role === 'bass' ? 'triangle' : 'triangle';
+    if (era === 4) return role === 'bass' ? 'sine' : 'triangle';
+    return role === 'bass' ? 'sawtooth' : 'triangle';
+  }
+
+  function applyBitFilter(era) {
+    if (!musicFilter || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const hz = [1100, 1700, 2600, 4200, 6500, 14000][era] || 2400;
+    musicFilter.frequency.cancelScheduledValues(now);
+    musicFilter.frequency.setTargetAtTime(hz, now, 0.3);
+    if (musicBassShelf) {
+      const bassGain = [1, 1.5, 2.5, 3, 3.5, 5.5][era] || 2;
+      musicBassShelf.gain.cancelScheduledValues(now);
+      musicBassShelf.gain.setTargetAtTime(bassGain, now, 0.25);
+    }
+    if (musicComp) {
+      musicComp.ratio.value = era >= 5 ? 4.5 : 3.2;
+      musicComp.threshold.value = era >= 5 ? -22 : -18;
+    }
+  }
+
+  function scheduleSongStep() {
+    if (!audioCtx || audioCtx.state !== 'running' || !musicUnlocked || musicMuted || reduce) return;
+    if (index === 0) return;
+
+    const era = musicEra;
+    const full = era >= 5;
+    const i = songStep % SONG_LEN;
+    const eighth = (60 / SONG_BPM) / 2;
+    const t = audioCtx.currentTime + 0.02;
+    const noteDur = eighth * 0.9;
+    const mel = SONG_MELODY[i];
+    const bass = SONG_BASS[i];
+    const harp = SONG_HARP[i];
+    const echo = SONG_ECHO[i];
+    const melHz = mel == null ? null : midiToHz(mel);
+    const bassHz = bass == null ? null : midiToHz(bass);
+    const harpHz = harp == null ? null : midiToHz(harp);
+    const echoHz = echo == null ? null : midiToHz(echo);
+
+    // Lead (siempre)
+    voice(melHz, t, noteDur, waveForEra(era, 'lead'), full ? 0.24 : (era === 0 ? 0.3 : 0.2));
+    if (full && melHz) voice(melHz * 1.003, t, noteDur, 'triangle', 0.1); // chorus leve
+
+    // Arpa
+    if ((era >= 1 || full) && harpHz) voice(harpHz, t, noteDur * 0.75, waveForEra(era, 'harp'), full ? 0.14 : 0.09);
+
+    // Bajo + perc
+    if ((era >= 2 || full) && bassHz) voice(bassHz, t, noteDur * 1.15, waveForEra(era, 'bass'), full ? 0.28 : 0.22);
+    if (era >= 2 || full) {
+      if (i % 8 === 0) kick(t, full ? 0.42 : 0.32);
+      if (i % 8 === 4) snare(t, full ? 0.2 : 0.14);
+      if (full && i % 4 === 2) snare(t, 0.08);
+    }
+
+    // Eco
+    if ((era >= 3 || full) && echoHz) voice(echoHz, t, noteDur * 1.1, waveForEra(era, 'lead'), full ? 0.14 : 0.1);
+
+    // Pad
+    if ((era >= 4 || full) && melHz && i % 8 === 0) {
+      voice(midiToHz(mel - 12), t, eighth * 7.2, 'sine', full ? 0.12 : 0.07);
+      if (full) voice(midiToHz(mel - 5), t, eighth * 6.5, 'triangle', 0.06);
+    }
+
+    // Brillo + sub (era full)
+    if (full && melHz) {
+      voice(melHz * 2, t, noteDur * 0.5, 'sawtooth', 0.07);
+      if (bassHz) voice(bassHz * 0.5, t, noteDur * 1.2, 'sine', 0.16); // sub ~60–120 Hz
+    } else if (era >= 5 && melHz) {
+      voice(melHz * 2, t, noteDur * 0.45, 'sawtooth', 0.05);
+    }
+
+    applyBitFilter(era);
+    songStep++;
+  }
+
+  function setMaster(vol) {
+    if (!masterGain || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    masterGain.gain.linearRampToValueAtTime(vol, now + 0.06);
+  }
+
+  function refreshMusicUi() {
+    musicChip.classList.toggle('on', musicUnlocked);
+    if (!musicUnlocked) {
+      musicName.textContent = 'Silent boot';
+      musicMute.textContent = 'Mute';
+      return;
+    }
+    const audible = audioCtx && audioCtx.state === 'running';
+    if (index === 0) {
+      musicName.textContent = 'Silent boot (etapa 1)';
+    } else {
+      musicName.textContent = musicMuted ? 'Muted' : (musicLabels[musicEra] || 'Pendulum Road');
+    }
+    musicMute.textContent = musicMuted || !audible ? 'Play' : 'Mute';
+    musicMute.setAttribute('aria-pressed', musicMuted ? 'true' : 'false');
+  }
+
+  function stepMs() {
+    return Math.round(((60 / SONG_BPM) / 2) * 1000);
+  }
+
+  function startMusicLoop() {
+    if (reduce || musicMuted || index === 0) return;
+    if (musicRunning) return;
+    musicRunning = true;
+    scheduleSongStep();
+    musicTimer = setInterval(scheduleSongStep, stepMs());
+  }
+
+  function stopMusicLoop(resetSong) {
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    musicRunning = false;
+    if (resetSong) songStep = 0;
+  }
+
+  function tryAutoplay() {
+    if (!musicUnlocked || musicMuted || reduce || index === 0) {
+      if (index === 0) {
+        stopMusicLoop(false);
+        setMaster(0);
+        hideAudioGate();
+      }
+      refreshMusicUi();
+      return;
+    }
+    if (!audioCtx || audioCtx.state !== 'running') {
+      showAudioGate();
+      refreshMusicUi();
+      return;
+    }
+    hideAudioGate();
+    setMaster(musicEra >= 5 ? 0.37 : 0.3);
+    applyBitFilter(musicEra);
+    startMusicLoop();
+    refreshMusicUi();
+  }
+
+  function unlockMusic() {
+    if (musicUnlocked) return;
+    musicUnlocked = true;
+    ensureAudio();
+    unlockAudioGraph().then((ok) => {
+      if (ok) tryAutoplay();
+      else showAudioGate();
+      refreshMusicUi();
+    });
+  }
+
+  function syncMusic(era, beatIndex) {
+    musicEra = era;
+    applyBitFilter(era);
+    if (!musicUnlocked || musicMuted || reduce || beatIndex === 0) {
+      stopMusicLoop(false);
+      setMaster(0);
+      refreshMusicUi();
+      return;
+    }
+    tryAutoplay();
+  }
+
+  function armFromUserGesture() {
+    unlockAudioGraph().then((ok) => {
+      if (!ok) return;
+      if (musicUnlocked && !musicMuted && index > 0) tryAutoplay();
+      else refreshMusicUi();
+    });
+  }
+
+  if (audioGate) {
+    audioGate.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      musicMuted = false;
+      armFromUserGesture();
+    });
+  }
+
+  musicMute.addEventListener('click', () => {
+    if (!musicUnlocked) unlockMusic();
+    if (!audioCtx || audioCtx.state !== 'running') {
+      musicMuted = false;
+      armFromUserGesture();
+      return;
+    }
+    musicMuted = !musicMuted;
+    if (musicMuted) {
+      stopMusicLoop(false);
+      setMaster(0);
+      hideAudioGate();
+      refreshMusicUi();
+    } else {
+      armFromUserGesture();
+    }
   });
-  // Keep chrome+bar always; show selected section wire
-  const m = meta[id];
-  ficha.innerHTML = `<dt>ID</dt><dd>${id}</dd><dt>Nombre</dt><dd>${m.nombre}</dd><dt>App</dt><dd>${m.app}</dd><dt>Tokens</dt><dd>papel · oro · Outfit</dd><dt>C-*</dt><dd>${m.c}</dd>`;
-}
-jump.addEventListener('click', e => {
-  const b = e.target.closest('button[data-v]');
-  if (b) show(b.dataset.v);
-});
+
+  beats.forEach((b, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'dot-wrap';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dot';
+    btn.setAttribute('aria-label', b.dataset.tipTitle || ('Beat ' + (i + 1)));
+    const tip = document.createElement('div');
+    tip.className = 'ntip';
+    tip.innerHTML = '<b>' + (b.dataset.tipTitle || 'Beat') + '</b><span>' + (b.dataset.tip || '') + '</span>';
+    btn.addEventListener('click', () => rewindTo(i));
+    wrap.appendChild(btn);
+    wrap.appendChild(tip);
+    nav.appendChild(wrap);
+  });
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function overlaps(a, b, padPx) {
+    return !(
+      a.right + padPx <= b.left ||
+      a.left - padPx >= b.right ||
+      a.bottom + padPx <= b.top ||
+      a.top - padPx >= b.bottom
+    );
+  }
+
+  function settleDurationMs() {
+    return 2800;
+  }
+
+  function easeSoft(t) {
+    const x = Math.min(1, Math.max(0, t));
+    return 1 - Math.pow(1 - x, 3);
+  }
+
+  function stopSettleAnim() {
+    clearTimeout(settleTimer);
+    if (settleRaf) cancelAnimationFrame(settleRaf);
+    settleRaf = 0;
+  }
+
+  function tileBox(it) {
+    return {
+      left: it.l + it.tx,
+      right: it.l + it.tx + it.w,
+      top: it.t + it.ty,
+      bottom: it.t + it.ty + it.h,
+    };
+  }
+
+  /* Tope: el acomodo no puede sacar la tarjeta de su sitio ni de la pantalla. */
+  function limitDrift(it) {
+    const max = 22;
+    it.tx = Math.min(it.tx0 + max, Math.max(it.tx0 - max, it.tx));
+    it.ty = Math.min(it.ty0 + max, Math.max(it.ty0 - max, it.ty));
+  }
+
+  function clampInside(it, bounds) {
+    let box = tileBox(it);
+    if (box.bottom > bounds.bottom) it.ty -= box.bottom - bounds.bottom;
+    if (box.top < bounds.top) it.ty += bounds.top - box.top;
+    box = tileBox(it);
+    if (box.right > bounds.right) it.tx -= box.right - bounds.right;
+    if (box.left < bounds.left) it.tx += bounds.left - box.left;
+  }
+
+  /* Solo aparta la tarjeta tapada, un paso corto. La otra no se mueve. */
+  function separateTiles(items) {
+    for (let pass = 0; pass < 3; pass++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const A = tileBox(items[i]);
+          const B = tileBox(items[j]);
+          const overlapX = Math.min(A.right, B.right) - Math.max(A.left, B.left);
+          const overlapY = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
+          if (overlapX <= 4 || overlapY <= 4) continue;
+          const step = 14;
+          if (overlapX <= overlapY) {
+            const dir = ((B.left + B.right) / 2 >= (A.left + A.right) / 2) ? 1 : -1;
+            items[j].tx += dir * Math.min(step, overlapX + 6);
+          } else {
+            const dir = ((B.top + B.bottom) / 2 >= (A.top + A.bottom) / 2) ? 1 : -1;
+            items[j].ty += dir * Math.min(step, overlapY + 6);
+          }
+          limitDrift(items[j]);
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+  }
+
+  /* Aparta la tarjeta solo si la tapa la música, los logros o el breadcrumb. */
+  function chromeObstacles() {
+    const list = [];
+    const add = (el, active, kind) => {
+      if (!el || active === false) return;
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < 0.05) return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      list.push({
+        kind: kind || '',
+        left: r.left - 8, right: r.right + 8, top: r.top - 8, bottom: r.bottom + 8,
+      });
+    };
+    add(musicChip, !!(musicChip && musicChip.classList.contains('on')), 'music');
+    add(document.getElementById('rack'), true, 'rack');
+    add(document.querySelector('.hud'), true, 'hud');
+    return list;
+  }
+
+  function nudgeOffChrome(items) {
+    const obsList = chromeObstacles();
+    if (!obsList.length) return;
+    for (let pass = 0; pass < 6; pass++) {
+      let moved = false;
+      items.forEach((it) => {
+        obsList.forEach((obs) => {
+          const A = tileBox(it);
+          const overlapX = Math.min(A.right, obs.right) - Math.max(A.left, obs.left);
+          const overlapY = Math.min(A.bottom, obs.bottom) - Math.max(A.top, obs.top);
+          if (overlapX <= 0 || overlapY <= 0) return;
+          const step = 14;
+          if (obs.kind === 'hud') {
+            it.tx -= Math.min(step, overlapX + 8);
+            limitDrift(it);
+            moved = true;
+            return;
+          }
+          if (overlapX <= overlapY) {
+            const dir = ((A.left + A.right) / 2 >= (obs.left + obs.right) / 2) ? 1 : -1;
+            it.tx += dir * Math.min(step, overlapX + 8);
+          } else {
+            const dir = ((A.top + A.bottom) / 2 >= (obs.top + obs.bottom) / 2) ? 1 : -1;
+            it.ty += dir * Math.min(step, overlapY + 8);
+          }
+          limitDrift(it);
+          moved = true;
+        });
+      });
+      if (!moved) break;
+    }
+  }
+
+  function settleOverlappingTiles(beatEl) {
+    stopSettleAnim();
+    const tiles = [...beatEl.querySelectorAll('.tile:not(.calm)')];
+    tiles.forEach((t) => t.classList.remove('is-settling'));
+    if (!tiles.length) return;
+    const run = (instant) => {
+      const start = tiles.map((t) => {
+        const r = t.getBoundingClientRect();
+        const tx = parseFloat(getComputedStyle(t).getPropertyValue('--tx')) || 0;
+        const ty = parseFloat(getComputedStyle(t).getPropertyValue('--ty')) || 0;
+        const rot = parseFloat(getComputedStyle(t).getPropertyValue('--rot')) || 0;
+        return { el: t, tx0: tx, ty0: ty, rot: rot, tx: tx, ty: ty, w: r.width, h: r.height, l: r.left - tx, t: r.top - ty };
+      });
+      separateTiles(start);
+      nudgeOffChrome(start);
+      separateTiles(start);
+      const view = beatEl.getBoundingClientRect();
+      const pad = 14;
+      const bounds = {
+        left: view.left + pad,
+        right: view.right - pad,
+        top: view.top + pad,
+        bottom: view.bottom - pad,
+      };
+      start.forEach((it) => {
+        limitDrift(it);
+        clampInside(it, bounds);
+      });
+      const movers = start.filter((s) => Math.hypot(s.tx - s.tx0, s.ty - s.ty0) > 1.5);
+      if (!movers.length) return;
+      if (instant) {
+        movers.forEach((s) => {
+          s.el.style.setProperty('--tx', s.tx.toFixed(2) + 'px');
+          s.el.style.setProperty('--ty', s.ty.toFixed(2) + 'px');
+        });
+        return;
+      }
+      movers.forEach((s) => s.el.classList.add('is-settling'));
+      const dur = settleDurationMs();
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = easeSoft((now - t0) / dur);
+        movers.forEach((s) => {
+          const x = s.tx0 + (s.tx - s.tx0) * p;
+          const y = s.ty0 + (s.ty - s.ty0) * p;
+          s.el.style.setProperty('--tx', x.toFixed(2) + 'px');
+          s.el.style.setProperty('--ty', y.toFixed(2) + 'px');
+          s.el.style.setProperty('--rot', s.rot.toFixed(3) + 'deg');
+        });
+        if (p < 1) settleRaf = requestAnimationFrame(tick);
+        else settleRaf = 0;
+      };
+      settleRaf = requestAnimationFrame(tick);
+    };
+    const eraNow = Number(beatEl.dataset.era || 0);
+    const wait = eraNow >= 5 ? 1680 : 1280;
+    if (reduce) settleTimer = setTimeout(() => run(true), 40);
+    else settleTimer = setTimeout(() => run(false), wait);
+  }
+
+  function applyBeat(i, announce) {
+    index = i;
+    const beat = beats[i];
+    const era = Number(beat.dataset.era || 0);
+    const face = beat.dataset.face || faceByEra[era] || '1bit';
+    html.dataset.era = String(era);
+    html.dataset.beat = String(i);
+    setFace(face);
+    crumb.textContent = beat.dataset.crumb || ('Beat ' + (i + 1));
+    meta.textContent = 'Beat ' + pad(i + 1) + ' / ' + pad(beats.length);
+    eraLine.innerHTML = 'Estética: <b>' + (eras[era] || '') + '</b>';
+    xp.style.width = ((i / Math.max(1, beats.length - 1)) * 100) + '%';
+    [...nav.children].forEach((w, di) => w.querySelector('.dot').classList.toggle('on', di === i));
+    stopSettleAnim();
+    beats.forEach((el, bi) => {
+      el.classList.toggle('is-active', bi === i);
+      if (bi !== i) {
+        el.querySelectorAll('.tile').forEach((t) => {
+          t.classList.remove('is-settling');
+          t.style.removeProperty('--tx');
+          t.style.removeProperty('--ty');
+          t.style.removeProperty('--rot');
+        });
+      }
+    });
+
+    if (beat.dataset.ach) {
+      pushMedal(beat.dataset.ach, beat.dataset.achLabel || beat.dataset.ach, beat.dataset.achIcon);
+    }
+
+    if (i >= 1 || beat.dataset.musicUnlock === '1') unlockMusic();
+    syncMusic(era, i);
+    settleOverlappingTiles(beat);
+
+    const key = String(i);
+    if (announce && beat.dataset.unlock && !seenUnlock.has(key)) {
+      seenUnlock.add(key);
+      flash.classList.remove('bang');
+      void flash.offsetWidth;
+      flash.classList.add('bang');
+      toastIco.innerHTML = iconSvg(beat.dataset.musicUnlock === '1' ? 'i-game' : (beat.dataset.achIcon || 'i-spark'));
+      tt.textContent = beat.dataset.musicUnlock === '1' ? 'EXTRA BONUS · PENDULUM ROAD' : beat.dataset.unlock;
+      tb.textContent = beat.dataset.musicUnlock === '1'
+        ? 'Soundtrack desbloqueado. Autoplay on. Mute si quieres silencio.'
+        : (beat.dataset.body || '');
+      te.textContent = beat.dataset.extra || '';
+      toast.classList.toggle('bonus', beat.dataset.bonus === '1' || beat.dataset.musicUnlock === '1');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), beat.dataset.musicUnlock === '1' ? 3800 : 3200);
+    }
+  }
+
+  function go(i, announce) {
+    i = Math.max(0, Math.min(beats.length - 1, i));
+    locked = true;
+    const primed = unlockAudioGraph();
+    applyBeat(i, announce !== false);
+    primed.then((ok) => {
+      if (ok) tryAutoplay();
+      else if (musicUnlocked && index > 0 && !musicMuted) showAudioGate();
+    });
+    beats[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => { locked = false; }, reduce ? 40 : 620);
+  }
+
+  function rewindTo(i) {
+    if (locked) return;
+    locked = true;
+    unlockAudioGraph();
+    rewind.classList.remove('go');
+    void rewind.offsetWidth;
+    rewind.classList.add('go');
+    let stepIdx = index;
+    const target = i;
+    const dir = target < stepIdx ? -1 : 1;
+    const frames = Math.min(8, Math.abs(target - stepIdx) + 2);
+    let f = 0;
+    const tick = () => {
+      stepIdx = Math.max(0, Math.min(beats.length - 1, stepIdx + dir));
+      html.dataset.era = String(beats[stepIdx].dataset.era || 0);
+      f++;
+      if (f < frames && stepIdx !== target) setTimeout(tick, 45);
+      else setTimeout(() => go(target, true), 80);
+    };
+    setTimeout(tick, 40);
+  }
+
+  rail.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    if (locked) return;
+    if (Math.abs(ev.deltaY) < 8) return;
+    unlockAudioGraph(); // puede fallar en Chrome; el gate cubre el caso
+    go(index + (ev.deltaY > 0 ? 1 : -1), true);
+  }, { passive: false });
+
+  let touchY = null;
+  rail.addEventListener('touchstart', (ev) => {
+    touchY = ev.touches[0].clientY;
+    armFromUserGesture();
+  }, { passive: true });
+  rail.addEventListener('touchend', (ev) => {
+    if (touchY == null || locked) return;
+    const dy = touchY - ev.changedTouches[0].clientY;
+    touchY = null;
+    if (Math.abs(dy) < 40) return;
+    go(index + (dy > 0 ? 1 : -1), true);
+  }, { passive: true });
+
+  window.addEventListener('keydown', (ev) => {
+    armFromUserGesture();
+    if (locked) return;
+    if (['ArrowDown', 'PageDown', ' ', 'j'].includes(ev.key)) {
+      ev.preventDefault();
+      armFromUserGesture();
+      go(index + 1, true);
+    } else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)) {
+      ev.preventDefault();
+      armFromUserGesture();
+      go(index - 1, true);
+    } else if (ev.key === 'Home') { ev.preventDefault(); rewindTo(0); }
+    else if (ev.key === 'End') { ev.preventDefault(); rewindTo(beats.length - 1); }
+  });
+
+  /* Chrome solo deja sonar tras un gesto real (click o tecla). Sin cartel. */
+  window.addEventListener('pointerdown', () => {
+    armFromUserGesture();
+  }, { capture: true, passive: true });
+
+  let scrollTick;
+  rail.addEventListener('scroll', () => {
+    clearTimeout(scrollTick);
+    scrollTick = setTimeout(() => {
+      const top = rail.scrollTop;
+      let best = 0, bestDist = Infinity;
+      beats.forEach((b, i) => {
+        const d = Math.abs(b.offsetTop - top);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      if (best !== index) {
+        applyBeat(best, true);
+        tryAutoplay();
+      }
+    }, 80);
+  }, { passive: true });
+
+  applyBeat(0, false);
+  refreshMusicUi();
+  rail.focus({ preventScroll: true });
+})();
 </script>
 </body>
 </html>

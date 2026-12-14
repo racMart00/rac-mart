@@ -46,8 +46,6 @@ const { locale, form, note } = Astro.props;
 </form>
 
 <script>
-  import { createClient } from "@supabase/supabase-js";
-
   function bind() {
     const form = document.querySelector<HTMLFormElement>("form[data-contact]");
     if (!form || form.dataset.bound === "1") return;
@@ -81,6 +79,7 @@ const { locale, form, note } = Astro.props;
 
       button.disabled = true;
       button.textContent = form.dataset.msgSending || "";
+      const { createClient } = await import("@supabase/supabase-js");
       const supabase = createClient(url, key);
       const { error } = await supabase.from("contact_messages").insert({
         name,
@@ -99,5 +98,6 @@ const { locale, form, note } = Astro.props;
     });
   }
 
+  bind();
   document.addEventListener("astro:page-load", bind);
 </script>

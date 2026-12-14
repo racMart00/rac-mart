@@ -29,3 +29,5 @@ Actualizado: 2026-12-13.
 2026-12-13: rama `staging` = trabajo diario; `main` = release. El corte quedó en las skills de proyecto nuevo.
 
 **0.1.0** — Codiva layout in-repo: product artefacts, local panel, and `staging` as the daily branch.
+
+**0.2.0** — Evoland scroll prototype (card motion, Pendulum Road, avatars) plus the live mark, aliases, and contact form.

@@ -99,7 +99,12 @@ main,
   font-size: 0.95rem;
 }
 
-.bar nav a { text-decoration: none; }
+.bar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  text-decoration: none;
+}
 
 .langs {
   margin: 0 0 0 auto;
@@ -155,9 +160,6 @@ main,
   stroke: var(--gold);
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-dasharray: 320;
-  stroke-dashoffset: 320;
-  animation: draw 900ms ease forwards;
 }
 
 .role {
@@ -317,12 +319,13 @@ h2 {
 
 .form button {
   justify-self: start;
+  min-height: 3rem;
   border: 0;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--display);
   font-size: 1rem;
-  padding: 0.7rem 1rem;
+  padding: 0.7rem 1.1rem;
   cursor: pointer;
 }
 
@@ -369,9 +372,4 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .arc path { animation: none; stroke-dashoffset: 0; }
-}
-
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
 }

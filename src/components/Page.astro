@@ -21,7 +21,7 @@ const ids = {
 <a class="skip" href={`#${ids.about}`}>{t.skip}</a>
 <header class="bar">
   <a class="mark" href={home} aria-label="RAC MART">
-    <img src="/logo.png" width="512" height="512" alt="RAC MART" />
+    <img src="/logo-mark.png" width="192" height="192" alt="RAC MART" />
   </a>
   <nav aria-label={locale === "es" ? "Secciones" : "Sections"}>
     {
@@ -44,6 +44,8 @@ const ids = {
       width="199"
       height="199"
       alt={site.name}
+      fetchpriority="high"
+      decoding="async"
     />
     <div class="hero-copy">
       <h1>

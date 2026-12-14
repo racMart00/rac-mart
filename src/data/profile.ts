@@ -9,6 +9,7 @@ export const site = {
     "Rafael Castillo",
     "racMart",
     "racmart",
+    "RAC MART",
   ],
   email: "racmart00@gmail.com",
   jobTitle: "Project Manager",
@@ -109,9 +110,9 @@ export interface Copy {
 const es: Copy = {
   htmlLang: "es",
   ogLocale: "es_ES",
-  title: "Rafael A. Castillo Martínez | Project Manager",
+  title: "Rafael A. Castillo Martínez (racmart) | Project Manager",
   description:
-    "Rafael A. Castillo Martínez, ingeniero en ciencias informáticas y Project Manager en Codiva.dev. Anna Regina, Guyana. También Rafael Alejandro Castillo Martínez.",
+    "Rafael A. Castillo Martínez, racmart, es ingeniero en ciencias informáticas y Project Manager en Codiva.dev. Anna Regina, Guyana. También Rafael Alejandro Castillo Martínez y Rafael Castillo.",
   skip: "Saltar al contenido",
   nav: [
     { href: "#experiencia", label: "Experiencia" },
@@ -121,7 +122,7 @@ const es: Copy = {
   ],
   langLabel: "Idioma",
   otherLang: { href: "/en/", label: "English" },
-  aka: "Rafael Alejandro Castillo Martínez",
+  aka: "Rafael Alejandro Castillo Martínez · racMart · Rafael Castillo",
   role: "Project Manager en Codiva.dev",
   tagline: "Ingeniero con visión empresarial",
   aboutTitle: "Perfil",
@@ -326,9 +327,9 @@ const es: Copy = {
 const en: Copy = {
   htmlLang: "en",
   ogLocale: "en_US",
-  title: "Rafael A. Castillo Martínez | Project Manager",
+  title: "Rafael A. Castillo Martínez (racmart) | Project Manager",
   description:
-    "Rafael A. Castillo Martínez is a computer science engineer and Project Manager at Codiva.dev in Anna Regina, Guyana. Also known as Rafael Alejandro Castillo Martínez.",
+    "Rafael A. Castillo Martínez, racmart, is a computer science engineer and Project Manager at Codiva.dev in Anna Regina, Guyana. Also Rafael Alejandro Castillo Martínez and Rafael Castillo.",
   skip: "Skip to content",
   nav: [
     { href: "#experience", label: "Experience" },
@@ -338,7 +339,7 @@ const en: Copy = {
   ],
   langLabel: "Language",
   otherLang: { href: "/", label: "Español" },
-  aka: "Rafael Alejandro Castillo Martínez",
+  aka: "Rafael Alejandro Castillo Martínez · racMart · Rafael Castillo",
   role: "Project Manager at Codiva.dev",
   tagline: "Engineer with a Business Mindset",
   aboutTitle: "Profile",
