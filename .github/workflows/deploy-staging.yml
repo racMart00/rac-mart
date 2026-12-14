@@ -1,6 +1,6 @@
 name: Deploy Staging
 
-# Preview on Vercel for cache/asset QA. Does not touch production.
+# Production-like preview (CDN + real env), SEO-isolated. Never aliases rac-mart.com.
 on:
   push:
     branches: [staging]
@@ -21,6 +21,7 @@ jobs:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      PUBLIC_SITE_MODE: staging
       STAGING_ALIAS: staging.rac-mart.com
       STAGING_ALIAS_FALLBACK: rac-mart-staging.vercel.app
     steps:
@@ -38,20 +39,29 @@ jobs:
       - name: Detach git metadata for Vercel
         run: rm -rf .git
 
-      - name: Pull Vercel preview env
-        run: npx vercel@54 pull --yes --environment=preview
+      # Same env vars as production (Supabase, etc.) for realistic QA.
+      - name: Pull Vercel production env
+        run: npx vercel@54 pull --yes --environment=production
 
-      - name: Build preview
-        run: npx vercel@54 build
+      - name: Stage SEO lock (noindex robots)
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+          echo "PUBLIC_SITE_MODE=staging" >> .vercel/.env.production.local
+
+      # Production build output, deployed as a preview (does not claim prod domains).
+      - name: Build production-like preview
+        run: npx vercel@54 build --prod
+        env:
+          PUBLIC_SITE_MODE: staging
 
       - name: Deploy preview and alias staging
         run: |
           set -euo pipefail
           url="$(npx vercel@54 deploy --prebuilt --yes)"
           echo "Preview URL: $url"
-          echo "### Staging deploy" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Staging deploy (SEO-safe)" >> "$GITHUB_STEP_SUMMARY"
           echo "- Preview: $url" >> "$GITHUB_STEP_SUMMARY"
-          # `alias set` has no --yes flag (CLI 54).
+          echo "- Mode: PUBLIC_SITE_MODE=staging (noindex, no sitemap, no prod alias)" >> "$GITHUB_STEP_SUMMARY"
           if npx vercel@54 alias set "$url" "$STAGING_ALIAS_FALLBACK"; then
             echo "- Fallback: https://$STAGING_ALIAS_FALLBACK" >> "$GITHUB_STEP_SUMMARY"
           else
@@ -60,6 +70,6 @@ jobs:
           if npx vercel@54 alias set "$url" "$STAGING_ALIAS"; then
             echo "- Alias: https://$STAGING_ALIAS" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "- Custom alias pending DNS (Cloudflare A → 76.76.21.21 for staging)." >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::Could not set $STAGING_ALIAS yet — use $STAGING_ALIAS_FALLBACK or preview URL."
+            echo "- Custom alias pending DNS (Cloudflare A staging → 76.76.21.21)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Could not set $STAGING_ALIAS yet — use $STAGING_ALIAS_FALLBACK."
           fi

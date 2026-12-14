@@ -1,8 +1,10 @@
 ---
 import { buildEvolandHtml } from "../../lib/evoland";
 import { copy, site } from "../../data/profile";
+import { appVersion, getSiteMode, htmlHeaders } from "../../lib/site-mode";
 
 const t = copy.en;
+const mode = getSiteMode();
 const html = buildEvolandHtml({
   locale: "en",
   title: t.title,
@@ -14,11 +16,11 @@ const html = buildEvolandHtml({
   supabaseUrl: import.meta.env.PUBLIC_SUPABASE_URL || "",
   supabaseKey: import.meta.env.PUBLIC_SUPABASE_ANON_KEY || "",
   canonical: `${site.url}/en/`,
+  mode,
+  assetVersion: appVersion(),
 });
 
 return new Response(html, {
-  headers: {
-    "Content-Type": "text/html; charset=utf-8",
-  },
+  headers: htmlHeaders(mode),
 });
 ---

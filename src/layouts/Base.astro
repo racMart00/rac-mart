@@ -9,6 +9,7 @@ import "@fontsource/source-serif-4/latin-600.css";
 import "@fontsource/source-serif-4/latin-ext-600.css";
 import "../styles/global.css";
 import { personJsonLd, site, type Locale } from "../data/profile";
+import { appVersion, isStaging } from "../lib/site-mode";
 
 interface Props {
   locale: Locale;
@@ -19,8 +20,10 @@ interface Props {
 }
 
 const { locale, title, description, path, ogLocale } = Astro.props;
+const staging = isStaging();
 const canonical = new URL(path, site.url).href;
-const jsonLd = personJsonLd(canonical, description);
+const jsonLd = staging ? null : personJsonLd(canonical, description);
+const assetV = appVersion();
 ---
 
 <!doctype html>
@@ -32,10 +35,11 @@ const jsonLd = personJsonLd(canonical, description);
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="es" href={`${site.url}/`} />
-    <link rel="alternate" hreflang="en" href={`${site.url}/en/`} />
-    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+    {staging && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    {!staging && <link rel="canonical" href={canonical} />}
+    {!staging && <link rel="alternate" hreflang="es" href={`${site.url}/`} />}
+    {!staging && <link rel="alternate" hreflang="en" href={`${site.url}/en/`} />}
+    {!staging && <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />}
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -49,10 +53,10 @@ const jsonLd = personJsonLd(canonical, description);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${site.url}/og.jpg`} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/logo-mark.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/logo.png" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="icon" href={`/favicon.ico?v=${assetV}`} sizes="any" />
+    <link rel="icon" href={`/logo-mark.png?v=${assetV}`} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={`/logo.png?v=${assetV}`} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <slot />

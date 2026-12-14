@@ -39,3 +39,5 @@ Actualizado: 2026-12-14.
 **0.4.0** — Real RAC favicon (drop Astro/.svg inventado); `staging` → Vercel preview (`deploy-staging.yml`, `staging.rac-mart.com` / `rac-mart-staging.vercel.app`) for cache/asset QA.
 
 **0.4.1** — Fix staging alias step (`vercel alias set` has no `--yes`).
+
+**0.5.0** — Staging = production-like preview (CDN + prod env), SEO-locked (`noindex`, robots Disallow, no sitemap); favicon cache-bust; Vercel SSO off for preview QA.

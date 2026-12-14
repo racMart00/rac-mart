@@ -100,13 +100,27 @@ export function buildEvolandHtml(opts: {
   supabaseUrl: string;
   supabaseKey: string;
   canonical: string;
+  /** staging = noindex, no sitemap noise, cache-busted icons */
+  mode?: "production" | "staging";
+  assetVersion?: string;
 }) {
   let html = readFileSync(PROTO, "utf8");
+  const mode = opts.mode ?? "production";
+  const v = encodeURIComponent(opts.assetVersion || "0");
+  const stagingMeta =
+    mode === "staging"
+      ? `<meta name="robots" content="noindex, nofollow, noarchive">\n<meta name="googlebot" content="noindex, nofollow">`
+      : "";
+  const canonicalTag =
+    mode === "staging"
+      ? ""
+      : `<link rel="canonical" href="${escapeAttr(opts.canonical)}">`;
+  const iconTags = `<link rel="icon" href="/favicon.ico?v=${v}" sizes="any">\n<link rel="icon" href="/logo-mark.png?v=${v}" type="image/png" sizes="192x192">\n<link rel="apple-touch-icon" href="/logo.png?v=${v}">`;
 
   html = html
     .replace(
       /<title>[\s\S]*?<\/title>/,
-      `<title>${escapeHtml(opts.title)}</title>\n<meta name="description" content="${escapeAttr(opts.description)}">\n<link rel="canonical" href="${escapeAttr(opts.canonical)}">`,
+      `<title>${escapeHtml(opts.title)}</title>\n<meta name="description" content="${escapeAttr(opts.description)}">\n${stagingMeta}\n${canonicalTag}\n${iconTags}`,
     )
     .replace(
       'href="../identidad/tokens.css"',
