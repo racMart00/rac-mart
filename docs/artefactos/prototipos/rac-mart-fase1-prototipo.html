@@ -171,11 +171,11 @@
   .beat{
     min-height:100dvh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
     display:grid;place-items:center;position:relative;overflow:hidden;
-    padding:4.2rem 16.5rem 9rem 6.6rem
+    padding:3.4rem 16.2rem 3.4rem 10.5rem
   }
   .stage{
-    width:min(52rem,100%);
-    position:relative;display:grid;align-content:center;margin:0
+    width:100%;height:100%;min-height:0;
+    position:relative;display:grid;place-items:center;margin:0
   }
 
 
@@ -363,8 +363,8 @@
     content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;
     opacity:0;color:var(--glitch-a)
   }
-  .glitch::before{animation:glitchA 1.7s steps(1,end) infinite}
-  .glitch::after{animation:glitchB 1.7s .05s steps(1,end) infinite;color:var(--glitch-b)}
+  .glitch::before{animation:glitchA 1.05s steps(1,end) 1 forwards}
+  .glitch::after{animation:glitchB 1.05s .05s steps(1,end) 1 forwards;color:var(--glitch-b)}
   @keyframes glitchA{
     0%,42%,100%{opacity:0;transform:none;clip-path:inset(0 0 72% 0)}
     48%{opacity:1;transform:translate(-7px,-1px);clip-path:inset(0 0 48% 0)}
@@ -393,7 +393,7 @@
   html[data-era="4"]{--glitch-a:#f3efe6;--glitch-b:#b08c25;--gf1:blur(2.2px) saturate(1.8);--gf2:blur(0) contrast(1.5);--gf3:blur(1.2px)}
   html[data-era="5"]{--glitch-a:#00f0ff;--glitch-b:#ff2a6d;--gf1:hue-rotate(90deg) saturate(3.2);--gf2:hue-rotate(-70deg) saturate(2.4);--gf3:hue-rotate(40deg) contrast(1.6)}
   html[data-era] .beat.is-active .tile.era-glitch{
-    animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards,tear 1.7s .12s steps(1,end) infinite
+    animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards,tear 1.05s .35s steps(1,end) 1 forwards
   }
   @keyframes tear{
     0%,40%,100%{filter:none;text-shadow:none;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}
@@ -403,9 +403,16 @@
     74%{filter:none;text-shadow:none;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}
   }
 
-  /* Tarjeta = su texto. Sin estirar ni hueco interior. */
-  .bento{align-items:start;align-content:start;justify-content:center}
+  /* Grupo en el centro, a lo ancho del hueco. La tarjeta no se estira. */
+  .bento{
+    width:100%;height:auto;max-height:100%;
+    align-items:start;justify-items:stretch;
+    align-content:start;justify-content:start;
+    gap:18px 22px
+  }
   .bento .face-wrap{max-width:11.5rem}
+  .tile:has(.face){align-self:center;justify-self:center}
+  .tile:has(.stat){width:max-content;max-width:18rem}
 
   .b0{grid-template-columns:1fr 1fr auto;grid-template-rows:auto auto;gap:10px 12px}
   .b0 .a{grid-column:1 / span 2;grid-row:1;--rot:-.2deg}
@@ -419,17 +426,17 @@
   .b1 .c{grid-column:3;grid-row:1 / span 2;--rot:.35deg}
   .b1 .d{grid-column:2;grid-row:2;--rot:-.2deg}
 
-  .b2{grid-template-columns:1.5fr .85fr .85fr;gap:14px 14px}
-  .b2 .a{grid-column:1;grid-row:1 / span 2;--rot:-.4deg}
-  .b2 .b{grid-column:2;--rot:.35deg}
-  .b2 .c{grid-column:3;--rot:-.25deg}
+  .b2{grid-template-columns:minmax(0,1.4fr) auto auto;grid-template-rows:auto auto;gap:18px 22px}
+  .b2 .a{grid-column:1 / span 2;grid-row:1;--rot:-.4deg}
+  .b2 .b{grid-column:3;grid-row:1;align-self:end;justify-self:end;--rot:.35deg}
+  .b2 .c{grid-column:2;grid-row:2;justify-self:end;margin-right:6%;--rot:-.25deg}
 
   .b3{grid-template-columns:auto 1.35fr .7fr .7fr;gap:14px 12px}
   .b3 .b{grid-column:1;grid-row:1 / span 2;--rot:-.45deg}
   .b3 .a{grid-column:2;grid-row:1 / span 2;--rot:.3deg}
-  .b3 .c{grid-column:3;--rot:.4deg}
-  .b3 .d{grid-column:4;--rot:-.3deg}
-  .b3 .e{grid-column:3 / span 2;--rot:.2deg}
+  .b3 .c{grid-column:3;grid-row:2;justify-self:start;--rot:.4deg}
+  .b3 .d{grid-column:4;grid-row:2;justify-self:end;--rot:-.3deg}
+  .b3 .e{grid-column:3 / span 2;grid-row:1;align-self:end;justify-self:end;--rot:.2deg}
 
   /* Roles: cara + título + un bullet por frag */
   .b4,.b6{
@@ -494,16 +501,16 @@
   .b10 .e{--rot:-.3deg}
   .b10 .f{--rot:.2deg}
 
-  .b11{grid-template-columns:1fr 1.2fr 1fr;gap:12px 12px}
-  .b11 .b{--rot:-.3deg}
-  .b11 .a{--rot:.25deg}
-  .b11 .c{--rot:-.2deg}
+  .b11{grid-template-columns:minmax(0,1.3fr) auto auto;gap:16px 22px}
+  .b11 .a{grid-column:1;align-self:center;--rot:.25deg}
+  .b11 .b{grid-column:2;align-self:end;justify-self:end;--rot:-.3deg}
+  .b11 .c{grid-column:3;align-self:start;justify-self:end;margin-top:1.6rem;--rot:-.2deg}
 
   .b12{grid-template-columns:1fr 1.15fr;gap:14px 16px;align-items:start}
   .b12 .a{--rot:-.3deg}
   .b12 .b{--rot:.25deg}
-  .bento{align-items:start;align-content:start;gap:8px 10px}
-  .bento>.tile{align-self:start;height:auto}
+  .bento>.tile{height:auto}
+  .bento>.tile:not(:has(.face)){align-self:start}
 
   @media(max-width:860px){
     .beat{padding:3.6rem .7rem .6rem 3.4rem}

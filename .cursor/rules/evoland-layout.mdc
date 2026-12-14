@@ -10,6 +10,7 @@ Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.m
 - Un beat = un grupo centrado en el hueco libre (derecha de logros, arriba del breadcrumb).
 - Una tarjeta no tapa otra, ni el retrato, ni logros, ni música, ni breadcrumb.
 - El retrato va en su columna. El texto no se pone encima de la cara.
-- El glitch es visible en una tarjeta: filtro de la era, sombra de dos colores y corte del título. Un temblor de pocos píxeles vuelve al sitio. No cambia de celda y no se esconde.
+- El glitch es visible en una tarjeta, una sola vez al entrar. Luego la tarjeta queda quieta para leerse. No cambia de celda y no se esconde.
+- El grupo ocupa el centro. Puede ir regado. Una tarjeta puede salir un poco. No deja una banda vacía grande en un solo lado, y no se sale del centro.
 - Tras un cambio visual del recorrido, abre el proto en el navegador interno y mira el beat antes de darlo por cerrado.
 - Si no cabe, se compacta el grupo. No se manda una tarjeta a una esquina.
