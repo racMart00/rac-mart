@@ -71,3 +71,5 @@ Actualizado: 2026-12-14.
 **0.5.14** — The era glitch plays once, then the card stays still. Each beat spreads across the center instead of leaving one large empty band.
 
 **0.5.15** — Pack each beat: a short even gap, different card sizes, no empty track between tiles.
+
+**0.5.16** — Card type is 5px larger. Preuni sits lower as a two-column block. UCI facts share one row under the title, like the intern beat.
