@@ -359,10 +359,23 @@
 
   .glitch{position:relative}
   html[data-era="5"] .glitch::before,html[data-era="5"] .glitch::after{
-    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none
+    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;
+    opacity:0;color:var(--cyan)
   }
-  html[data-era="5"] .glitch::before{color:var(--cyan);clip-path:inset(0 0 55% 0);transform:translate(-2px,-1px);opacity:.75}
-  html[data-era="5"] .glitch::after{color:var(--mag);clip-path:inset(45% 0 0 0);transform:translate(2px,1px);opacity:.65}
+  html[data-era="5"] .glitch::before{animation:glitchA 3.1s infinite}
+  html[data-era="5"] .glitch::after{animation:glitchB 3.1s .08s infinite;color:var(--mag)}
+  @keyframes glitchA{
+    0%,74%,100%{opacity:0;transform:none;clip-path:inset(0 0 70% 0)}
+    76%{opacity:.9;transform:translate(-4px,0);clip-path:inset(0 0 62% 0)}
+    80%{opacity:.55;transform:translate(3px,-1px);clip-path:inset(35% 0 20% 0)}
+    84%{opacity:0}
+  }
+  @keyframes glitchB{
+    0%,74%,100%{opacity:0;transform:none;clip-path:inset(55% 0 0 0)}
+    77%{opacity:.8;transform:translate(4px,1px);clip-path:inset(48% 0 0 0)}
+    81%{opacity:.4;transform:translate(-2px,0);clip-path:inset(10% 0 55% 0)}
+    85%{opacity:0}
+  }
 
   /* Bentos centrados: offsets suaves; un hecho por tarjeta (frag) */
   .bento{align-items:stretch;align-content:center;justify-content:center}
@@ -398,7 +411,7 @@
     grid-template-rows:auto auto auto;
     gap:12px 12px
   }
-  .b4 .b,.b6 .b{grid-column:1;grid-row:1 / span 2;align-self:start;--rot:-.35deg}
+  .b4 .b,.b6 .b{grid-column:1;grid-row:1 / span 3;align-self:center;--rot:-.35deg}
   .b4 .a,.b6 .a{grid-column:2 / span 2;grid-row:1;align-self:center;--rot:.25deg}
   .b4 .c,.b6 .c{grid-column:2;grid-row:2;--rot:-.2deg}
   .b4 .d,.b6 .d{grid-column:3;grid-row:2;--rot:.3deg}
@@ -761,7 +774,7 @@
           </div>
           <div class="tile b t2">
             <p class="when">Ago. 2026 — hoy</p>
-            <h2 class="h glitch" data-text="Project Manager">Project Manager</h2>
+            <h2 class="h">Project Manager</h2>
             <p class="org">Codiva.dev — Polanco, México · remoto</p>
           </div>
           <div class="tile c frag t3 calm">
@@ -1493,9 +1506,9 @@
     };
   }
 
-  /* Tope corto: el layout ya está centrado; el acomodo solo afina. */
+  /* El acomodo puede mover la tarjeta por la vista. No puede dejarla encima de otra. */
   function limitDrift(it) {
-    const max = 12;
+    const max = 96;
     it.tx = Math.min(it.tx0 + max, Math.max(it.tx0 - max, it.tx));
     it.ty = Math.min(it.ty0 + max, Math.max(it.ty0 - max, it.ty));
   }
@@ -1509,9 +1522,10 @@
     if (box.left < bounds.left) it.tx += bounds.left - box.left;
   }
 
-  /* Solo aparta la tarjeta tapada, un paso corto. La otra no se mueve. */
+  /* Aparta las dos tarjetas hasta que quede aire. Da igual si el bloque deja de ser simétrico. */
   function separateTiles(items) {
-    for (let pass = 0; pass < 3; pass++) {
+    const gap = 16;
+    for (let pass = 0; pass < 24; pass++) {
       let moved = false;
       for (let i = 0; i < items.length; i++) {
         for (let j = i + 1; j < items.length; j++) {
@@ -1519,16 +1533,17 @@
           const B = tileBox(items[j]);
           const overlapX = Math.min(A.right, B.right) - Math.max(A.left, B.left);
           const overlapY = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
-          if (overlapX <= 4 || overlapY <= 4) continue;
-          const step = 14;
-          if (overlapX <= overlapY) {
+          if (overlapX + gap <= 0 || overlapY + gap <= 0) continue;
+          const push = ((overlapX < overlapY ? overlapX : overlapY) + gap) / 2;
+          if (overlapX < overlapY) {
             const dir = ((B.left + B.right) / 2 >= (A.left + A.right) / 2) ? 1 : -1;
-            items[j].tx += dir * Math.min(step, overlapX + 6);
+            items[i].tx -= dir * push;
+            items[j].tx += dir * push;
           } else {
             const dir = ((B.top + B.bottom) / 2 >= (A.top + A.bottom) / 2) ? 1 : -1;
-            items[j].ty += dir * Math.min(step, overlapY + 6);
+            items[i].ty -= dir * push;
+            items[j].ty += dir * push;
           }
-          limitDrift(items[j]);
           moved = true;
         }
       }
@@ -1591,7 +1606,7 @@
 
   function settleOverlappingTiles(beatEl) {
     stopSettleAnim();
-    const tiles = [...beatEl.querySelectorAll('.tile:not(.calm)')];
+    const tiles = [...beatEl.querySelectorAll('.tile')];
     tiles.forEach((t) => t.classList.remove('is-settling'));
     if (!tiles.length) return;
     const run = (instant) => {
@@ -1602,7 +1617,6 @@
         const rot = parseFloat(getComputedStyle(t).getPropertyValue('--rot')) || 0;
         return { el: t, tx0: tx, ty0: ty, rot: rot, tx: tx, ty: ty, w: r.width, h: r.height, l: r.left - tx, t: r.top - ty };
       });
-      separateTiles(start);
       nudgeOffChrome(start);
       separateTiles(start);
       const view = beatEl.getBoundingClientRect();
@@ -1612,10 +1626,8 @@
         top: view.top + 64,
         bottom: view.bottom - 132,
       };
-      start.forEach((it) => {
-        limitDrift(it);
-        clampInside(it, bounds);
-      });
+      start.forEach((it) => clampInside(it, bounds));
+      separateTiles(start);
       const movers = start.filter((s) => Math.hypot(s.tx - s.tx0, s.ty - s.ty0) > 1.5);
       if (!movers.length) return;
       if (instant) {
@@ -1646,6 +1658,30 @@
     const wait = eraNow >= 5 ? 1680 : 1280;
     if (reduce) settleTimer = setTimeout(() => run(true), 40);
     else settleTimer = setTimeout(() => run(false), wait);
+  }
+
+  const glitchPick = new Map();
+  function rollGlitch(beat, beatIndex) {
+    document.querySelectorAll('.is-glitch').forEach((el) => el.classList.remove('is-glitch'));
+    document.querySelectorAll('.glitch').forEach((el) => {
+      el.classList.remove('glitch');
+      el.removeAttribute('data-text');
+    });
+    if (Number(beat.dataset.era) !== 5) return;
+    const pool = [...beat.querySelectorAll('.tile:not(:has(.face))')];
+    if (!pool.length) return;
+    let n = Math.floor(Math.random() * pool.length);
+    const prev = glitchPick.get(beatIndex);
+    if (pool.length > 1 && n === prev) {
+      n = (n + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+    }
+    glitchPick.set(beatIndex, n);
+    const tile = pool[n];
+    tile.classList.add('is-glitch');
+    const head = tile.querySelector('.h, .fh, .when');
+    if (!head) return;
+    head.dataset.text = (head.textContent || '').replace(/\s+/g, ' ').trim();
+    head.classList.add('glitch');
   }
 
   function applyBeat(i, announce) {
@@ -1680,6 +1716,7 @@
 
     if (i >= 1 || beat.dataset.musicUnlock === '1') unlockMusic();
     syncMusic(era, i);
+    rollGlitch(beat, i);
     settleOverlappingTiles(beat);
 
     const key = String(i);
