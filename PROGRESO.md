@@ -41,3 +41,5 @@ Actualizado: 2026-12-14.
 **0.4.1** — Fix staging alias step (`vercel alias set` has no `--yes`).
 
 **0.5.0** — Staging = production-like preview (CDN + prod env), SEO-locked (`noindex`, robots Disallow, no sitemap); favicon cache-bust; Vercel SSO off for preview QA.
+
+**0.5.1** — Staging uses `vercel deploy --prod --skip-domain` (prod CDN, no claim on rac-mart.com) + staging aliases only.

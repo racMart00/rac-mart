@@ -48,24 +48,25 @@ jobs:
           printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
           echo "PUBLIC_SITE_MODE=staging" >> .vercel/.env.production.local
 
-      # Production build output, deployed as a preview (does not claim prod domains).
-      - name: Build production-like preview
+      # Real production build + CDN. --skip-domain keeps rac-mart.com untouched.
+      - name: Build production artifact
         run: npx vercel@54 build --prod
         env:
           PUBLIC_SITE_MODE: staging
 
-      - name: Deploy preview and alias staging
+      - name: Deploy production-like and alias staging only
         run: |
           set -euo pipefail
-          url="$(npx vercel@54 deploy --prebuilt --yes)"
-          echo "Preview URL: $url"
-          echo "### Staging deploy (SEO-safe)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Preview: $url" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Mode: PUBLIC_SITE_MODE=staging (noindex, no sitemap, no prod alias)" >> "$GITHUB_STEP_SUMMARY"
+          url="$(npx vercel@54 deploy --prebuilt --prod --skip-domain --yes)"
+          echo "Deployment URL: $url"
+          echo "### Staging deploy (SEO-safe, prod CDN)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployment: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Mode: PUBLIC_SITE_MODE=staging (noindex, no sitemap)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Prod domains: skipped (--skip-domain)" >> "$GITHUB_STEP_SUMMARY"
           if npx vercel@54 alias set "$url" "$STAGING_ALIAS_FALLBACK"; then
             echo "- Fallback: https://$STAGING_ALIAS_FALLBACK" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::warning::Could not set $STAGING_ALIAS_FALLBACK — use preview URL above."
+            echo "::warning::Could not set $STAGING_ALIAS_FALLBACK — use deployment URL above."
           fi
           if npx vercel@54 alias set "$url" "$STAGING_ALIAS"; then
             echo "- Alias: https://$STAGING_ALIAS" >> "$GITHUB_STEP_SUMMARY"
