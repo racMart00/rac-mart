@@ -55,3 +55,5 @@ Actualizado: 2026-12-14.
 **0.5.6** — Center Evoland bentos in the HUD safe area; one CV fact per tile (no mega-cards overlapping toast/breadcrumb).
 
 **0.5.7** — Separate overlapping Evoland tiles (asymmetric OK); Cyberpunk glitch picks a different card each beat.
+
+**0.5.8** — Covered tiles glitch-teleport off achievements, music, and breadcrumb; era-matched glitch on every stage.
