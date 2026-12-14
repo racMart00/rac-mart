@@ -170,13 +170,12 @@
   .rail::-webkit-scrollbar{width:0}
   .beat{
     min-height:100dvh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
-    display:grid;place-items:center;position:relative;overflow:hidden;
-    /* Hueco fijo para toast / medallas / HUD / dots — el bento vive en el centro */
-    padding:4.6rem 3.2rem 7.2rem 5.6rem
+    display:grid;align-items:start;justify-items:center;position:relative;overflow:hidden;
+    padding:4.2rem 1rem .8rem 5.5rem
   }
   .stage{
-    width:min(58rem,100%);max-height:calc(100dvh - 12rem);
-    position:relative;display:grid;align-content:center
+    width:min(68rem,100%);
+    position:relative;display:grid;align-content:start;margin-top:.35rem
   }
 
 
@@ -418,8 +417,8 @@
   @keyframes gIn5{0%{opacity:0;filter:hue-rotate(80deg)}35%{opacity:.4;filter:hue-rotate(-30deg)}100%{opacity:1;filter:none}}
   @keyframes idle5{0%,76%,100%{filter:none}78%{filter:hue-rotate(50deg)}82%{filter:hue-rotate(-35deg)}86%{filter:none}}
 
-  /* Bentos centrados: offsets suaves; un hecho por tarjeta (frag) */
-  .bento{align-items:stretch;align-content:center;justify-content:center}
+  /* Tarjeta = su texto. Sin estirar ni hueco interior. */
+  .bento{align-items:start;align-content:start;justify-content:center}
   .bento .face-wrap{max-width:11.5rem}
 
   .b0{grid-template-columns:1.45fr .85fr .85fr;grid-template-rows:auto auto;gap:14px 14px}
@@ -517,9 +516,11 @@
   .b12{grid-template-columns:1fr 1.15fr;gap:14px 16px;align-items:start}
   .b12 .a{--rot:-.3deg}
   .b12 .b{--rot:.25deg}
+  .bento{align-items:start;align-content:start;gap:8px 10px}
+  .bento>.tile{align-self:start;height:auto}
 
   @media(max-width:860px){
-    .beat{padding:3.8rem 1rem 6.4rem 3.4rem}
+    .beat{padding:3.6rem .7rem .6rem 3.4rem}
     .medal-rack{left:8px}
     .music-chip{left:8px;right:auto;max-width:calc(100vw - 5rem)}
     [class^="b"]{grid-template-columns:1fr !important;gap:10px !important}
@@ -1620,34 +1621,69 @@
     return overlapX + gap > 0 && overlapY + gap > 0;
   }
 
-  /* Si pisa logros, música, breadcrumb u otra tarjeta, salta a un hueco libre. */
+  function inBounds(it, bounds) {
+    const box = tileBox(it);
+    return box.left >= bounds.left && box.right <= bounds.right && box.top >= bounds.top && box.bottom <= bounds.bottom;
+  }
+
+  function hitsChrome(it, chrome) {
+    const box = tileBox(it);
+    return chrome.some((obs) => boxesHit(box, obs, 0));
+  }
+
+  function hitsTile(it, items) {
+    const box = tileBox(it);
+    return items.some((other) => other !== it && boxesHit(box, tileBox(other), 8));
+  }
+
+  /* La saca lo mínimo: justo encima del breadcrumb, o al hueco de al lado. */
   function parkCovered(items, bounds) {
     const chrome = chromeObstacles();
-    const blocked = (it) => {
-      const box = tileBox(it);
-      if (box.left < bounds.left || box.right > bounds.right || box.top < bounds.top || box.bottom > bounds.bottom) return true;
-      if (chrome.some((obs) => boxesHit(box, obs, 0))) return true;
-      return items.some((other) => other !== it && boxesHit(box, tileBox(other), 14));
-    };
+    const hud = chrome.find((obs) => obs.kind === 'hud');
+    const free = (it) => inBounds(it, bounds) && !hitsChrome(it, chrome) && !hitsTile(it, items);
     items.forEach((it) => {
-      if (!blocked(it)) return;
+      if (free(it)) return;
       const tx0 = it.tx;
       const ty0 = it.ty;
-      const tries = [];
-      for (let dy = -36; dy >= -460; dy -= 32) tries.push([0, dy], [-48, dy], [48, dy], [-140, dy]);
-      for (let dx = -36; dx >= -340; dx -= 32) tries.push([dx, -20], [dx, -160], [dx, 0]);
-      let found = false;
-      for (let i = 0; i < tries.length; i++) {
-        it.tx = tx0 + tries[i][0];
-        it.ty = ty0 + tries[i][1];
-        if (!blocked(it)) { found = true; break; }
+      if (hud && boxesHit(tileBox(it), hud, 0)) {
+        const box = tileBox(it);
+        it.ty -= (box.bottom - (hud.top - 10));
       }
-      if (!found) {
+      for (let pass = 0; pass < 16 && !free(it); pass++) {
+        const box = tileBox(it);
+        const obs = chrome.find((o) => boxesHit(box, o, 0));
+        if (obs) {
+          if (obs.kind === 'hud' || box.bottom > obs.top) it.ty -= (box.bottom - obs.top) + 10;
+          else it.tx += (box.left < obs.left ? -(obs.left - box.left) - 10 : (box.right - obs.right) + 10);
+          continue;
+        }
+        const other = items.find((o) => o !== it && boxesHit(box, tileBox(o), 8));
+        if (other) {
+          const b = tileBox(other);
+          const ox = Math.min(box.right, b.right) - Math.max(box.left, b.left);
+          const oy = Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top);
+          if (ox < oy) it.tx += ((box.left + box.right) / 2 >= (b.left + b.right) / 2 ? 1 : -1) * (ox + 10);
+          else it.ty += ((box.top + box.bottom) / 2 >= (b.top + b.bottom) / 2 ? 1 : -1) * (oy + 10);
+          continue;
+        }
+        if (box.bottom > bounds.bottom) it.ty -= box.bottom - bounds.bottom + 6;
+        else if (box.right > bounds.right) it.tx -= box.right - bounds.right + 6;
+        else if (box.left < bounds.left) it.tx += bounds.left - box.left + 6;
+        else if (box.top < bounds.top) it.ty += bounds.top - box.top + 6;
+        else break;
+      }
+      if (!free(it) && hud) {
+        const right = Math.min(bounds.right, hud.right) - 6;
+        it.tx = right - it.w - it.l;
+        it.ty = (hud.top - 12 - it.h) - it.t;
+        for (let i = 0; i < 18 && !free(it); i++) it.ty -= 20;
+      }
+      if (hitsChrome(it, chrome)) {
         it.tx = tx0;
         it.ty = ty0;
         return;
       }
-      it.teleport = true;
+      if (Math.hypot(it.tx - tx0, it.ty - ty0) > 6) it.teleport = true;
     });
   }
 
@@ -1716,7 +1752,6 @@
         const rot = parseFloat(getComputedStyle(t).getPropertyValue('--rot')) || 0;
         return { el: t, tx0: tx, ty0: ty, rot: rot, tx: tx, ty: ty, w: r.width, h: r.height, l: r.left - tx, t: r.top - ty };
       });
-      separateTiles(start);
       const view = beatEl.getBoundingClientRect();
       const rack = document.getElementById('rack');
       const rackRight = rack ? rack.getBoundingClientRect().right : view.left;

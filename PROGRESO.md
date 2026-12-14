@@ -57,3 +57,5 @@ Actualizado: 2026-12-14.
 **0.5.7** — Separate overlapping Evoland tiles (asymmetric OK); Cyberpunk glitch picks a different card each beat.
 
 **0.5.8** — Covered tiles glitch-teleport off achievements, music, and breadcrumb; era-matched glitch on every stage.
+
+**0.5.9** — Content-sized tiles (no stretched gaps). The breadcrumb card glitches into the nearest readable slot in the same view.
