@@ -1,10 +1,10 @@
 # Núcleo
 
-**rac-mart** es el sitio personal de Rafael A. Castillo Martínez en `https://rac-mart.com`. Una página en Astro: español en `/`, inglés en `/en/`. Muestra perfil, experiencia, habilidades, estudios y un formulario de contacto (Supabase `contact_messages`).
+**rac-mart** es el sitio personal de Rafael A. Castillo Martínez en `https://rac-mart.com`. Experiencia **Evoland** (scroll por eras) en Astro: español en `/`, inglés en `/en/` (misma narrativa; meta/formulario localizados). Contacto via Supabase `contact_messages`. Fuente UI: `docs/artefactos/prototipos/rac-mart-fase1-prototipo.html` → `src/lib/evoland.ts`.
 
-**Fase 1** = sitio one-page bilingüe + contacto + deploy Vercel. Código ya en producción. Proceso Codiva in-repo montado (artefactos 1–7, rules, panel).
+**Fase 1** = sitio bilingüe + contacto + deploy Vercel. `staging` = desarrollo; `main` = producción (Actions → Vercel). Proceso Codiva in-repo montado (artefactos 1–7, rules, panel).
 
-Versión en `package.json`: **0.0.1** hasta cierre humano (paso 10) → entonces **1.0.0**.
+Versión en `package.json`: ver `PROGRESO.md`. Cierre humano Fase 1 documentada → **1.0.0**.
 
 ## Mapa corto
 

@@ -1,5 +1,6 @@
 name: Deploy
 
+# Production only. staging never deploys to Vercel.
 on:
   push:
     branches: [main]
