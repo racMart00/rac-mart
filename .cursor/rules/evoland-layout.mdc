@@ -11,6 +11,6 @@ Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.m
 - Una tarjeta no tapa otra, ni el retrato, ni logros, ni música, ni breadcrumb.
 - El retrato va en su columna. El texto no se pone encima de la cara.
 - El glitch es visible en una tarjeta, una sola vez al entrar. Luego la tarjeta queda quieta para leerse. No cambia de celda y no se esconde.
-- El grupo ocupa el centro. Puede ir regado. Una tarjeta puede salir un poco. No deja una banda vacía grande en un solo lado, y no se sale del centro.
+- El grupo ocupa el centro. El gap entre tarjetas es corto y parejo. Los tamaños cambian; el hueco no.
 - Tras un cambio visual del recorrido, abre el proto en el navegador interno y mira el beat antes de darlo por cerrado.
 - Si no cabe, se compacta el grupo. No se manda una tarjeta a una esquina.

@@ -69,3 +69,5 @@ Actualizado: 2026-12-14.
 **0.5.13** — Restore the era glitch on one card: color slice, filter, and a short shake that returns. The card stays in its cell.
 
 **0.5.14** — The era glitch plays once, then the card stays still. Each beat spreads across the center instead of leaving one large empty band.
+
+**0.5.15** — Pack each beat: a short even gap, different card sizes, no empty track between tiles.

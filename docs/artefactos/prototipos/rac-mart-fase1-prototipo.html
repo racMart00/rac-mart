@@ -403,112 +403,104 @@
     74%{filter:none;text-shadow:none;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}
   }
 
-  /* Grupo en el centro, a lo ancho del hueco. La tarjeta no se estira. */
+  /* Grupo junto. El gap es corto. El tamaño de cada tarjeta cambia; el hueco no. */
   .bento{
-    width:100%;height:auto;max-height:100%;
+    width:max-content;max-width:100%;height:auto;max-height:100%;
     align-items:start;justify-items:stretch;
-    align-content:start;justify-content:start;
-    gap:18px 22px
+    gap:12px 14px
   }
   .bento .face-wrap{max-width:11.5rem}
   .tile:has(.face){align-self:center;justify-self:center}
-  .tile:has(.stat){width:max-content;max-width:18rem}
 
-  .b0{grid-template-columns:1fr 1fr auto;grid-template-rows:auto auto;gap:10px 12px}
-  .b0 .a{grid-column:1 / span 2;grid-row:1;--rot:-.2deg}
-  .b0 .b{grid-column:3;grid-row:1 / span 2;justify-self:end;--rot:.25deg}
-  .b0 .c{grid-column:1;grid-row:2;--rot:-.15deg}
-  .b0 .d{grid-column:2;grid-row:2;--rot:.15deg}
+  .b0{grid-template-columns:15rem 13.5rem auto;grid-template-rows:auto auto;gap:12px 14px}
+  .b0 .a{grid-column:1 / span 2;grid-row:1;--rot:-.15deg}
+  .b0 .b{grid-column:3;grid-row:1 / span 2;--rot:.2deg}
+  .b0 .c{grid-column:1;grid-row:2;--rot:-.1deg}
+  .b0 .d{grid-column:2;grid-row:2;--rot:.12deg}
 
-  .b1{grid-template-columns:auto 1.2fr .9fr;grid-template-rows:auto auto;gap:14px 14px}
-  .b1 .a{grid-column:1;grid-row:1 / span 2;--rot:.5deg}
-  .b1 .b{grid-column:2;grid-row:1;--rot:-.3deg}
-  .b1 .c{grid-column:3;grid-row:1 / span 2;--rot:.35deg}
-  .b1 .d{grid-column:2;grid-row:2;--rot:-.2deg}
+  .b1{grid-template-columns:auto minmax(16rem,24rem) minmax(13rem,16rem);grid-template-rows:auto auto;gap:12px 14px}
+  .b1 .a{grid-column:1;grid-row:1 / span 2;--rot:.2deg}
+  .b1 .b{grid-column:2 / span 2;grid-row:1;--rot:-.12deg}
+  .b1 .c{grid-column:2;grid-row:2;--rot:.15deg}
+  .b1 .d{grid-column:3;grid-row:2;--rot:-.1deg}
 
-  .b2{grid-template-columns:minmax(0,1.4fr) auto auto;grid-template-rows:auto auto;gap:18px 22px}
-  .b2 .a{grid-column:1 / span 2;grid-row:1;--rot:-.4deg}
-  .b2 .b{grid-column:3;grid-row:1;align-self:end;justify-self:end;--rot:.35deg}
-  .b2 .c{grid-column:2;grid-row:2;justify-self:end;margin-right:6%;--rot:-.25deg}
+  .b2{grid-template-columns:minmax(18rem,28rem) auto;grid-template-rows:auto auto;gap:12px 14px}
+  .b2 .a{grid-column:1;grid-row:1 / span 2;--rot:-.15deg}
+  .b2 .b{grid-column:2;grid-row:1;align-self:end;--rot:.18deg}
+  .b2 .c{grid-column:2;grid-row:2;--rot:-.1deg}
 
-  .b3{grid-template-columns:auto 1.35fr .7fr .7fr;gap:14px 12px}
-  .b3 .b{grid-column:1;grid-row:1 / span 2;--rot:-.45deg}
-  .b3 .a{grid-column:2;grid-row:1 / span 2;--rot:.3deg}
-  .b3 .c{grid-column:3;grid-row:2;justify-self:start;--rot:.4deg}
-  .b3 .d{grid-column:4;grid-row:2;justify-self:end;--rot:-.3deg}
-  .b3 .e{grid-column:3 / span 2;grid-row:1;align-self:end;justify-self:end;--rot:.2deg}
+  .b3{grid-template-columns:auto minmax(18rem,26rem) auto;gap:12px 14px}
+  .b3 .b{grid-column:1;grid-row:1 / span 3;--rot:-.2deg}
+  .b3 .a{grid-column:2;grid-row:1 / span 3;--rot:.12deg}
+  .b3 .c{grid-column:3;grid-row:1;--rot:.15deg}
+  .b3 .d{grid-column:3;grid-row:2;--rot:-.12deg}
+  .b3 .e{grid-column:3;grid-row:3;--rot:.1deg}
 
-  /* Roles: cara + título + un bullet por frag */
   .b4,.b6{
-    grid-template-columns:auto 1fr 1fr;
+    grid-template-columns:auto minmax(15rem,19rem) minmax(15rem,19rem);
     grid-template-rows:auto auto auto;
-    gap:12px 12px
+    gap:12px 14px
   }
-  .b4 .b,.b6 .b{grid-column:1;grid-row:1 / span 3;align-self:center;--rot:-.35deg}
-  .b4 .a,.b6 .a{grid-column:2 / span 2;grid-row:1;align-self:center;--rot:.25deg}
-  .b4 .c,.b6 .c{grid-column:2;grid-row:2;--rot:-.2deg}
-  .b4 .d,.b6 .d{grid-column:3;grid-row:2;--rot:.3deg}
-  .b4 .e,.b6 .e{grid-column:2;grid-row:3;--rot:.2deg}
-  .b4 .f,.b6 .f{grid-column:3;grid-row:3;--rot:-.25deg}
+  .b4 .b,.b6 .b{grid-column:1;grid-row:1 / span 3;align-self:center;--rot:-.15deg}
+  .b4 .a,.b6 .a{grid-column:2 / span 2;grid-row:1;--rot:.1deg}
+  .b4 .c,.b6 .c{grid-column:2;grid-row:2;--rot:-.08deg}
+  .b4 .d,.b6 .d{grid-column:3;grid-row:2;--rot:.12deg}
+  .b4 .e,.b6 .e{grid-column:2;grid-row:3;--rot:.08deg}
+  .b4 .f,.b6 .f{grid-column:3;grid-row:3;--rot:-.1deg}
 
-  .b9{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:12px 12px}
-  .b9 .a{grid-column:1 / span 2;grid-row:1;--rot:.25deg}
-  .b9 .b{grid-column:1;grid-row:2;--rot:-.2deg}
-  .b9 .c{grid-column:2;grid-row:2;--rot:.3deg}
-  .b9 .d{grid-column:1;grid-row:3;--rot:.2deg}
-  .b9 .e{grid-column:2;grid-row:3;--rot:-.25deg}
+  .b9{grid-template-columns:minmax(16rem,22rem) minmax(16rem,22rem);grid-template-rows:auto auto auto;gap:12px 14px}
+  .b9 .a{grid-column:1 / span 2;grid-row:1;--rot:.1deg}
+  .b9 .b{grid-column:1;grid-row:2;--rot:-.08deg}
+  .b9 .c{grid-column:2;grid-row:2;--rot:.12deg}
+  .b9 .d{grid-column:1;grid-row:3;--rot:.08deg}
+  .b9 .e{grid-column:2;grid-row:3;--rot:-.1deg}
 
   .b5{
-    grid-template-columns:auto 1fr 1fr 1fr;
+    grid-template-columns:auto repeat(3,minmax(12rem,15.5rem));
     grid-template-rows:auto auto;
-    gap:12px 12px
+    gap:12px 14px
   }
-  .b5 .b{grid-column:1;grid-row:1 / span 2;--rot:-.4deg}
-  .b5 .a{grid-column:2 / span 3;grid-row:1;--rot:.25deg}
-  .b5 .c{grid-column:2;grid-row:2;--rot:-.2deg}
-  .b5 .d{grid-column:3;grid-row:2;--rot:.3deg}
-  .b5 .e{grid-column:4;grid-row:2;--rot:-.25deg}
+  .b5 .b{grid-column:1;grid-row:1 / span 2;align-self:center;--rot:-.15deg}
+  .b5 .a{grid-column:2 / span 3;grid-row:1;--rot:.1deg}
+  .b5 .c{grid-column:2;grid-row:2;--rot:-.08deg}
+  .b5 .d{grid-column:3;grid-row:2;--rot:.12deg}
+  .b5 .e{grid-column:4;grid-row:2;--rot:-.1deg}
 
-  .b7{grid-template-columns:auto 1.2fr 1.2fr;grid-template-rows:auto auto;gap:12px 12px}
-  .b7 .a{grid-column:1;grid-row:1 / span 2;--rot:-.35deg}
-  .b7 .b{grid-column:2 / span 2;grid-row:1;--rot:.25deg}
-  .b7 .c{grid-column:2;grid-row:2;--rot:-.2deg}
-  .b7 .d{grid-column:3;grid-row:2;--rot:.3deg}
+  .b7{grid-template-columns:auto minmax(16rem,22rem) minmax(16rem,22rem);grid-template-rows:auto auto;gap:12px 14px}
+  .b7 .a{grid-column:1;grid-row:1 / span 2;align-self:center;--rot:-.12deg}
+  .b7 .b{grid-column:2 / span 2;grid-row:1;--rot:.1deg}
+  .b7 .c{grid-column:2;grid-row:2;--rot:-.08deg}
+  .b7 .d{grid-column:3;grid-row:2;--rot:.12deg}
 
-  /* Soft skills: cabecera + 6 frags */
   .b8{
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(3,minmax(14rem,17.5rem));
     grid-template-rows:auto auto auto;
-    gap:12px 12px
+    gap:12px 14px
   }
-  .b8 .a{grid-column:1 / span 3;--rot:.2deg}
-  .b8 .b{--rot:-.25deg}
-  .b8 .c{--rot:.3deg}
-  .b8 .d{--rot:-.2deg}
-  .b8 .e{--rot:.25deg}
-  .b8 .f{--rot:-.3deg}
-  .b8 .g{--rot:.2deg}
+  .b8 .a{grid-column:1 / span 3;--rot:.08deg}
+  .b8 .b{--rot:-.1deg}
+  .b8 .c{--rot:.12deg}
+  .b8 .d{--rot:-.08deg}
+  .b8 .e{--rot:.1deg}
+  .b8 .f{--rot:-.12deg}
+  .b8 .g{--rot:.08deg}
 
-  /* Skills técnicas: 3×2 */
-  .b10{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:12px 12px
-  }
-  .b10 .a{--rot:-.25deg}
-  .b10 .b{--rot:.3deg}
-  .b10 .c{--rot:-.2deg}
-  .b10 .d{--rot:.25deg}
-  .b10 .e{--rot:-.3deg}
-  .b10 .f{--rot:.2deg}
+  .b10{grid-template-columns:repeat(3,minmax(14rem,17.5rem));gap:12px 14px}
+  .b10 .a{--rot:-.1deg}
+  .b10 .b{--rot:.12deg}
+  .b10 .c{--rot:-.08deg}
+  .b10 .d{--rot:.1deg}
+  .b10 .e{--rot:-.12deg}
+  .b10 .f{--rot:.08deg}
 
-  .b11{grid-template-columns:minmax(0,1.3fr) auto auto;gap:16px 22px}
-  .b11 .a{grid-column:1;align-self:center;--rot:.25deg}
-  .b11 .b{grid-column:2;align-self:end;justify-self:end;--rot:-.3deg}
-  .b11 .c{grid-column:3;align-self:start;justify-self:end;margin-top:1.6rem;--rot:-.2deg}
+  .b11{grid-template-columns:minmax(16rem,24rem) auto auto;gap:12px 14px}
+  .b11 .a{grid-column:1;align-self:center;--rot:.1deg}
+  .b11 .b{grid-column:2;align-self:end;--rot:-.12deg}
+  .b11 .c{grid-column:3;align-self:center;--rot:.08deg}
 
-  .b12{grid-template-columns:1fr 1.15fr;gap:14px 16px;align-items:start}
-  .b12 .a{--rot:-.3deg}
-  .b12 .b{--rot:.25deg}
+  .b12{grid-template-columns:minmax(16rem,22rem) minmax(16rem,22rem);gap:14px 14px;align-items:start}
+  .b12 .a{--rot:-.1deg}
+  .b12 .b{--rot:.12deg}
   .bento>.tile{height:auto}
   .bento>.tile:not(:has(.face)){align-self:start}
 
