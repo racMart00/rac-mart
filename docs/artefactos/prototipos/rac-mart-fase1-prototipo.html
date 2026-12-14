@@ -189,8 +189,7 @@
     --tx:0px;--ty:0px;--rot:0deg;
     transform:translate3d(var(--tx),calc(var(--ty) + 8px),0) rotate(var(--rot))
   }
-  .beat.is-active .tile{animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards}
-  .beat.is-active .tile.is-placed{opacity:1 !important}
+  .beat.is-active .tile{animation:tileIn 1.15s cubic-bezier(.22,.8,.28,1) forwards;opacity:1 !important}
   .beat.is-active .tile.t1{animation-delay:.03s}
   .beat.is-active .tile.t2{animation-delay:.08s}
   .beat.is-active .tile.t3{animation-delay:.13s}
@@ -396,9 +395,9 @@
   html[data-era="2"] .beat.is-active .tile.glitch-out{animation:gOut2 .34s steps(5,end) forwards !important}
   html[data-era="2"] .beat.is-active .tile.glitch-in{animation:gIn2 .4s steps(5,end) forwards !important}
   html[data-era="2"] .beat.is-active .tile.era-glitch{animation:idle2 3.6s steps(1,end) infinite}
-  @keyframes gOut2{0%{opacity:1}20%{opacity:0}40%{opacity:1}60%{opacity:0}80%{opacity:.4}100%{opacity:0}}
-  @keyframes gIn2{0%{opacity:0}20%{opacity:1}40%{opacity:0}60%{opacity:1}100%{opacity:1}}
-  @keyframes idle2{0%,78%,100%{opacity:1}80%{opacity:.15}83%{opacity:1}86%{opacity:.2}89%{opacity:1}}
+  @keyframes gOut2{0%{filter:none}20%{filter:contrast(2)}40%{filter:none}60%{filter:contrast(1.8)}100%{filter:contrast(2)}}
+  @keyframes gIn2{0%{filter:contrast(2)}40%{filter:none}70%{filter:contrast(1.6)}100%{filter:none}}
+  @keyframes idle2{0%,78%,100%{filter:none}80%{filter:contrast(1.8)}83%{filter:none}86%{filter:contrast(1.5)}89%{filter:none}}
   html[data-era="3"] .beat.is-active .tile.glitch-out{animation-name:gOut3 !important}
   html[data-era="3"] .beat.is-active .tile.glitch-in{animation-name:gIn3 !important}
   html[data-era="3"] .beat.is-active .tile.era-glitch{animation:idle3 4.6s infinite}
