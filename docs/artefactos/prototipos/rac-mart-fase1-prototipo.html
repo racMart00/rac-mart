@@ -174,12 +174,6 @@
   }
   .stage{width:min(56rem,100%);position:relative}
 
-  .wm{
-    position:absolute;inset:auto 0 8px 0;text-align:center;pointer-events:none;z-index:2;
-    font:10px/1 "Outfit",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;
-    color:color-mix(in srgb,var(--muted) 55%,transparent)
-  }
-  .wm.prod{color:color-mix(in srgb,var(--accent) 45%,transparent)}
 
   .bento{display:grid;gap:10px;opacity:0;transform:translateY(20px) scale(.98);filter:blur(2px)}
   .beat.is-active .bento{animation:arrive .55s cubic-bezier(.2,.85,.25,1) forwards}
@@ -542,7 +536,6 @@
           <div class="tile c t3"><p class="when">HOY</p><p class="stat"><b>Codiva.dev</b>Project Manager</p></div>
           <div class="tile d t4"><p class="when">BASE</p><p class="stat"><b>Guyana</b>Anna Regina</p></div>
         </div>
-        <div class="wm">SOLO PROTOTIPO · no va a producción</div>
       </div>
     </section>
 
@@ -571,7 +564,6 @@
           <div class="tile d t4"><p class="when">MAIL</p><p class="org">racmart00@gmail.com</p></div>
           <div class="tile e t5"><p class="when">BASE</p><p class="org">Anna Regina</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-01</div>
       </div>
     </section>
 
@@ -595,7 +587,6 @@
           <div class="tile d t4"><p class="when">SIGUIENTE</p><p class="org">Puerta a Ciencias Informáticas</p></div>
           <div class="tile e t5"><p class="when">EDAD</p><p class="stat"><b>~15–18</b>preuni</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-05</div>
       </div>
     </section>
 
@@ -621,7 +612,6 @@
           <div class="tile d t4"><p class="when">EN</p><p class="stat"><b>B2</b>trabajo técnico</p></div>
           <div class="tile e t5"><p class="when">EDAD</p><p class="stat"><b>~20–25</b>carrera</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-05</div>
       </div>
     </section>
 
@@ -647,7 +637,6 @@
           <div class="tile d t4"><p class="when">RITUAL</p><ul class="clean"><li>SCRUM</li><li>GitLab CI</li><li>Code review</li></ul></div>
           <div class="tile e t5"><p class="when">FOCO</p><p class="org">Stats module</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-03</div>
       </div>
     </section>
 
@@ -680,7 +669,6 @@
             <p class="org">App en manos de usuarios</p>
           </div>
         </div>
-        <div class="wm prod">PRODUCTO · V-03</div>
       </div>
     </section>
 
@@ -707,7 +695,6 @@
           <div class="tile e t5"><p class="when">$$</p><p class="org">Multimoneda</p></div>
           <div class="tile f t6"><p class="when">IMPACTO</p><p class="org">Negocio digitalizado</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-03</div>
       </div>
     </section>
 
@@ -735,7 +722,6 @@
             <p class="body">Ingeniero con visión empresarial</p>
           </div>
         </div>
-        <div class="wm prod">PRODUCTO · V-01</div>
       </div>
     </section>
 
@@ -757,7 +743,6 @@
           <div class="tile c t3"><p class="when">PUENTE</p><ul class="clean"><li>Negocio</li><li>Diseño</li><li>Ingeniería</li></ul></div>
           <div class="tile d t4"><p class="when">MÉTODO</p><p class="org">SCRUM con rituales útiles</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-02</div>
       </div>
     </section>
 
@@ -786,7 +771,6 @@
           <div class="tile c t3"><p class="when">MODO</p><p class="org">Ágil con gobierno</p></div>
           <div class="tile d t4"><p class="when">NORTE</p><p class="org">Fecha + calidad</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-03</div>
       </div>
     </section>
 
@@ -816,7 +800,6 @@
           <div class="tile c t3"><p class="when">OPS</p><p class="org">Docker · Tunnels · CI/CD</p></div>
           <div class="tile d t4"><p class="when">AUTO</p><p class="org">WhatsApp · email · flujos</p></div>
         </div>
-        <div class="wm prod">PRODUCTO · V-04</div>
       </div>
     </section>
 
@@ -839,7 +822,6 @@
           <div class="tile c t3"><p class="when">APORTE</p><p class="org">Producto + jugadores</p></div>
           <div class="tile d t4"><p class="when" style="color:var(--cyan)">NOTA</p><p class="org">Hobby · no CV core</p></div>
         </div>
-        <div class="wm">SOLO PROTOTIPO · hobby</div>
       </div>
     </section>
 
@@ -889,7 +871,6 @@
             <p class="org">El mensaje queda para responderte. No se publica.</p>
           </div>
         </div>
-        <div class="wm prod">PRODUCTO · contacto</div>
       </div>
     </section>
   </div>
@@ -1324,7 +1305,7 @@
         return;
       }
       hideAudioGate();
-      setMaster(musicEra >= 5 ? 0.37 : 0.3);
+      setMaster(musicEra >= 5 ? 0.148 : 0.12);
       applyBitFilter(musicEra);
       startMusicLoop();
       refreshMusicUi();
@@ -1357,7 +1338,7 @@
     }
     /* Ya está en Play: solo reajusta filtro/volumen al cambiar de era. */
     if (audioCtx && audioCtx.state === 'running') {
-      setMaster(era >= 5 ? 0.37 : 0.3);
+      setMaster(era >= 5 ? 0.148 : 0.12);
       startMusicLoop();
     }
     refreshMusicUi();

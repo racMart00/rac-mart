@@ -45,3 +45,5 @@ Actualizado: 2026-12-14.
 **0.5.1** — Staging uses `vercel deploy --prod --skip-domain` (prod CDN, no claim on rac-mart.com) + staging aliases only.
 
 **0.5.2** — Preload era faces (no CDN flash of previous avatar); Pendulum Road is user Play/Pausa only (Chrome blocks autoplay).
+
+**0.5.3** — Drop prototype/PRODUCTO side watermarks; soundtrack −60% (background level).
