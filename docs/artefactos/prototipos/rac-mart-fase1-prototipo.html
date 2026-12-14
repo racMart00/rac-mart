@@ -170,9 +170,14 @@
   .rail::-webkit-scrollbar{width:0}
   .beat{
     min-height:100dvh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
-    display:grid;place-items:center;padding:3.2rem 2.4rem 4.6rem 4rem;position:relative;overflow:hidden
+    display:grid;place-items:center;position:relative;overflow:hidden;
+    /* Hueco fijo para toast / medallas / HUD / dots — el bento vive en el centro */
+    padding:4.6rem 3.2rem 7.2rem 5.6rem
   }
-  .stage{width:min(56rem,100%);position:relative}
+  .stage{
+    width:min(58rem,100%);max-height:calc(100dvh - 12rem);
+    position:relative;display:grid;align-content:center
+  }
 
 
   .bento{display:grid;gap:10px;opacity:0;transform:translateY(20px) scale(.98);filter:blur(2px)}
@@ -192,6 +197,7 @@
   .beat.is-active .tile.t4{animation-delay:.18s}
   .beat.is-active .tile.t5{animation-delay:.23s}
   .beat.is-active .tile.t6{animation-delay:.28s}
+  .beat.is-active .tile.t7{animation-delay:.32s}
   @keyframes tileIn{to{opacity:1;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot))}}
   /* Movimiento de acomodo = rAF 60fps (sin salto CSS) */
   .tile.is-settling{
@@ -236,7 +242,7 @@
       0 0 0 1px rgba(255,42,109,.12),
       0 0 28px rgba(0,240,255,.1);
     overflow:visible;
-    transform:translate3d(var(--tx),calc(var(--ty) + 22px),0) rotate(var(--rot))
+    transform:translate3d(var(--tx),calc(var(--ty) + 10px),0) rotate(var(--rot))
   }
   html[data-era="5"] .beat.is-active .tile{
     animation-duration:1.45s;
@@ -273,6 +279,12 @@
   ul.clean li{margin:.35rem 0;padding-left:.7rem;border-left:2px solid var(--accent);font-size:.86rem;line-height:1.35}
   ul.clean li b{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.04em;color:var(--accent);margin-bottom:.15rem}
   .tile .body.long{font-size:.86rem;line-height:1.4}
+  .tile.frag p.when{margin:0}
+  .tile.frag .body,.tile.frag p.body{margin:.35rem 0 0;font-size:.82rem;line-height:1.35}
+  .tile.frag h3,.tile.frag .fh{
+    margin:.2rem 0 0;font-family:var(--display);font-size:.78rem;letter-spacing:.03em;
+    color:var(--accent);line-height:1.25
+  }
   .tag{display:inline-block;margin-top:.55rem;padding:3px 7px;border:1px solid var(--accent);color:var(--accent);font-family:var(--display);font-size:.6rem;letter-spacing:.05em}
   .channels{display:grid;gap:8px;margin-top:.55rem}
   .channels a{
@@ -352,103 +364,111 @@
   html[data-era="5"] .glitch::before{color:var(--cyan);clip-path:inset(0 0 55% 0);transform:translate(-2px,-1px);opacity:.75}
   html[data-era="5"] .glitch::after{color:var(--mag);clip-path:inset(45% 0 0 0);transform:translate(2px,1px);opacity:.65}
 
-  /* Bentos caóticos: gaps random + offsets, lectura por jerarquía tipográfica */
-  .bento{align-items:start}
-  .b0{grid-template-columns:1fr 1fr 1.05fr;grid-template-rows:auto auto;gap:16px 18px}
-  .b0 .a{grid-column:1 / span 2;grid-row:1;--tx:-8px;--ty:4px;--rot:-.6deg}
-  .b0 .b{grid-column:3;grid-row:1;justify-self:end;--tx:0px;--ty:-6px;--rot:.7deg}
-  .b0 .c{grid-column:1;grid-row:2;--tx:10px;--ty:8px;--rot:-.4deg}
-  .b0 .d{grid-column:2;grid-row:2;--tx:4px;--ty:14px;--rot:.4deg}
+  /* Bentos centrados: offsets suaves; un hecho por tarjeta (frag) */
+  .bento{align-items:stretch;align-content:center;justify-content:center}
+  .bento .face-wrap{max-width:11.5rem}
 
-  .b1{grid-template-columns:.9fr 1.35fr .85fr;grid-template-rows:auto auto;gap:18px 8px}
-  .b1 .a{grid-column:1;grid-row:1 / span 2;--tx:8px;--ty:-12px;--rot:1.4deg}
-  .b1 .b{grid-column:2;grid-row:1;--tx:-14px;--ty:10px;--rot:-.7deg}
-  .b1 .c{grid-column:3;grid-row:1 / span 2;--tx:18px;--ty:4px;--rot:2.2deg}
-  .b1 .d{grid-column:2;grid-row:2;--tx:6px;--ty:12px;--rot:-.4deg}
+  .b0{grid-template-columns:1.45fr .85fr .85fr;grid-template-rows:auto auto;gap:14px 14px}
+  .b0 .a{grid-column:1;grid-row:1 / span 2;--rot:-.35deg}
+  .b0 .b{grid-column:2 / span 2;grid-row:1;justify-self:end;--rot:.4deg}
+  .b0 .c{grid-column:2;grid-row:2;--rot:-.25deg}
+  .b0 .d{grid-column:3;grid-row:2;--rot:.3deg}
 
-  .b2{grid-template-columns:1.4fr .7fr 1fr;gap:4px 26px}
-  .b2 .a{grid-column:1 / span 2;grid-row:1 / span 2;--tx:-16px;--ty:8px;--rot:-1.5deg}
-  .b2 .b{grid-column:3;--tx:20px;--ty:-14px;--rot:2deg}
-  .b2 .c{grid-column:3;--tx:8px;--ty:24px;--rot:-.4deg}
-  .b2 .d{grid-column:1;--tx:14px;--ty:6px;--rot:1deg}
-  .b2 .e{grid-column:2 / span 2;--tx:-8px;--ty:16px;--rot:-2.1deg}
+  .b1{grid-template-columns:auto 1.2fr .9fr;grid-template-rows:auto auto;gap:14px 14px}
+  .b1 .a{grid-column:1;grid-row:1 / span 2;--rot:.5deg}
+  .b1 .b{grid-column:2;grid-row:1;--rot:-.3deg}
+  .b1 .c{grid-column:3;grid-row:1 / span 2;--rot:.35deg}
+  .b1 .d{grid-column:2;grid-row:2;--rot:-.2deg}
 
-  .b3{grid-template-columns:.85fr 1.5fr .8fr;gap:20px 10px}
-  .b3 .a{grid-column:2;grid-row:1 / span 2;--tx:12px;--ty:-10px;--rot:.9deg}
-  .b3 .b{grid-column:1;grid-row:1 / span 3;--tx:-18px;--ty:20px;--rot:-1.8deg}
-  .b3 .c{grid-column:3;--tx:16px;--ty:2px;--rot:2.4deg}
-  .b3 .d{grid-column:3;--tx:4px;--ty:26px;--rot:-1deg}
-  .b3 .e{grid-column:2;--tx:-6px;--ty:12px;--rot:.3deg}
+  .b2{grid-template-columns:1.5fr .85fr .85fr;gap:14px 14px}
+  .b2 .a{grid-column:1;grid-row:1 / span 2;--rot:-.4deg}
+  .b2 .b{grid-column:2;--rot:.35deg}
+  .b2 .c{grid-column:3;--rot:-.25deg}
 
-  .b4{grid-template-columns:1.15fr .9fr .8fr;gap:18px 16px}
-  .b4 .a{grid-column:1 / span 2;grid-row:1;--tx:0px;--ty:0px;--rot:-.25deg}
-  .b4 .b{grid-column:3;grid-row:1;justify-self:end;--tx:0px;--ty:4px;--rot:.3deg}
-  .b4 .c{grid-column:1;grid-row:2;--tx:6px;--ty:0px;--rot:-.2deg}
-  .b4 .e{grid-column:2;grid-row:2;--tx:0px;--ty:6px;--rot:.15deg}
-  .b4 .d{grid-column:3;grid-row:2;--tx:-10px;--ty:2px;--rot:.25deg}
+  .b3{grid-template-columns:auto 1.35fr .7fr .7fr;gap:14px 12px}
+  .b3 .b{grid-column:1;grid-row:1 / span 2;--rot:-.45deg}
+  .b3 .a{grid-column:2;grid-row:1 / span 2;--rot:.3deg}
+  .b3 .c{grid-column:3;--rot:.4deg}
+  .b3 .d{grid-column:4;--rot:-.3deg}
+  .b3 .e{grid-column:3 / span 2;--rot:.2deg}
 
-  .b5{grid-template-columns:.8fr 1.55fr .95fr;gap:24px 6px}
-  .b5 .a{grid-column:2;--tx:10px;--ty:-8px;--rot:-1.2deg}
-  .b5 .b{grid-column:1;grid-row:1 / span 2;--tx:-14px;--ty:18px;--rot:1.5deg}
-  .b5 .c{grid-column:3;--tx:22px;--ty:6px;--rot:-2.3deg}
-  .b5 .d{grid-column:2 / span 2;--tx:-8px;--ty:14px;--rot:.6deg}
+  /* Roles: cara + título + un bullet por frag */
+  .b4,.b6{
+    grid-template-columns:auto 1fr 1fr;
+    grid-template-rows:auto auto auto;
+    gap:12px 12px
+  }
+  .b4 .b,.b6 .b{grid-column:1;grid-row:1 / span 2;align-self:start;--rot:-.35deg}
+  .b4 .a,.b6 .a{grid-column:2 / span 2;grid-row:1;align-self:center;--rot:.25deg}
+  .b4 .c,.b6 .c{grid-column:2;grid-row:2;--rot:-.2deg}
+  .b4 .d,.b6 .d{grid-column:3;grid-row:2;--rot:.3deg}
+  .b4 .e,.b6 .e{grid-column:2;grid-row:3;--rot:.2deg}
+  .b4 .f,.b6 .f{grid-column:3;grid-row:3;--rot:-.25deg}
 
-  /* Odoo: 2 filas. La 3.ª fila caía bajo el beat (overflow hidden). */
-  .b6{
-    grid-template-columns:minmax(10.5rem,15rem) minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr);
+  .b9{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:12px 12px}
+  .b9 .a{grid-column:1 / span 2;grid-row:1;--rot:.25deg}
+  .b9 .b{grid-column:1;grid-row:2;--rot:-.2deg}
+  .b9 .c{grid-column:2;grid-row:2;--rot:.3deg}
+  .b9 .d{grid-column:1;grid-row:3;--rot:.2deg}
+  .b9 .e{grid-column:2;grid-row:3;--rot:-.25deg}
+
+  .b5{
+    grid-template-columns:auto 1fr 1fr 1fr;
     grid-template-rows:auto auto;
-    gap:16px 16px;
-    align-items:start
+    gap:12px 12px
   }
-  .b6 .b{grid-column:1;grid-row:1;justify-self:center;align-self:start;--tx:0px;--ty:0px;--rot:-.25deg}
-  .b6 .a{grid-column:2 / span 3;grid-row:1;align-self:center;--tx:0px;--ty:0px;--rot:.15deg}
-  .b6 .e{grid-column:1;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:-.1deg}
-  .b6 .d{grid-column:2;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:.12deg}
-  .b6 .c{grid-column:3;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:.08deg}
-  .b6 .f{grid-column:4;grid-row:2;align-self:start;--tx:0px;--ty:0px;--rot:-.08deg}
+  .b5 .b{grid-column:1;grid-row:1 / span 2;--rot:-.4deg}
+  .b5 .a{grid-column:2 / span 3;grid-row:1;--rot:.25deg}
+  .b5 .c{grid-column:2;grid-row:2;--rot:-.2deg}
+  .b5 .d{grid-column:3;grid-row:2;--rot:.3deg}
+  .b5 .e{grid-column:4;grid-row:2;--rot:-.25deg}
 
-  .b7{grid-template-columns:1fr 1.45fr;gap:14px 28px}
-  .b7 .a{grid-column:1;grid-row:1 / span 2;--tx:-16px;--ty:10px;--rot:-1.3deg}
-  .b7 .b{grid-column:2;--tx:14px;--ty:-14px;--rot:1deg}
-  .b7 .c{grid-column:2;justify-self:start;align-self:start;max-width:26rem;--tx:-20px;--ty:2px;--rot:-.2deg}
+  .b7{grid-template-columns:auto 1.2fr 1.2fr;grid-template-rows:auto auto;gap:12px 12px}
+  .b7 .a{grid-column:1;grid-row:1 / span 2;--rot:-.35deg}
+  .b7 .b{grid-column:2 / span 2;grid-row:1;--rot:.25deg}
+  .b7 .c{grid-column:2;grid-row:2;--rot:-.2deg}
+  .b7 .d{grid-column:3;grid-row:2;--rot:.3deg}
 
-  .b8{grid-template-columns:1.5fr .85fr 1fr;gap:10px 18px}
-  .b8 .a{grid-column:1;grid-row:1 / span 2;--tx:-8px;--ty:6px;--rot:-.9deg}
-  .b8 .b{grid-column:2;--tx:20px;--ty:-10px;--rot:2.1deg}
-  .b8 .c{grid-column:3;grid-row:1 / span 2;--tx:12px;--ty:16px;--rot:-1.4deg}
-  .b8 .d{grid-column:2;--tx:-4px;--ty:24px;--rot:.7deg}
-
-  .b9{grid-template-columns:1.2fr .9fr 1.15fr;gap:22px 7px}
-  .b9 .a{grid-column:1 / span 2;--tx:10px;--ty:-12px;--rot:1.2deg}
-  .b9 .b{grid-column:3;grid-row:1 / span 2;--tx:18px;--ty:8px;--rot:-1.7deg}
-  .b9 .c{grid-column:1;--tx:-12px;--ty:14px;--rot:.5deg}
-  .b9 .d{grid-column:2;--tx:6px;--ty:20px;--rot:-2.2deg}
-
-  .b10{grid-template-columns:1.3fr 1fr .8fr;gap:6px 24px}
-  .b10 .a{grid-column:1 / span 2;--tx:-14px;--ty:4px;--rot:-1deg}
-  .b10 .b{grid-column:3;grid-row:1 / span 2;--tx:16px;--ty:-8px;--rot:1.8deg}
-  .b10 .c{grid-column:1;--tx:8px;--ty:18px;--rot:-.6deg}
-  .b10 .d{grid-column:2;--tx:-6px;--ty:12px;--rot:2deg}
-
-  .b11{grid-template-columns:.9fr 1.4fr .85fr;gap:16px 12px}
-  .b11 .a{grid-column:2;grid-row:1 / span 2;--tx:12px;--ty:-6px;--rot:-1.1deg}
-  .b11 .b{grid-column:1;--tx:-16px;--ty:10px;--rot:1.6deg}
-  .b11 .c{grid-column:3;grid-row:1 / span 2;--tx:20px;--ty:14px;--rot:-2deg}
-  .b11 .d{grid-column:1;--tx:4px;--ty:22px;--rot:.8deg}
-
-  .b12{grid-template-columns:1.05fr 1.2fr;gap:8px 30px}
-  .b12 .a{grid-column:1;--tx:-10px;--ty:8px;--rot:-1.4deg}
-  .b12 .b{grid-column:2;grid-row:1 / span 2;--tx:14px;--ty:-10px;--rot:1deg}
-  .b12 .c{
-    grid-column:1;justify-self:start;width:max-content;max-width:calc(100% - 5.5rem);
-    margin-left:5.5rem;--tx:0px;--ty:0px;--rot:-.15deg
+  /* Soft skills: cabecera + 6 frags */
+  .b8{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:auto auto auto;
+    gap:12px 12px
   }
+  .b8 .a{grid-column:1 / span 3;--rot:.2deg}
+  .b8 .b{--rot:-.25deg}
+  .b8 .c{--rot:.3deg}
+  .b8 .d{--rot:-.2deg}
+  .b8 .e{--rot:.25deg}
+  .b8 .f{--rot:-.3deg}
+  .b8 .g{--rot:.2deg}
+
+  /* Skills técnicas: 3×2 */
+  .b10{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px 12px
+  }
+  .b10 .a{--rot:-.25deg}
+  .b10 .b{--rot:.3deg}
+  .b10 .c{--rot:-.2deg}
+  .b10 .d{--rot:.25deg}
+  .b10 .e{--rot:-.3deg}
+  .b10 .f{--rot:.2deg}
+
+  .b11{grid-template-columns:1fr 1.2fr 1fr;gap:12px 12px}
+  .b11 .b{--rot:-.3deg}
+  .b11 .a{--rot:.25deg}
+  .b11 .c{--rot:-.2deg}
+
+  .b12{grid-template-columns:1fr 1.15fr;gap:14px 16px;align-items:start}
+  .b12 .a{--rot:-.3deg}
+  .b12 .b{--rot:.25deg}
 
   @media(max-width:860px){
-    .beat{padding:3.6rem 1rem 5.8rem 3.2rem}
+    .beat{padding:3.8rem 1rem 6.4rem 3.4rem}
     .medal-rack{left:8px}
     .music-chip{left:8px;right:auto;max-width:calc(100vw - 5rem)}
-    [class^="b"]{grid-template-columns:1fr !important;gap:12px !important}
+    [class^="b"]{grid-template-columns:1fr !important;gap:10px !important}
     [class^="b"] > *{grid-column:1 !important;grid-row:auto !important;--tx:0px !important;--ty:0px !important;--rot:0deg !important}
   }
 </style>
@@ -620,7 +640,7 @@
       </div>
     </section>
 
-    <!-- 4 Intern · 4 bullets CV completos -->
+    <!-- 4 Intern · 4 frags (un bullet por tarjeta) -->
     <section class="beat" data-era="2" data-face="8bit" data-v="V-03" data-proto="0"
       data-tip-title="2023 · Practicante" data-tip="V-03 · Primer rol del CV."
       data-crumb="Experiencia / Practicante"
@@ -629,31 +649,35 @@
       data-extra="Extra: cuatro logros del CV en este rol.">
       <div class="stage">
         <div class="bento b4">
-          <div class="tile a t1">
+          <div class="tile b t1">
+            <div class="face-wrap"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · primer rol</p></div>
+          </div>
+          <div class="tile a t2">
             <p class="when">Sep. 2023 — sep. 2024</p>
             <h2 class="h">Practicante universitario</h2>
             <p class="org">UCI — La Habana, Cuba</p>
           </div>
-          <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · primer rol</p></div>
+          <div class="tile c frag t3">
+            <p class="fh">Desarrollo frontend</p>
+            <p class="body">Me especialicé en frontend, creando un módulo de estadísticas para una aplicación de gestión comercial.</p>
           </div>
-          <div class="tile c t3">
-            <ul class="clean">
-              <li><b>Desarrollo frontend</b>Me especialicé en frontend, creando un módulo de estadísticas para una aplicación de gestión comercial.</li>
-              <li><b>Tecnologías</b>Usé HTML, CSS, TypeScript y la librería Ant Design para el diseño y la funcionalidad.</li>
-            </ul>
+          <div class="tile d frag t4">
+            <p class="fh">Tecnologías</p>
+            <p class="body">Usé HTML, CSS, TypeScript y la librería Ant Design para el diseño y la funcionalidad.</p>
           </div>
-          <div class="tile d t4">
-            <ul class="clean">
-              <li><b>Herramientas de colaboración</b>Utilicé Git y GitLab para el control de versiones y CI/CD, asegurando un flujo de trabajo eficiente.</li>
-              <li><b>Metodología ágil</b>Trabajé con la metodología SCRUM para gestionar el proyecto, lo que me ayudó a entregar una solución de valor para el negocio.</li>
-            </ul>
+          <div class="tile e frag t5">
+            <p class="fh">Herramientas de colaboración</p>
+            <p class="body">Utilicé Git y GitLab para el control de versiones y CI/CD, asegurando un flujo de trabajo eficiente.</p>
+          </div>
+          <div class="tile f frag t6">
+            <p class="fh">Metodología ágil</p>
+            <p class="body">Trabajé con la metodología SCRUM para gestionar el proyecto, lo que me ayudó a entregar una solución de valor para el negocio.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 SWE · 3 bullets CV completos -->
+    <!-- 5 SWE · 3 frags -->
     <section class="beat" data-era="3" data-face="16bit" data-v="V-03" data-proto="0"
       data-tip-title="2024 · Ingeniero" data-tip="V-03 · Flutter wallet (CV)."
       data-crumb="Experiencia / Ingeniero"
@@ -662,26 +686,31 @@
       data-extra="Extra: tres logros del CV en este rol.">
       <div class="stage">
         <div class="bento b5">
-          <div class="tile a t1">
+          <div class="tile b t1">
+            <div class="face-wrap"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · mobile</p></div>
+          </div>
+          <div class="tile a t2">
             <p class="when">Sep. 2024 — ago. 2025</p>
             <h2 class="h">Ingeniero de software</h2>
             <p class="org">UCI — La Habana, Cuba</p>
           </div>
-          <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · mobile</p></div>
+          <div class="tile c frag t3">
+            <p class="fh">Desarrollo de aplicación móvil</p>
+            <p class="body">Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc.</p>
           </div>
-          <div class="tile c t3">
-            <ul class="clean">
-              <li><b>Desarrollo de aplicación móvil</b>Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc.</li>
-              <li><b>Automatización de desarrollo</b>Configuración de GitLab CI/CD para optimizar la integración y despliegue de software, garantizando calidad y eficiencia.</li>
-              <li><b>Gestión de proyectos</b>Colaboración efectiva en un entorno SCRUM para cumplir los hitos del proyecto y mejorar el trabajo en equipo.</li>
-            </ul>
+          <div class="tile d frag t4">
+            <p class="fh">Automatización de desarrollo</p>
+            <p class="body">Configuración de GitLab CI/CD para optimizar la integración y despliegue de software, garantizando calidad y eficiencia.</p>
+          </div>
+          <div class="tile e frag t5">
+            <p class="fh">Gestión de proyectos</p>
+            <p class="body">Colaboración efectiva en un entorno SCRUM para cumplir los hitos del proyecto y mejorar el trabajo en equipo.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6 Odoo · 4 bullets CV completos -->
+    <!-- 6 Odoo · 4 frags -->
     <section class="beat" data-era="4" data-face="soft3d" data-v="V-03" data-proto="0"
       data-tip-title="2025 · Odoo Lead" data-tip="V-03 · ERP del CV."
       data-crumb="Experiencia / Odoo"
@@ -690,25 +719,29 @@
       data-extra="Extra: cuatro logros del CV en este rol.">
       <div class="stage">
         <div class="bento b6">
-          <div class="tile a t1">
+          <div class="tile b t1">
+            <div class="face-wrap"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ERP</p></div>
+          </div>
+          <div class="tile a t2">
             <p class="when">Ago. 2025 — ago. 2026</p>
             <h2 class="h">Líder de implementación Odoo y soluciones digitales</h2>
             <p class="org">UCI — La Habana, Cuba</p>
           </div>
-          <div class="tile b t2">
-            <div class="face-wrap"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ERP</p></div>
+          <div class="tile c frag t3">
+            <p class="fh">Arquitectura de procesos y automatización</p>
+            <p class="body">Transformación de flujos de negocio manuales en ecosistemas digitales integrados (POS, Inventario, CRM y Contabilidad), optimizando la operatividad bajo los últimos estándares de eficiencia del ecosistema.</p>
           </div>
-          <div class="tile c t3">
-            <ul class="clean">
-              <li><b>Arquitectura de procesos y automatización</b>Transformación de flujos de negocio manuales en ecosistemas digitales integrados (POS, Inventario, CRM y Contabilidad), optimizando la operatividad bajo los últimos estándares de eficiencia del ecosistema.</li>
-              <li><b>Gestión de infraestructura y cloud</b>Implementación de despliegues en Odoo Online y Odoo.sh, además de configuraciones On-premise escalables mediante Docker y Cloudflare Tunnels para garantizar seguridad y alta disponibilidad.</li>
-            </ul>
+          <div class="tile d frag t4">
+            <p class="fh">Gestión de infraestructura y cloud</p>
+            <p class="body">Implementación de despliegues en Odoo Online y Odoo.sh, además de configuraciones On-premise escalables mediante Docker y Cloudflare Tunnels para garantizar seguridad y alta disponibilidad.</p>
           </div>
-          <div class="tile d t4">
-            <ul class="clean">
-              <li><b>Ingeniería financiera avanzada</b>Configuración técnica de sistemas multimoneda complejos y motores de precios dinámicos, facilitando el seguimiento de rentabilidad y flujos de caja en tiempo real mediante tableros de control.</li>
-              <li><b>Estrategia digital y adopción</b>Despliegue de flujos de Marketing Automation (WhatsApp nativo y Email) y capacitación técnica de equipos para asegurar la integridad de los datos y el máximo retorno de inversión del sistema.</li>
-            </ul>
+          <div class="tile e frag t5">
+            <p class="fh">Ingeniería financiera avanzada</p>
+            <p class="body">Configuración técnica de sistemas multimoneda complejos y motores de precios dinámicos, facilitando el seguimiento de rentabilidad y flujos de caja en tiempo real mediante tableros de control.</p>
+          </div>
+          <div class="tile f frag t6">
+            <p class="fh">Estrategia digital y adopción</p>
+            <p class="body">Despliegue de flujos de Marketing Automation (WhatsApp nativo y Email) y capacitación técnica de equipos para asegurar la integridad de los datos y el máximo retorno de inversión del sistema.</p>
           </div>
         </div>
       </div>
@@ -730,13 +763,20 @@
             <p class="when">Ago. 2026 — hoy</p>
             <h2 class="h glitch" data-text="Project Manager">Project Manager</h2>
             <p class="org">Codiva.dev — Polanco, México · remoto</p>
-            <p class="body long">Ingeniero en Ciencias Informáticas y Project Manager con visión empresarial. Lidero iniciativas de producto y tecnología desde discovery hasta release—alineando stakeholders, gobernando la entrega Ágil y protegiendo el ROI y los plazos. Conecto negocio, diseño e ingeniería para que los equipos entreguen resultados que importan, con experiencia práctica en soluciones digitales (incluyendo Odoo y Flutter).</p>
+          </div>
+          <div class="tile c frag t3 calm">
+            <p class="fh">Bio</p>
+            <p class="body">Ingeniero en Ciencias Informáticas y Project Manager con visión empresarial. Lidero iniciativas de producto y tecnología desde discovery hasta release—alineando stakeholders, gobernando la entrega Ágil y protegiendo el ROI y los plazos.</p>
+          </div>
+          <div class="tile d frag t4 calm">
+            <p class="fh">Enfoque</p>
+            <p class="body">Conecto negocio, diseño e ingeniería para que los equipos entreguen resultados que importan, con experiencia práctica en soluciones digitales (incluyendo Odoo y Flutter).</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8 Perfil · soft skills CV completas -->
+    <!-- 8 Perfil · 6 soft skills = 6 frags -->
     <section class="beat" data-era="5" data-face="real" data-v="V-02" data-proto="0"
       data-tip-title="Perfil" data-tip="V-02 · Soft skills del CV."
       data-crumb="Presente / Perfil"
@@ -749,25 +789,35 @@
             <p class="when">FORMA DE TRABAJO</p>
             <h2 class="h">Soft skills</h2>
           </div>
-          <div class="tile b t2">
-            <ul class="clean">
-              <li><b>Consultoría funcional</b>Traducción de necesidades de negocio a soluciones técnicas.</li>
-              <li><b>Gestión del cambio</b>Acompañamiento y capacitación de equipos en la adopción de software.</li>
-              <li><b>Pensamiento analítico</b>Diagnóstico y eliminación de cuellos de botella operativos.</li>
-            </ul>
+          <div class="tile b frag t2">
+            <p class="fh">Consultoría funcional</p>
+            <p class="body">Traducción de necesidades de negocio a soluciones técnicas.</p>
           </div>
-          <div class="tile c t3">
-            <ul class="clean">
-              <li><b>Comunicación interpersonal</b>Capacidad de diálogo con perfiles técnicos y gerenciales.</li>
-              <li><b>Planificación estratégica</b>Enfoque en el retorno de inversión (ROI) del proyecto.</li>
-              <li><b>Autodidacta</b>Capacidad de dominio rápido de nuevas tecnologías y normativas.</li>
-            </ul>
+          <div class="tile c frag t3">
+            <p class="fh">Gestión del cambio</p>
+            <p class="body">Acompañamiento y capacitación de equipos en la adopción de software.</p>
+          </div>
+          <div class="tile d frag t4">
+            <p class="fh">Pensamiento analítico</p>
+            <p class="body">Diagnóstico y eliminación de cuellos de botella operativos.</p>
+          </div>
+          <div class="tile e frag t5">
+            <p class="fh">Comunicación interpersonal</p>
+            <p class="body">Capacidad de diálogo con perfiles técnicos y gerenciales.</p>
+          </div>
+          <div class="tile f frag t6">
+            <p class="fh">Planificación estratégica</p>
+            <p class="body">Enfoque en el retorno de inversión (ROI) del proyecto.</p>
+          </div>
+          <div class="tile g frag t7">
+            <p class="fh">Autodidacta</p>
+            <p class="body">Capacidad de dominio rápido de nuevas tecnologías y normativas.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 9 Gigs · 4 bullets Codiva PM completos -->
+    <!-- 9 Gigs · 4 frags PM -->
     <section class="beat" data-era="5" data-face="real" data-v="V-03" data-proto="0"
       data-tip-title="PM gigs" data-tip="V-03 · Bullets del rol PM."
       data-crumb="Presente / Gigs PM"
@@ -780,23 +830,27 @@
             <p class="when">CODIVA · PROJECT MANAGER</p>
             <h2 class="h">Responsabilidades</h2>
           </div>
-          <div class="tile b t2">
-            <ul class="clean">
-              <li><b>Planificación y ejecución de entregas</b>Coordinación de alcance, hitos y dependencias para llevar iniciativas de producto y tecnología desde discovery hasta release, con seguimiento continuo del progreso.</li>
-              <li><b>Alineación con stakeholders</b>Interlocución entre negocio, diseño y desarrollo; priorización de backlog y comunicación clara de riesgos, avances y decisiones.</li>
-            </ul>
+          <div class="tile b frag t2">
+            <p class="fh">Planificación y ejecución de entregas</p>
+            <p class="body">Coordinación de alcance, hitos y dependencias para llevar iniciativas de producto y tecnología desde discovery hasta release, con seguimiento continuo del progreso.</p>
           </div>
-          <div class="tile c t3">
-            <ul class="clean">
-              <li><b>Gobierno ágil</b>Facilitación de rituales SCRUM (planning, dailies, reviews, retros) y mejora del flujo de trabajo para cumplir plazos sin sacrificar calidad.</li>
-              <li><b>Control de alcance y riesgos</b>Gestión de cambios, impedimentos y trade-offs técnicos/comerciales para proteger el ROI del proyecto y la fecha de entrega.</li>
-            </ul>
+          <div class="tile c frag t3">
+            <p class="fh">Alineación con stakeholders</p>
+            <p class="body">Interlocución entre negocio, diseño y desarrollo; priorización de backlog y comunicación clara de riesgos, avances y decisiones.</p>
+          </div>
+          <div class="tile d frag t4">
+            <p class="fh">Gobierno ágil</p>
+            <p class="body">Facilitación de rituales SCRUM (planning, dailies, reviews, retros) y mejora del flujo de trabajo para cumplir plazos sin sacrificar calidad.</p>
+          </div>
+          <div class="tile e frag t5">
+            <p class="fh">Control de alcance y riesgos</p>
+            <p class="body">Gestión de cambios, impedimentos y trade-offs técnicos/comerciales para proteger el ROI del proyecto y la fecha de entrega.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 10 Skills · técnicos CV completos -->
+    <!-- 10 Skills · 6 grupos técnicos -->
     <section class="beat" data-era="5" data-face="real" data-v="V-04" data-proto="0"
       data-tip-title="Skills" data-tip="V-04 · Skills técnicas del CV."
       data-crumb="Presente / Skills"
@@ -805,25 +859,29 @@
       data-extra="Extra: grupos technical de cv-source.">
       <div class="stage">
         <div class="bento b10">
-          <div class="tile a t1">
+          <div class="tile a frag t1">
             <p class="when">ECOSISTEMA ODOO</p>
-            <p class="body long">Implantación ERP, Odoo.sh, Odoo Online, Configuración Multimoneda y Localización.</p>
+            <p class="body">Implantación ERP, Odoo.sh, Odoo Online, Configuración Multimoneda y Localización.</p>
           </div>
-          <div class="tile b t2">
+          <div class="tile b frag t2">
             <p class="when">DESARROLLO</p>
-            <p class="body long">Flutter &amp; Dart (Especialista), Python, React, HTML/CSS, JS &amp; TS.</p>
+            <p class="body">Flutter &amp; Dart (Especialista), Python, React, HTML/CSS, JS &amp; TS.</p>
           </div>
-          <div class="tile c t3">
+          <div class="tile c frag t3">
             <p class="when">INFRAESTRUCTURA</p>
-            <p class="body long">Docker, Cloudflare Tunnels (Acceso Seguro), WSL2, PostgreSQL.</p>
+            <p class="body">Docker, Cloudflare Tunnels (Acceso Seguro), WSL2, PostgreSQL.</p>
           </div>
-          <div class="tile d t4">
-            <p class="when">AUTOMATIZACIÓN · MÉTODO · HERRAMIENTAS</p>
-            <ul class="clean">
-              <li><b>Automatización</b>Marketing Automation (WhatsApp/Email), Workflows de Inventario y Ventas.</li>
-              <li><b>Metodologías</b>SCRUM.</li>
-              <li><b>Herramientas</b>Git/GitHub, GitLab CI/CD, Odoo Studio.</li>
-            </ul>
+          <div class="tile d frag t4">
+            <p class="when">AUTOMATIZACIÓN</p>
+            <p class="body">Marketing Automation (WhatsApp/Email), Workflows de Inventario y Ventas.</p>
+          </div>
+          <div class="tile e frag t5">
+            <p class="when">METODOLOGÍAS</p>
+            <p class="body">SCRUM.</p>
+          </div>
+          <div class="tile f frag t6">
+            <p class="when">HERRAMIENTAS</p>
+            <p class="body">Git/GitHub, GitLab CI/CD, Odoo Studio.</p>
           </div>
         </div>
       </div>
@@ -1435,9 +1493,9 @@
     };
   }
 
-  /* Tope: el acomodo no puede sacar la tarjeta de su sitio ni de la pantalla. */
+  /* Tope corto: el layout ya está centrado; el acomodo solo afina. */
   function limitDrift(it) {
-    const max = 22;
+    const max = 12;
     it.tx = Math.min(it.tx0 + max, Math.max(it.tx0 - max, it.tx));
     it.ty = Math.min(it.ty0 + max, Math.max(it.ty0 - max, it.ty));
   }
@@ -1548,12 +1606,11 @@
       nudgeOffChrome(start);
       separateTiles(start);
       const view = beatEl.getBoundingClientRect();
-      const pad = 14;
       const bounds = {
-        left: view.left + pad,
-        right: view.right - pad,
-        top: view.top + pad,
-        bottom: view.bottom - pad,
+        left: view.left + 72,
+        right: view.right - 36,
+        top: view.top + 64,
+        bottom: view.bottom - 132,
       };
       start.forEach((it) => {
         limitDrift(it);

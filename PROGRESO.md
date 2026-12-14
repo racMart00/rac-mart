@@ -51,3 +51,5 @@ Actualizado: 2026-12-14.
 **0.5.4** — Dedupe Evoland beat cards (location once on Identidad; unique tiles per vista).
 
 **0.5.5** — Evoland beats use full CV/LinkedIn copy from `cv-source` (no truncated bullets, no meta filler, no within-vista echo).
+
+**0.5.6** — Center Evoland bentos in the HUD safe area; one CV fact per tile (no mega-cards overlapping toast/breadcrumb).
