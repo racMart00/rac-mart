@@ -1,0 +1,14 @@
+---
+description: Tarjetas del recorrido Evoland. Léelo antes de mover un beat.
+alwaysApply: true
+---
+
+# Evoland · tarjetas
+
+Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.md` (C-13…C-18).
+
+- Un beat = un grupo centrado en el hueco libre (derecha de logros, arriba del breadcrumb).
+- Una tarjeta no tapa otra, ni el retrato, ni logros, ni música, ni breadcrumb.
+- El retrato va en su columna. El texto no se pone encima de la cara.
+- El glitch solo parpadea. No mueve la tarjeta y no la deja invisible.
+- Si no cabe, se compacta el grupo. No se manda una tarjeta a una esquina.
