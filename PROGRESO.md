@@ -1,6 +1,6 @@
 # Progreso
 
-Actualizado: 2026-12-14.
+Actualizado: 2026-12-15.
 
 | Pieza | Estado |
 |-------|--------|
@@ -75,3 +75,53 @@ Actualizado: 2026-12-14.
 **0.5.16** — Card type is 5px larger. Preuni sits lower as a two-column block. UCI facts share one row under the title, like the intern beat.
 
 **0.5.17** — Bonus is a closed block. Card grids shrink to the safe area. Tablet and phone stack the cards and let the beat grow so nothing sits off-screen.
+
+**0.5.18** — Evoland center recipe on all beats; Odoo frags show a short summary and expand on hover; boot chaos survives beat changes.
+
+**WIP · Practicante (.b4)** — Same 2×2 grid. Sizes use `dvh`/`dvw` + height media. `fitBeats` only shrinks and pins to the top while scaled.
+
+**WIP · Inicio (.b0) + L-6.9/L-6.10** — Title full width; avatar | HOY | DESDE one row. Avatar ~4.5°. Stretch OK if no overlap; fluid phone→4K.
+
+**Rules · L-6.7 / L-6.11 / L-6.12** — Gap with clamps + bounded chaos. Very wide: 3 columns (edges absorb width; center capped). Phone may change beat layout. C-19 music, C-20 nav-rail.
+
+**WIP · Inicio L-6.7/11** — `--gap-chaos` / `--chaos` at boot; `.bento` uses fluid `--center-max` (up to ~78–82rem); softer side pads; HOY/DESDE grow with `dvh`. Fixed duplicate `52rem` bento cap.
+
+**WIP · L-6.13** — Centrar H+V en la **columna central** (HUD ignorado); luego expandir. L-6.1/L-6.2/C-13/C-16 actualizados: el breadcrumb no define el centro; puede solapar el borde si no tapa texto.
+
+**WIP · Inicio .b0** — Hero: copy + avatar dentro de la misma tarjeta (avatar más grande, L-6.4). Abajo: HOY | DESDE.
+
+**WIP · L-6.14 / L-6.15** — Caos fino ±2–5px en tarjetas simétricas. Nav-rail: nombre de etapa siempre a la izquierda del punto (color por era); tip al hover. Anotado en C-14/C-20 + proceso “fijar → anotar”.
+
+**WIP · L-6.16** — Nav reposo: solo anterior/actual/siguiente. Hover/foco: todas + zoom 1.1; blur breadcrumb ~2.5px, resto ~0.55px (`html.nav-focus`).
+
+**WIP · L-6.17** — Cambio de etapa en nav: glitch-out en el activo que sale + glitch-in en el nuevo (punto + nombre).
+
+**WIP · L-6.18** — Logros: aparición con glitch-in; tip hover = título + resumen (`ach-label` + `body`), por encima de las tres columnas (overflow visible + z-index).
+
+**WIP · L-6.19 / C-21** — Toast de logro: transición actual + glitch-in al mostrar y glitch-out al ocultar.
+
+**WIP · L-6.20 / C-22** — Break room = Game craft (`data-break-room` + `data-bonus`). Coherencia: tip/toast/tile sin eco “paralelo al CV”; sin `data-extra` repetido; FOCO + CRAFT. Extra bonus música ≠ Break room.
+
+**WIP · C-16 / C-03** — HUD: quitado hint rueda/rewind. Locale = chip `.lang-switch` (Idioma · English / Language · Español).
+
+**WIP · C-16 / C-17 type** — Breadcrumb + logros ~+2.5px; crumb `clamp(.78rem,2.1vw,1rem)`; tip medalla 12px.
+
+**WIP · L-6.13/7/14 all beats** — Centrado + padding fluido + gap `--gap-chaos` en todos los `.bento`. Quitado `margin-top` de Preuni. Nudge/chaos JS en cada tile. Columnas de retrato fluidas. Hero `.b0` no se copia.
+
+**WIP · L-6.13 expand recipe** — `.b1`…`.b12` reconstruidos con la misma lógica de Inicio: stretch, `min-height`/`dvh`, tipo fluido, cortes 640/700/900. Sin clonar hero copy\|avatar.
+
+**WIP · Inicio recipe full** — Avatar en `.beat-hero` (no columna). Escala de **tamaño** tipográfico única; familia por era. Caos boot = fuerza Inicio en todos los beats. L-6.4 / C-15 actualizados.
+
+**WIP · --display-scale** — Tamaño óptico por era (era 2 Press Start `.58`, era 5 Orbitron `.86`) en roles `--display` + HUD crumb; cuerpo sin factor. Evita desborde.
+
+**WIP · wrap + music width** — Centro más estrecho (era 2 aún más); títulos con más line-height/wrap. Music-chip más ancho (~3 líneas).
+
+**WIP · frag 3 líneas** — Frags ~22rem + sin word-break en títulos Press Start; centro era 2 ~52rem.
+
+**WIP · L-6.2 revert** — Deshecho bleed/overlay bajo Logros. Centro otra vez `clamp` + pads; `overflow:hidden`. L-6.2/L-6.11 y evoland-layout restaurados.
+
+**WIP · roles 1 fila** — `.b4`/`.b6`: hero + 4 frags en una fila (2 filas total). `--center-max` más ancho (sigue dentro de pads). Teléfono: 2×2.
+
+**WIP · L-6.21 / C-23** — Solo Odoo: `.sum` coherente + expand hover con transición al `.body`. Tip flotante fuera.
+
+**WIP · L-6.14b** — `applyBeat` ya no borra `--tx`/`--ty`/`--rot`; el caos de boot sobrevive al navegar.

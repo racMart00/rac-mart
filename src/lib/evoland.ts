@@ -151,11 +151,13 @@ export function buildEvolandHtml(opts: {
     contactFormHtml(opts.locale, opts.form, opts.note),
   );
 
-  // Language switch in the HUD
-  const langLink = `<p class="hint" style="margin-top:8px"><a href="${escapeAttr(opts.otherLangHref)}" style="color:var(--accent);text-decoration:none">${escapeHtml(opts.otherLangLabel)}</a></p>`;
+  // Language switch chip in the HUD (C-16) — not a scroll/UI hint
+  const langPrefix = opts.locale === "en" ? "Language" : "Idioma";
+  const langHreflang = opts.locale === "en" ? "es" : "en";
+  const langSwitch = `<a class="lang-switch" href="${escapeAttr(opts.otherLangHref)}" hreflang="${langHreflang}" lang="${langHreflang}">${escapeHtml(langPrefix)} · ${escapeHtml(opts.otherLangLabel)}</a>`;
   html = html.replace(
-    /(<p class="hint">[\s\S]*?<\/p>)/,
-    `$1\n    ${langLink}`,
+    /<a class="lang-switch"[^>]*>[\s\S]*?<\/a>/,
+    langSwitch,
   );
 
   // Production theme-color for cyber first paint

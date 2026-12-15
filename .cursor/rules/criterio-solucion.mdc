@@ -9,4 +9,6 @@ Mide en panel o PROGRESO. Parte el pedido grande. Elige una solución y aplícal
 
 No abras menús. Pregunta solo si dos lecturas cambian el resultado.
 
+Si el humano fija un detalle de layout/UI (recorrido Evoland u otro C-*), anótalo en L-*/C-* (y `evoland-layout` si aplica) en el mismo turno. Eso queda vigente: no lo deshagas en el siguiente cambio.
+
 Dev server y browser: `pedir-humano`.

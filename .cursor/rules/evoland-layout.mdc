@@ -5,13 +5,32 @@ alwaysApply: true
 
 # Evoland · tarjetas
 
-Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.md` (C-13…C-18).
+Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.md` (C-13…C-22).
 
-- Un beat = un grupo centrado en el hueco libre (derecha de logros, arriba del breadcrumb).
-- Una tarjeta no tapa otra, ni el retrato, ni logros, ni música, ni breadcrumb.
-- El retrato va en su columna. El texto no se pone encima de la cara.
+- Tres columnas: izquierda (logros + música), **centro** (beat ~4:3), derecha (nav + breadcrumb) (L-6.11).
+- Un beat = un grupo centrado H+V **solo en la columna central**. El HUD de los extremos no mueve ese centro (L-6.1).
+- **L-6.13 / L-6.4:** misma receta que Inicio en todos los beats: centrar → expandir; avatar **dentro** de la tarjeta principal (`.beat-hero`). Tamaño **óptico** unificado vía `--display-scale` (Press Start ~0.58); familia tipográfica sí cambia por era. Tarjetas ± caos OK.
+- **L-6.7 / L-6.14:** gap `--gap-chaos` + nudge/rotación con la **misma fuerza** que Inicio en cada beat.
+- Una tarjeta no tapa otra ni al retrato. El HUD puede solapar el borde del centro si no tapa texto legible (L-6.2).
+- Mientras no haya solape entre tarjetas, se puede estirar. Simetría con caos: tamaños distintos, rotación leve, gaps en rango; nada solo en un rincón (L-6.9).
+- **L-6.14:** filas simétricas → nudge ±2–5px (o recorte 1–5px en un borde). No deshacer para “alinear perfecto”.
+- **L-6.15 / C-20:** nav-rail con **nombre de etapa siempre** a la izquierda del punto (color por era). Hover del punto = tip completo.
+- **L-6.16:** nav en reposo = solo anterior/actual/siguiente (centrado V, derecha). Hover/foco del nav = todas las etapas + zoom; blur breadcrumb ~10%, resto ~1–2%.
+- **L-6.17:** al cambiar de etapa, glitch-out en el activo que sale y glitch-in en el nuevo (punto + nombre). Recurso glitch del recorrido.
+- **L-6.18 / C-17:** medallas: glitch-in al aparecer; hover = título + resumen corto **encima** de las tres columnas (tip temporal).
+- **L-6.19 / C-21:** toast de logro: misma transición + glitch-in al entrar y glitch-out al salir.
+- **L-6.20 / C-22:** Break room = beat Game craft (`data-bonus` / `data-break-room`). Side-quest; toast `.bonus`. Una idea por canal de copy. No confundir con Extra bonus (música / Pendulum Road).
+- **L-6.21 / C-23:** solo Odoo (`.b6`): `.sum` coherente en reposo; hover/foco expande con transición al `.body` completo. Sin tip flotante.
+- **L-6.14b:** no borrar `--tx`/`--ty`/`--rot` al cambiar de beat (caos de boot se conserva).
+- **C-16:** HUD sin hint de rueda/rewind (no es copy de producto). Switch de idioma = chip `.lang-switch` visible (no tip muted).
+- El gap tiene **límites** (clamp). No tiene que ser parejo. Caos = factor random acotado al cargar. Si el ancho empujaría el gap de más, se deja de abrir hueco y se estira contenido (L-6.7).
+- El retrato va en su celda. El texto no se pone encima de la cara.
 - El glitch es visible en una tarjeta, una sola vez al entrar. Luego la tarjeta queda quieta para leerse. No cambia de celda y no se esconde.
-- El grupo ocupa el centro. El gap entre tarjetas es corto y parejo. Los tamaños cambian; el hueco no.
+- El grupo ocupa el centro. Los tamaños cambian; el hueco del gap está acotado.
+- Fluido de teléfono a 4K. CSS crece/compacta; `fitBeats` solo encoge si aún se sale (L-6.10).
+- Pantalla **muy ancha**: los extremos absorben el ancho; el centro tiene tope y no se hincha (L-6.11).
+- **Teléfono**: el layout del beat sí puede cambiar; se conserva estética, sin solape de tarjetas, un beat = una pantalla (L-6.12).
 - Tras un cambio visual del recorrido, abre el proto en el navegador interno y mira el beat antes de darlo por cerrado.
-- Si no cabe, se compacta el grupo. No se manda una tarjeta a una esquina.
-- En tablet y teléfono el grupo se apila y el beat crece. El scroll queda entre logros y breadcrumb.
+- Si no cabe, se reduce el mismo grupo dentro del beat. No se manda una tarjeta a una esquina.
+- Una rueda, un swipe o una tecla mueven un solo beat. El beat mide una pantalla. No crece y no se recorre por dentro.
+- Si el humano fija layout/UI del recorrido, anótalo en L-*/C-* / esta rule **antes de cerrar**. No reviertas reglas ya anotadas.

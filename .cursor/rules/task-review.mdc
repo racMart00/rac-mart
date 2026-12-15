@@ -8,6 +8,7 @@ alwaysApply: true
 1. El resultado coincide con el pedido.
 2. Panel o PROGRESO quedaron medidos.
 3. No inventaste secciones, tablas ni reglas de contacto.
+3b. Si el humano fijó layout/UI del recorrido, quedó anotado en L-*/C-* / `evoland-layout` y no se revirtió una regla previa.
 4. No hay secretos en el diff.
 5. `temp/` de esta tarea está vacío.
 6. Si tocaste `src/`, corre `npm run build` cuando el cambio lo merezca.
