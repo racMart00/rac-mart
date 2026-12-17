@@ -1,6 +1,6 @@
 # Núcleo
 
-**rac-mart** es el sitio personal de Rafael A. Castillo Martínez en `https://rac-mart.com`. Experiencia **Evoland** (scroll por eras) en Astro: español en `/`, inglés en `/en/` (misma narrativa; meta/formulario localizados). Contacto via Supabase `contact_messages`. Fuente UI: `docs/artefactos/prototipos/rac-mart-fase1-prototipo.html` → `src/lib/evoland.ts`.
+**rac-mart** es el sitio personal de Rafael A. Castillo Martínez en `https://rac-mart.com`. Experiencia **Evoland** (scroll por eras) en Astro: español en `/`, inglés en `/en/` (misma narrativa; meta/formulario localizados). Contacto via Supabase `contact_messages`. Capa responsiva 0.6.0 (CSS al final del prototipo; regla `.cursor/rules/evoland-layout.mdc`). Fuente UI: `docs/artefactos/prototipos/rac-mart-fase1-prototipo.html` → `src/lib/evoland.ts`.
 
 **Fase 1** = sitio bilingüe + contacto + deploy Vercel. `staging` = preview tipo producción pero SEO-locked (`noindex`, sin sitemap; `deploy-staging.yml` → `rac-mart-staging.vercel.app` / `staging.rac-mart.com`); `main` = producción indexable (`deploy.yml` → `rac-mart.com`). Proceso Codiva in-repo montado (artefactos 1–7, rules, panel).
 

@@ -129,3 +129,5 @@ Actualizado: 2026-12-15.
 **WIP · L-6.14b** — `applyBeat` ya no borra `--tx`/`--ty`/`--rot`; el caos de boot sobrevive al navegar.
 
 **WIP · L-6.21 / C-23 bento** — Odoo: Arquitectura izq; infra bajo avatar (no cruza retrato/crumb). Practicante intacto.
+
+**0.6.0** — Capa responsiva Evoland (2026-12-17, desde el diseño de 13 beats × 8 resoluciones + Estados). Solo CSS al final del `<style>` del prototipo (`CAPA RESPONSIVA 0.6.0`): escala `--ui` (≥1500×880 → 1.2, ≥2200×1250 → 1.55, ≥3000×1900 → 2.2), caps de centro 860/1400/1700/2400 (560 tablet, 322 móvil), rieles laterales reservados (medallas | HUD + nav), <1024px barra inferior (HUD) + puntos a la derecha, Ingeniero y Odoo con avatar alto a la derecha, chips `<ul class="fill">` en Ingeniero c, Odoo c y Skills e. El JS no se tocó. Pendiente: copy de beats en `/en/` sigue en español; chips Planning/Dailies/Reviews/Retros de Skills los inventó el diseño (confirmar si se quedan); L-6.21/C-23 en `docs/dev` (gitignored) deben actualizarse a mano (avatar de Practicante/Odoo alto a la derecha); beats 9–11 en móvil 390×844 aún reducen al mínimo (0.55) y rozan la barra inferior.
