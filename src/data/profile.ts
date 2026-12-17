@@ -191,7 +191,7 @@ const es: Copy = {
       bullets: [
         {
           title: "Desarrollo de aplicación móvil",
-          body: "Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc.",
+          body: "Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc. Stack alineado a Flutter & Dart (Especialista): UI, estado y entrega del flujo de pago en un solo producto móvil.",
         },
         {
           title: "Automatización de desarrollo",
@@ -408,11 +408,11 @@ const en: Copy = {
       bullets: [
         {
           title: "Mobile app development",
-          body: "Created a mobile wallet application and secure payment gateway using Flutter and the Bloc pattern.",
+          body: "Created a mobile wallet application and secure payment gateway using Flutter and the Bloc pattern. Stack aligned with Flutter & Dart (Specialist): UI, state, and delivery of the payment flow in one mobile product.",
         },
         {
           title: "Development automation",
-          body: "Configured GitLab CI/CD to optimize software integration and deployment.",
+          body: "Configured GitLab CI/CD to optimize software integration and deployment, ensuring quality and efficiency.",
         },
         {
           title: "Project management",

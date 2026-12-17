@@ -78,6 +78,8 @@ Actualizado: 2026-12-15.
 
 **0.5.18** — Evoland center recipe on all beats; Odoo frags show a short summary and expand on hover; boot chaos survives beat changes.
 
+**0.5.19** — Ingeniero bento (chip date, stacked left frags, tall right, body in cell); Odoo infra under avatar; CV copy sync.
+
 **WIP · Practicante (.b4)** — Same 2×2 grid. Sizes use `dvh`/`dvw` + height media. `fitBeats` only shrinks and pins to the top while scaled.
 
 **WIP · Inicio (.b0) + L-6.9/L-6.10** — Title full width; avatar | HOY | DESDE one row. Avatar ~4.5°. Stretch OK if no overlap; fluid phone→4K.
@@ -125,3 +127,5 @@ Actualizado: 2026-12-15.
 **WIP · L-6.21 / C-23** — Solo Odoo: `.sum` coherente + expand hover con transición al `.body`. Tip flotante fuera.
 
 **WIP · L-6.14b** — `applyBeat` ya no borra `--tx`/`--ty`/`--rot`; el caos de boot sobrevive al navegar.
+
+**WIP · L-6.21 / C-23 bento** — Odoo: Arquitectura izq; infra bajo avatar (no cruza retrato/crumb). Practicante intacto.

@@ -20,7 +20,7 @@ Fuente: `docs/dev/reglas-logicas.md` (L-6) y `docs/dev/componentes-compartidos.m
 - **L-6.18 / C-17:** medallas: glitch-in al aparecer; hover = título + resumen corto **encima** de las tres columnas (tip temporal).
 - **L-6.19 / C-21:** toast de logro: misma transición + glitch-in al entrar y glitch-out al salir.
 - **L-6.20 / C-22:** Break room = beat Game craft (`data-bonus` / `data-break-room`). Side-quest; toast `.bonus`. Una idea por canal de copy. No confundir con Extra bonus (música / Pendulum Road).
-- **L-6.21 / C-23:** solo Odoo (`.b6`): `.sum` coherente en reposo; hover/foco expande con transición al `.body` completo. Sin tip flotante.
+- **L-6.21 / C-23:** Practicante (`.b4`): título\|avatar; corto\|largo; `.sum` + pop. **Odoo (`.b6`):** Arquitectura izq; infra bajo avatar (no cruza retrato/crumb). **Ingeniero (`.b5`):** chip fecha; d\|e izq; avatar 2 filas; c alta estirada (wrap lejos del breadcrumb); copy CV; sin pop.
 - **L-6.14b:** no borrar `--tx`/`--ty`/`--rot` al cambiar de beat (caos de boot se conserva).
 - **C-16:** HUD sin hint de rueda/rewind (no es copy de producto). Switch de idioma = chip `.lang-switch` visible (no tip muted).
 - El gap tiene **límites** (clamp). No tiene que ser parejo. Caos = factor random acotado al cargar. Si el ancho empujaría el gap de más, se deja de abrir hueco y se estira contenido (L-6.7).

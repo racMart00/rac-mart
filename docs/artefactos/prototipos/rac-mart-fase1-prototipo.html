@@ -44,8 +44,16 @@
     --scan:rgba(242,227,7,.04);--display-scale:.86;
   }
 
-  body{background:var(--paper);color:var(--ink);font:17px/1.45 var(--text);overflow:hidden;
+  body{background:var(--paper);color:var(--ink);font:17px/1.45 var(--text);overflow:hidden;cursor:default;
     transition:background .5s ease,color .35s ease}
+  /* No I-beam on CV copy — text is not editable (hand only on Odoo zoom frags) */
+  .beat,.stage,.bento,.tile,.hud,.medal-rack,.music-chip,.toast-rail,.nav-rail,
+  .tile p,.tile h2,.tile .h,.tile .body,.tile .sum,.tile .fh,.tile .when,.tile .org,.tile .stat,
+  .tile .face-cap,.crumb,.meta,.era,.lbl,.mark{
+    cursor:default
+  }
+  a,button,.lang-switch,.dot,.dot-wrap,#music-mute{cursor:pointer}
+  input,textarea{cursor:text}
   .scan{pointer-events:none;position:fixed;inset:0;z-index:20;
     background:repeating-linear-gradient(0deg,transparent 0 2px,var(--scan) 2px 3px);opacity:.85}
   html[data-era="4"] .scan{opacity:.12}
@@ -716,70 +724,182 @@
   .b3 .d{grid-column:2;grid-row:2;--rot:-.1deg}
   .b3 .e{grid-column:3;grid-row:2;--rot:.12deg;--tx:3px}
 
-  /* Roles 2×2: fill HUD corridor; soft min-height so fitBeats does not shrink width away */
-  /* Roles: hero + 4 frags in ONE row (2 rows total — less height, more width) */
+  /* Practicante (.b4) + Odoo (.b6): title|avatar; short|long; long|short — full 12 cols (L-6.21 / L-6.2) */
   .b4,.b6{
     width:min(100%,var(--center-max));max-width:100%;
     justify-content:stretch;justify-self:center;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    grid-template-rows:auto auto;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-rows:auto auto auto;
+    align-items:stretch
   }
-  .b4 .a,.b6 .a{grid-column:1 / span 4;grid-row:1;--rot:.1deg;max-width:100%}
-  .b4 .c,.b6 .c{grid-column:1;grid-row:2;--rot:-.08deg;--tx:-3px;min-height:0;justify-content:flex-start}
-  .b4 .d,.b6 .d{grid-column:2;grid-row:2;--rot:.12deg;--tx:3px;min-height:0;justify-content:flex-start}
-  .b4 .e,.b6 .e{grid-column:3;grid-row:2;--rot:.08deg;--tx:-2px;min-height:0;justify-content:flex-start}
-  .b4 .f,.b6 .f{grid-column:4;grid-row:2;--rot:-.1deg;--tx:4px;min-height:0;justify-content:flex-start}
+  .b4 .a,.b6 .a{grid-column:1 / span 9;grid-row:1;--rot:-.12deg;justify-content:center}
+  .b4 .b{
+    grid-column:10 / span 3;grid-row:1;--rot:-2.2deg;--tx:4px;
+    align-self:stretch;justify-self:stretch;place-content:center;padding:clamp(.55rem,1.2dvh,1rem)
+  }
+  .b6 .b{
+    grid-column:10 / span 2;grid-row:1;--rot:-2.2deg;--tx:2px;
+    align-self:stretch;justify-self:stretch;place-content:center;padding:clamp(.55rem,1.2dvh,1rem)
+  }
+  .b4 .b .face-wrap,.b6 .b .face-wrap{max-width:min(11rem,100%);margin:0 auto}
+  .b4 .b .face,.b6 .b .face{max-height:clamp(7.5rem,22dvh,12rem);width:100%;object-fit:cover}
+  .b4 .c,.b6 .c{grid-column:1 / span 5;grid-row:2;--rot:-.1deg;--tx:-3px;min-height:0;justify-content:flex-start}
+  .b4 .d,.b6 .d{grid-column:6 / span 7;grid-row:2;--rot:.12deg;--tx:3px;min-height:0;justify-content:flex-start}
+  .b4 .e,.b6 .e{grid-column:1 / span 7;grid-row:3;--rot:.08deg;--tx:-2px;min-height:0;justify-content:flex-start}
+  .b4 .f,.b6 .f{grid-column:8 / span 5;grid-row:3;--rot:-.14deg;--tx:4px;min-height:0;justify-content:flex-start}
+  .b4 .a{--rot:.1deg}
+  .b4 .b{--rot:1.8deg;--tx:-3px}
+  /* Odoo (.b6): Arquitectura izq; infra bajo avatar (no cruza retrato/crumb) */
+  .b6 .c{grid-column:1 / span 9;grid-row:2;--rot:-.1deg;--tx:-3px}
+  .b6 .d{
+    grid-column:10 / span 2;grid-row:2;--rot:.12deg;--tx:0;
+    min-width:0;overflow:hidden;padding-right:clamp(.45rem,.8vw,.85rem)
+  }
+  .b6 .d .fh,
+  .b6 .d .sum,
+  .b6 .d .body{max-width:100%;overflow-wrap:anywhere;word-break:normal}
 
-  /* L-6.21 / C-23 — Odoo (.b6) only: coherent .sum; hover expands full .body */
-  .b6{position:relative}
-  .b6 > .frag-slot{
-    min-width:0;pointer-events:none;visibility:hidden;
-    background:transparent;border:0;padding:0;margin:0
+  /* L-6.21 / C-23 — .b4/.b6: .sum + #frag-pop; .b5: .body en celda (sin hint) */
+  .b4 > .tile.frag,
+  .b4 > .tile.frag *,
+  .b6 > .tile.frag,
+  .b6 > .tile.frag *{
+    cursor:pointer
   }
+  .b4 > .tile.frag,
   .b6 > .tile.frag{
-    cursor:pointer;overflow:hidden;justify-content:flex-start;
-    transition:box-shadow .32s cubic-bezier(.2,.85,.25,1),border-color .32s ease,transform .32s cubic-bezier(.2,.85,.25,1)
+    overflow:hidden;justify-content:flex-start;
+    transition:border-color .45s ease,box-shadow .45s ease
   }
+  .b4 > .tile.frag:hover,
+  .b4 > .tile.frag.is-open,
+  .b6 > .tile.frag:hover,
+  .b6 > .tile.frag.is-open{
+    border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)
+  }
+  .b4 > .tile.frag .sum,
   .b6 > .tile.frag .sum{
     margin:.35rem 0 0;font-size:calc(clamp(.8rem,.72rem + .5dvh,1.08rem) + var(--type-bump));
     line-height:1.35;color:var(--ink)
   }
+  .b4 > .tile.frag .body,
+  .b4 > .tile.frag p.body,
   .b6 > .tile.frag .body,
-  .b6 > .tile.frag p.body{
-    display:none;margin:.35rem 0 0;
-    font-size:calc(clamp(.8rem,.72rem + .5dvh,1.08rem) + var(--type-bump));line-height:1.4
+  .b6 > .tile.frag p.body{display:none}
+  .b5 > .tile.frag{
+    overflow:hidden;justify-content:flex-start;
+    display:flex;flex-direction:column;gap:clamp(.35rem,.7dvh,.55rem)
   }
-  .b6 > .tile.frag.is-expanded{
-    z-index:50;overflow:auto;justify-content:flex-start;
-    box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent);
-    border-color:color-mix(in srgb,var(--accent) 60%,var(--line))
+  .b5 > .tile.frag .fh{margin:0;flex:0 0 auto}
+  .b5 > .tile.frag .body,
+  .b5 > .tile.frag p.body{
+    display:block;margin:0;flex:1 1 auto;min-height:0;
+    font-size:calc(clamp(.86rem,.78rem + .6dvh,1.14rem) + var(--type-bump));
+    line-height:1.48;color:var(--ink)
   }
-  .b6 > .tile.frag.is-expanded .sum{display:none}
-  .b6 > .tile.frag.is-expanded .body,
-  .b6 > .tile.frag.is-expanded p.body{
-    display:block;animation:b6BodyIn .34s cubic-bezier(.2,.85,.25,1) both
+  .frag-pop,
+  .frag-pop *{cursor:pointer}
+  .frag-pop{
+    position:fixed;z-index:120;left:0;top:0;width:min(22rem,calc(100vw - 1.5rem));
+    padding:clamp(.75rem,1.4dvh,1.15rem) clamp(.85rem,1.3dvw,1.2rem);
+    background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+    border-radius:var(--radius);box-shadow:0 18px 42px rgba(0,0,0,.55);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translate3d(0,8px,0) scale(.97);transform-origin:top left;
+    transition:
+      opacity .5s cubic-bezier(.22,.7,.25,1),
+      transform .5s cubic-bezier(.22,.7,.25,1),
+      visibility .5s
   }
-  @keyframes b6BodyIn{
-    from{opacity:0;transform:translateY(6px)}
-    to{opacity:1;transform:none}
+  .frag-pop.show{
+    opacity:1;visibility:visible;pointer-events:auto;
+    transform:none
+  }
+  .frag-pop .fh{
+    margin:0;font-family:var(--display);font-size:calc((.78rem + var(--type-bump)) * var(--display-scale,1));
+    letter-spacing:.03em;color:var(--accent);line-height:1.25
+  }
+  .frag-pop .body{
+    margin:.4rem 0 0;font:clamp(.82rem,2vw,.95rem)/1.4 var(--text);color:var(--ink)
   }
   @media (prefers-reduced-motion:reduce){
-    .b6 > .tile.frag{transition:none}
-    .b6 > .tile.frag.is-expanded .body,
-    .b6 > .tile.frag.is-expanded p.body{animation:none}
+    .frag-pop{transition:opacity .01s linear}
   }
 
-  /* Ingeniero — hero + 3 frags; fill corridor */
+  /* Ingeniero (.b5): stage alto; c llena hueco; wrap lejos del breadcrumb (L-6.21 / L-6.2) */
+  .stage:has(> .bento.b5){
+    place-items:stretch center;align-content:stretch
+  }
   .b5{
     width:min(100%,var(--center-max));max-width:100%;
-    justify-content:stretch;justify-self:center;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    grid-template-rows:auto auto;
+    height:100%;max-height:100%;min-height:0;box-sizing:border-box;
+    justify-content:stretch;justify-self:center;align-self:stretch;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-rows:auto minmax(0,1.15fr) minmax(0,1fr);
+    align-items:stretch;gap:clamp(.55rem,1.2dvh,1rem) clamp(.55rem,1vw,1rem)
   }
-  .b5 .a{grid-column:1 / span 3;grid-row:1;--rot:.1deg}
-  .b5 .c{grid-column:1;grid-row:2;--rot:-.08deg;--tx:-3px;min-height:0;justify-content:flex-start}
-  .b5 .d{grid-column:2;grid-row:2;--rot:.12deg;min-height:0;justify-content:flex-start}
-  .b5 .e{grid-column:3;grid-row:2;--rot:-.1deg;--tx:3px;min-height:0;justify-content:flex-start}
+  .b5 .a{
+    grid-column:1 / span 8;grid-row:1;--rot:.08deg;min-height:0;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    column-gap:.65rem;row-gap:clamp(.3rem,.7dvh,.5rem)
+  }
+  .b5 .a .h{grid-column:1;grid-row:1;margin:0;min-width:0}
+  .b5 .a .when{
+    grid-column:2;grid-row:1;margin:0;justify-self:end;align-self:center;
+    text-align:center;white-space:nowrap;
+    padding:.22rem .55rem;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+    border-radius:calc(var(--radius) - 1px);
+    font-size:calc((clamp(.62rem,.56rem + .28dvh,.78rem) + var(--type-bump)) * var(--display-scale,1));
+    line-height:1.2;letter-spacing:.04em
+  }
+  .b5 .a .org{grid-column:1 / -1;grid-row:2;margin:0}
+  /* Alta der: 3 filas; estira; wrap corto para no meterse bajo el crumb */
+  .b5 .c{
+    grid-column:9 / span 3;grid-row:1 / span 3;--rot:-.1deg;--tx:0;
+    min-width:0;min-height:0;height:100%;align-self:stretch;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    overflow:hidden;padding-right:clamp(.55rem,.9vw,1rem)
+  }
+  .b5 .c .fh,
+  .b5 .c .body{
+    max-width:100%;overflow-wrap:anywhere;word-break:normal;hyphens:manual
+  }
+  .b5 .c .body{
+    flex:1 1 auto;min-height:0;
+    font-size:calc(clamp(1rem,.9rem + 1.1dvh,1.4rem) + var(--type-bump));
+    line-height:1.72
+  }
+  /* Izq: Automatización (fila 2) + Gestión (fila 3) — libera centro para avatar */
+  .b5 .d{
+    grid-column:1 / span 5;grid-row:2;--rot:.08deg;--tx:-2px;
+    min-height:0;justify-content:flex-start
+  }
+  .b5 .e{
+    grid-column:1 / span 5;grid-row:3;--rot:-.08deg;--tx:-2px;
+    min-height:0;justify-content:flex-start
+  }
+  /* Avatar: 2 filas, más alto/aire (sin tarjeta bajo él) */
+  .b5 .b.tile:has(>.face-wrap),
+  .b5 .b{
+    grid-column:6 / span 3;grid-row:2 / span 2;--rot:1.4deg;--tx:0;
+    width:100%;max-width:none;min-width:0;z-index:3;
+    align-self:stretch;justify-self:stretch;
+    display:flex;flex-direction:column;
+    padding:clamp(.28rem,.6dvh,.45rem);
+    overflow:hidden;margin-block:clamp(-.25rem,-.5dvh,-.1rem)
+  }
+  .b5 .b .face-wrap{
+    max-width:none;width:100%;margin:0;min-height:0;flex:1 1 auto;
+    display:flex;flex-direction:column;overflow:hidden
+  }
+  .b5 .b .face{
+    flex:1 1 0;width:100%;min-height:0;height:0;
+    max-height:none;aspect-ratio:unset;
+    object-fit:cover;object-position:center 12%;
+    transform:scale(1.28);transform-origin:center 14%
+  }
+  .b5 .b .face-cap{margin-top:.25rem;flex:0 0 auto}
 
   /* Codiva — hero + 2 frags */
   .b7{
@@ -899,13 +1019,22 @@
     .medal-rack{width:4.4rem;left:8px}
     .music-chip{left:8px;right:auto;max-width:calc(100vw - 6rem)}
     .beat-hero,.b0-hero{grid-template-columns:minmax(0,1fr) minmax(5.5rem,7.5rem);gap:10px}
-    /* Phone: keep 2×2 frags (L-6.12) */
-    .b4,.b6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto}
-    .b4 .a,.b6 .a{grid-column:1 / span 2}
-    .b4 .c,.b6 .c{grid-column:1;grid-row:2}
-    .b4 .d,.b6 .d{grid-column:2;grid-row:2}
-    .b4 .e,.b6 .e{grid-column:1;grid-row:3}
-    .b4 .f,.b6 .f{grid-column:2;grid-row:3}
+    /* Phone: densos stack (L-6.12) */
+    .b4,.b6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto}
+    .b4 .a,.b6 .a{grid-column:1 / span 2;grid-row:1}
+    .b4 .b,.b6 .b{grid-column:1 / span 2;grid-row:2;--rot:-1.2deg;max-width:9rem;justify-self:center}
+    .b4 .b{--rot:1.2deg}
+    .b4 .c,.b6 .c{grid-column:1;grid-row:3}
+    .b4 .d,.b6 .d{grid-column:2;grid-row:3}
+    .b4 .e,.b6 .e{grid-column:1;grid-row:4}
+    .b4 .f,.b6 .f{grid-column:2;grid-row:4}
+    .b5{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto}
+    .b5 .a{grid-column:1 / span 2;grid-row:1;display:flex;flex-direction:column;gap:.35rem}
+    .b5 .a .when{justify-self:start;text-align:left;white-space:normal}
+    .b5 .c{grid-column:1 / span 2;grid-row:2}
+    .b5 .d{grid-column:1;grid-row:3}
+    .b5 .e{grid-column:1;grid-row:4}
+    .b5 .b{grid-column:2;grid-row:3 / span 2;--rot:1.2deg;max-width:9rem;justify-self:center}
   }
 </style>
 </head>
@@ -919,6 +1048,10 @@
       <div class="ico" id="toast-ico"></div>
       <div><b id="tt">LOGRO</b><p id="tb"></p><p class="extra" id="te"></p></div>
     </div>
+  </div>
+  <div class="frag-pop" id="frag-pop" role="tooltip" aria-hidden="true">
+    <p class="fh" id="frag-pop-t"></p>
+    <p class="body" id="frag-pop-b"></p>
   </div>
   <aside class="medal-rack" id="rack" aria-label="Logros">
     <div class="head"><p class="lbl">Logros</p><p class="num" id="medal-count">0</p></div>
@@ -1081,7 +1214,7 @@
       </div>
     </section>
 
-    <!-- 4 Intern · 4 frags (un bullet por tarjeta) -->
+    <!-- 4 Intern · title|avatar + short|long + long|short (L-6.21) -->
     <section class="beat" data-era="2" data-face="8bit" data-v="V-03" data-proto="0"
       data-tip-title="2023 · Practicante" data-tip="V-03 · Primer rol del CV."
       data-crumb="Experiencia / Practicante"
@@ -1091,36 +1224,38 @@
       <div class="stage">
         <div class="bento b4">
           <div class="tile a t1">
-            <div class="beat-hero">
-              <div class="beat-copy">
-                <p class="when">Sep. 2023 — sep. 2024</p>
-                <h2 class="h">Practicante universitario</h2>
-                <p class="org">UCI — La Habana, Cuba</p>
-              </div>
-              <div class="face-wrap beat-face"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · primer rol</p></div>
-            </div>
+            <p class="when">Sep. 2023 — sep. 2024</p>
+            <h2 class="h">Practicante universitario</h2>
+            <p class="org">UCI — La Habana, Cuba</p>
           </div>
-          <div class="tile c frag t2">
+          <div class="tile b t1">
+            <div class="face-wrap beat-face"><img class="face" data-face src="avatar-8bit.jpg" alt=""><p class="face-cap">8-BIT · primer rol</p></div>
+          </div>
+          <div class="tile c frag frag-short t2">
             <p class="fh">Desarrollo frontend</p>
+            <p class="sum">Módulo de estadísticas para gestión comercial.</p>
             <p class="body">Me especialicé en frontend, creando un módulo de estadísticas para una aplicación de gestión comercial.</p>
           </div>
-          <div class="tile d frag t3">
+          <div class="tile d frag frag-long t3">
             <p class="fh">Tecnologías</p>
+            <p class="sum">HTML, CSS, TypeScript y Ant Design.</p>
             <p class="body">Usé HTML, CSS, TypeScript y la librería Ant Design para el diseño y la funcionalidad.</p>
           </div>
-          <div class="tile e frag t4">
+          <div class="tile e frag frag-long t4">
             <p class="fh">Herramientas de colaboración</p>
+            <p class="sum">Git y GitLab para versiones y CI/CD.</p>
             <p class="body">Utilicé Git y GitLab para el control de versiones y CI/CD, asegurando un flujo de trabajo eficiente.</p>
           </div>
-          <div class="tile f frag t5">
+          <div class="tile f frag frag-short t5">
             <p class="fh">Metodología ágil</p>
+            <p class="sum">SCRUM para entregar valor de negocio.</p>
             <p class="body">Trabajé con la metodología SCRUM para gestionar el proyecto, lo que me ayudó a entregar una solución de valor para el negocio.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 SWE · 3 frags -->
+    <!-- 5 SWE · grilla boceto; look = densos; texto CV (L-6.21) -->
     <section class="beat" data-era="3" data-face="16bit" data-v="V-03" data-proto="0"
       data-tip-title="2024 · Ingeniero" data-tip="V-03 · Flutter wallet (CV)."
       data-crumb="Experiencia / Ingeniero"
@@ -1130,24 +1265,22 @@
       <div class="stage">
         <div class="bento b5">
           <div class="tile a t1">
-            <div class="beat-hero">
-              <div class="beat-copy">
-                <p class="when">Sep. 2024 — ago. 2025</p>
-                <h2 class="h">Ingeniero de software</h2>
-                <p class="org">UCI — La Habana, Cuba</p>
-              </div>
-              <div class="face-wrap beat-face"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · mobile</p></div>
-            </div>
+            <h2 class="h">Ingeniero de software</h2>
+            <p class="when">Sep. 2024 — ago. 2025</p>
+            <p class="org">UCI — La Habana, Cuba</p>
           </div>
-          <div class="tile c frag t2">
+          <div class="tile b t1">
+            <div class="face-wrap beat-face"><img class="face" data-face src="avatar-16bit.jpg" alt=""><p class="face-cap">16-BIT · mobile</p></div>
+          </div>
+          <div class="tile c frag frag-tall t2">
             <p class="fh">Desarrollo de aplicación móvil</p>
-            <p class="body">Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc.</p>
+            <p class="body">Creación de una aplicación de billetera móvil y pasarela de pago segura usando Flutter y el patrón Bloc. Stack alineado a Flutter &amp; Dart (Especialista): UI, estado y entrega del flujo de pago en un solo producto móvil.</p>
           </div>
-          <div class="tile d frag t3">
+          <div class="tile d frag frag-wide t3">
             <p class="fh">Automatización de desarrollo</p>
-            <p class="body">Configuración de GitLab CI/CD para optimizar la integración y despliegue de software, garantizando calidad y eficiencia.</p>
+            <p class="body">Configuración de GitLab CI/CD para optimizar la integración y el despliegue de software, garantizando calidad y eficiencia.</p>
           </div>
-          <div class="tile e frag t4">
+          <div class="tile e frag frag-short t4">
             <p class="fh">Gestión de proyectos</p>
             <p class="body">Colaboración efectiva en un entorno SCRUM para cumplir los hitos del proyecto y mejorar el trabajo en equipo.</p>
           </div>
@@ -1155,7 +1288,7 @@
       </div>
     </section>
 
-    <!-- 6 Odoo · 4 frags -->
+    <!-- 6 Odoo · title|avatar + short|long + long|short (L-6.21) -->
     <section class="beat" data-era="4" data-face="soft3d" data-v="V-03" data-proto="0"
       data-tip-title="2025 · Odoo Lead" data-tip="V-03 · ERP del CV."
       data-crumb="Experiencia / Odoo"
@@ -1165,33 +1298,31 @@
       <div class="stage">
         <div class="bento b6">
           <div class="tile a t1">
-            <div class="beat-hero">
-              <div class="beat-copy">
-                <p class="when">Ago. 2025 — ago. 2026</p>
-                <h2 class="h">Líder de implementación Odoo y soluciones digitales</h2>
-                <p class="org">UCI — La Habana, Cuba</p>
-              </div>
-              <div class="face-wrap beat-face"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ERP</p></div>
-            </div>
+            <p class="when">Ago. 2025 — ago. 2026</p>
+            <h2 class="h">Líder de implementación Odoo y soluciones digitales</h2>
+            <p class="org">UCI — La Habana, Cuba</p>
           </div>
-          <div class="tile c frag t2">
-            <p class="fh">Arquitectura de procesos y automatización</p>
-            <p class="sum">Negocio manual → ecosistema digital: POS, Inventario, CRM y Contabilidad juntos.</p>
+          <div class="tile b t1">
+            <div class="face-wrap beat-face"><img class="face" data-face src="avatar-anime.jpg" alt=""><p class="face-cap">SOFT 3D · ERP</p></div>
+          </div>
+          <div class="tile c frag frag-short t2">
+            <p class="fh">Arquitectura de procesos</p>
+            <p class="sum">POS, Inventario, CRM y Contabilidad en un ecosistema.</p>
             <p class="body">Transformación de flujos de negocio manuales en ecosistemas digitales integrados (POS, Inventario, CRM y Contabilidad), optimizando la operatividad bajo los últimos estándares de eficiencia del ecosistema.</p>
           </div>
-          <div class="tile d frag t3">
+          <div class="tile d frag frag-long t3">
             <p class="fh">Gestión de infraestructura y cloud</p>
             <p class="sum">Odoo Online, Odoo.sh y On-premise con Docker y Cloudflare Tunnels.</p>
             <p class="body">Implementación de despliegues en Odoo Online y Odoo.sh, además de configuraciones On-premise escalables mediante Docker y Cloudflare Tunnels para garantizar seguridad y alta disponibilidad.</p>
           </div>
-          <div class="tile e frag t4">
+          <div class="tile e frag frag-long t4">
             <p class="fh">Ingeniería financiera avanzada</p>
             <p class="sum">Multimoneda, precios dinámicos y tableros de rentabilidad en tiempo real.</p>
             <p class="body">Configuración técnica de sistemas multimoneda complejos y motores de precios dinámicos, facilitando el seguimiento de rentabilidad y flujos de caja en tiempo real mediante tableros de control.</p>
           </div>
-          <div class="tile f frag t5">
-            <p class="fh">Estrategia digital y adopción</p>
-            <p class="sum">Marketing Automation (WhatsApp/Email) y capacitación del equipo para el ROI.</p>
+          <div class="tile f frag frag-short t5">
+            <p class="fh">Estrategia y adopción</p>
+            <p class="sum">WhatsApp/Email automation y capacitación del equipo.</p>
             <p class="body">Despliegue de flujos de Marketing Automation (WhatsApp nativo y Email) y capacitación técnica de equipos para asegurar la integridad de los datos y el máximo retorno de inversión del sistema.</p>
           </div>
         </div>
@@ -2126,10 +2257,16 @@
       const tx0 = it.tx;
       const ty0 = it.ty;
       if (hit.kind === 'rack') it.tx += (hit.right + 12) - box0.left;
-      else it.ty -= (box0.bottom - (hit.top - 12));
+      else if (hit.kind === 'hud') {
+        /* L-6.2: prefer left so breadcrumb no tapa texto (igual que nudgeOffChrome) */
+        it.tx -= Math.max(0, box0.right - (hit.left - 12));
+      } else {
+        it.ty -= (box0.bottom - (hit.top - 12));
+      }
       clampPos(it, bounds);
       for (let i = 0; i < 8 && (hitsChrome(it, chrome) || hitsTile(it, items) || !inBounds(it, bounds)); i++) {
-        it.ty -= 18;
+        if (hit.kind === 'hud') it.tx -= 18;
+        else it.ty -= 18;
         clampPos(it, bounds);
       }
       if (!inBounds(it, bounds) || hitsChrome(it, chrome)) {
@@ -2387,103 +2524,125 @@
     setTimeout(tick, 40);
   }
 
-  /* L-6.21 / C-23 — Odoo (.b6) only: expand frag in place on hover/focus */
-  let b6Expanded = null;
+  /* L-6.21 / C-23 — densos (.b4/.b6): .sum + #frag-pop; .b5 body en celda */
+  const fragPop = document.getElementById('frag-pop');
+  const fragPopT = document.getElementById('frag-pop-t');
+  const fragPopB = document.getElementById('frag-pop-b');
+  let b6Open = null;
+  let b6CloseTimer = 0;
 
-  function collapseB6Frag() {
-    if (!b6Expanded) return;
-    const tile = b6Expanded;
-    const slot = tile._fragSlot;
-    tile.classList.remove('is-expanded');
-    tile.setAttribute('aria-expanded', 'false');
-    tile.style.position = '';
-    tile.style.left = '';
-    tile.style.top = '';
-    tile.style.width = '';
-    tile.style.height = '';
-    tile.style.maxHeight = '';
-    tile.style.zIndex = '';
-    tile.style.transform = '';
-    tile.style.overflow = '';
-    tile.style.transition = '';
-    tile.style.transformOrigin = '';
-    if (slot && slot.parentNode) slot.parentNode.removeChild(slot);
-    tile._fragSlot = null;
-    b6Expanded = null;
+  function clearB6CloseTimer() {
+    if (b6CloseTimer) { clearTimeout(b6CloseTimer); b6CloseTimer = 0; }
   }
 
-  function expandB6Frag(tile) {
-    if (!tile || !tile.closest('.b6') || !tile.closest('.beat.is-active')) return;
-    if (b6Expanded === tile) return;
-    collapseB6Frag();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function collapseB6Frag() {
+    clearB6CloseTimer();
+    if (b6Open) {
+      b6Open.classList.remove('is-open');
+      b6Open.setAttribute('aria-expanded', 'false');
+    }
+    b6Open = null;
+    if (!fragPop) return;
+    fragPop.classList.remove('show');
+    fragPop.setAttribute('aria-hidden', 'true');
+  }
+
+  function placeFragPop(tile) {
+    if (!fragPop || !tile) return;
     const r = tile.getBoundingClientRect();
-    const cs = getComputedStyle(tile);
-    const slot = document.createElement('div');
-    slot.className = 'frag-slot ' + (tile.className.match(/\bc\b|\bd\b|\be\b|\bf\b/) || [''])[0];
-    slot.style.gridColumn = cs.gridColumn;
-    slot.style.gridRow = cs.gridRow;
-    slot.style.width = r.width + 'px';
-    slot.style.height = r.height + 'px';
-    slot.setAttribute('aria-hidden', 'true');
-    tile.parentNode.insertBefore(slot, tile);
-    tile._fragSlot = slot;
-    tile.style.position = 'fixed';
-    tile.style.left = r.left + 'px';
-    tile.style.top = r.top + 'px';
-    tile.style.width = Math.min(r.width * 1.08, window.innerWidth - 24) + 'px';
-    tile.style.height = 'auto';
-    tile.style.zIndex = '50';
-    tile.style.maxHeight = Math.max(160, window.innerHeight - 24) + 'px';
-    tile.style.overflow = 'auto';
-    tile.style.transformOrigin = 'top center';
-    tile.style.transform = reduce ? 'scale(1)' : 'scale(0.98)';
-    tile.classList.add('is-expanded');
-    tile.setAttribute('aria-expanded', 'true');
-    b6Expanded = tile;
+    const pad = 12;
+    const width = Math.min(
+      Math.max(r.width * 1.25, 16 * 16),
+      Math.min(26 * 16, window.innerWidth - pad * 2)
+    );
+    fragPop.style.width = width + 'px';
+    let left = r.left;
+    left = Math.max(pad, Math.min(window.innerWidth - width - pad, left));
+    fragPop.style.left = left + 'px';
+    fragPop.style.top = (r.top) + 'px';
+    fragPop.style.transformOrigin = 'top left';
+    /* Measure after show class + width set */
     requestAnimationFrame(() => {
-      if (b6Expanded !== tile) return;
-      if (!reduce) {
-        tile.style.transition = 'box-shadow .32s cubic-bezier(.2,.85,.25,1), border-color .32s ease, transform .32s cubic-bezier(.2,.85,.25,1), top .32s ease';
-        tile.style.transform = 'scale(1.04)';
+      if (b6Open !== tile) return;
+      const pr = fragPop.getBoundingClientRect();
+      let top = r.top;
+      if (pr.height > window.innerHeight - pad * 2) {
+        top = pad;
+      } else if (top + pr.height > window.innerHeight - pad) {
+        top = Math.max(pad, window.innerHeight - pad - pr.height);
       }
-      const nr = tile.getBoundingClientRect();
-      let left = r.left - (nr.width - r.width) / 2;
-      left = Math.max(12, Math.min(window.innerWidth - nr.width - 12, left));
-      tile.style.left = left + 'px';
-      if (nr.bottom > window.innerHeight - 12) {
-        const up = nr.bottom - (window.innerHeight - 12);
-        tile.style.top = Math.max(12, r.top - up) + 'px';
-      }
+      fragPop.style.top = top + 'px';
     });
   }
 
+  function expandB6Frag(tile) {
+    if (!tile || !fragPop || !tile.closest('.b4, .b6') || !tile.closest('.beat.is-active')) return;
+    clearB6CloseTimer();
+    if (b6Open && b6Open !== tile) {
+      b6Open.classList.remove('is-open');
+      b6Open.setAttribute('aria-expanded', 'false');
+    }
+    const title = (tile.querySelector('.fh') || {}).textContent || '';
+    const body = (tile.querySelector('.body') || {}).textContent || '';
+    if (!body.trim()) return;
+    fragPopT.textContent = title.trim();
+    fragPopB.textContent = body.trim();
+    tile.classList.add('is-open');
+    tile.setAttribute('aria-expanded', 'true');
+    b6Open = tile;
+    fragPop.classList.add('show');
+    fragPop.setAttribute('aria-hidden', 'false');
+    placeFragPop(tile);
+  }
+
+  function scheduleCollapseB6Frag(tile) {
+    clearB6CloseTimer();
+    b6CloseTimer = window.setTimeout(() => {
+      b6CloseTimer = 0;
+      if (b6Open !== tile) return;
+      if (tile.matches(':hover') || tile === document.activeElement) return;
+      if (fragPop && fragPop.matches(':hover')) return;
+      collapseB6Frag();
+    }, 120);
+  }
+
   function bindB6Expand() {
-    document.querySelectorAll('.b6 > .tile.frag').forEach((tile) => {
+    document.querySelectorAll('.b4 > .tile.frag, .b6 > .tile.frag').forEach((tile) => {
       if (tile.dataset.b6Bound === '1') return;
       tile.dataset.b6Bound = '1';
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('aria-expanded', 'false');
       tile.addEventListener('pointerenter', (ev) => {
         if (ev.pointerType === 'touch') return;
+        clearB6CloseTimer();
         expandB6Frag(tile);
       });
       tile.addEventListener('pointerleave', (ev) => {
         if (ev.pointerType === 'touch') return;
-        if (b6Expanded === tile) collapseB6Frag();
+        if (b6Open !== tile) return;
+        const to = ev.relatedTarget;
+        if (to && (tile.contains(to) || (fragPop && fragPop.contains(to)))) return;
+        scheduleCollapseB6Frag(tile);
       });
-      tile.addEventListener('focus', () => expandB6Frag(tile));
+      tile.addEventListener('focus', () => { clearB6CloseTimer(); expandB6Frag(tile); });
       tile.addEventListener('blur', () => {
-        if (b6Expanded === tile) collapseB6Frag();
+        if (b6Open === tile) scheduleCollapseB6Frag(tile);
       });
       tile.addEventListener('click', (ev) => {
         const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         if (fine) return;
         ev.preventDefault();
-        if (b6Expanded === tile) collapseB6Frag();
+        clearB6CloseTimer();
+        if (b6Open === tile) collapseB6Frag();
         else expandB6Frag(tile);
       });
     });
+    if (fragPop) {
+      fragPop.addEventListener('pointerenter', () => clearB6CloseTimer());
+      fragPop.addEventListener('pointerleave', () => {
+        if (b6Open) scheduleCollapseB6Frag(b6Open);
+      });
+    }
   }
   bindB6Expand();
 
@@ -2517,7 +2676,7 @@
         ? 'scale(' + (Math.round(z * 1000) / 1000) + ')'
         : 'none';
     });
-    if (b6Expanded) collapseB6Frag();
+    if (b6Open) collapseB6Frag();
   }
 
   rail.addEventListener('wheel', (ev) => {
@@ -2541,7 +2700,7 @@
   }, { passive: true });
 
   window.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && b6Expanded) { collapseB6Frag(); return; }
+    if (ev.key === 'Escape' && b6Open) { collapseB6Frag(); return; }
     if (locked) return;
     if (['ArrowDown', 'PageDown', ' ', 'j'].includes(ev.key)) {
       ev.preventDefault();
